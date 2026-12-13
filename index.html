@@ -1932,6 +1932,8 @@ touchStreak();
 applyTheme();
 greetBoot();
 if(DB.reg&&DB.reg.status!=='sent'){setTimeout(function(){submitRegistration(DB.reg);},900);}
+/* الأجهزة اللي سجلت قبل ما نحفظ الـuid: بنبعته مرة واحدة عشان صاحب التطبيق يقدر يوصلها */
+if(DB.reg&&DB.reg.e164&&!DB.reg.uid){setTimeout(function(){fbSignIn().then(function(me){DB.reg.uid=me;save();return submitRegistration(DB.reg);}).catch(function(){});},1400);}
 try{if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){});});}}catch(e){}
 applyDir();
 render();
