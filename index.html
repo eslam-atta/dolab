@@ -174,6 +174,9 @@ function load(){
   return {v:1,items:[],shots:[],settings:{},last:null,profile:null,friends:[],messages:[],reg:null};
 }
 var DB=load();
+function phoneStore(rec){try{localStorage.setItem(KEY+'.phone',JSON.stringify(rec||null));}catch(e){}}
+function phoneStored(){try{var o=JSON.parse(localStorage.getItem(KEY+'.phone'));if(o&&o.e164)return o;}catch(e){}return null;}
+(function(){try{if(!DB.reg||!DB.reg.e164){var p=phoneStored();if(p){DB.reg=p;localStorage.setItem(KEY,JSON.stringify(DB));}}}catch(e){}})();
 function save(){try{localStorage.setItem(KEY,JSON.stringify(DB));}catch(e){toast(t('err_full'));}}
 
 /* ---------------- registration ---------------- */
@@ -244,14 +247,14 @@ function submitRegistration(rec){
   rec.attempts=(rec.attempts||0)+1;rec.lastTry=new Date().toISOString();
   DB.reg=rec;save();
   if(!fbInit()){rec.status='pending';rec.err=FB_STATE.err||'nosdk';DB.reg=rec;save();return Promise.resolve(rec);}
+  var docId=String(rec.e164||'').replace(/[^0-9]/g,'');
   return fbSignIn().then(function(){
-    return firebase.firestore().collection('registrations').add({
-      phone:rec.e164,
-      source:'dolab',
-      createdAt:firebase.firestore.FieldValue.serverTimestamp()
-    });
+    var col=firebase.firestore().collection('registrations');
+    var payload={phone:rec.e164,source:'dolab',createdAt:firebase.firestore.FieldValue.serverTimestamp()};
+    if(docId)return col.doc(docId).set(payload,{merge:true});
+    return col.add(payload);
   }).then(function(){
-    rec.status='sent';rec.sentAt=new Date().toISOString();rec.err='';DB.reg=rec;save();return rec;
+    rec.status='sent';rec.sentAt=new Date().toISOString();rec.err='';DB.reg=rec;save();phoneStore(rec);return rec;
   }).catch(function(e){
     rec.status='pending';rec.err=String((e&&e.code)||(e&&e.message)||e).slice(0,90);DB.reg=rec;save();return rec;
   });
@@ -259,8 +262,14 @@ function submitRegistration(rec){
 function registerNumber(cc,num){
   var v=validatePhone(cc,num);
   if(!v.ok)return v;
-  var rec={e164:v.e164,cc:v.cc,num:v.num,ts:new Date().toISOString(),status:'pending',attempts:0};
-  DB.reg=rec;save();
+  var prev=DB.reg||{};
+  var same=prev.e164===v.e164;
+  var rec={e164:v.e164,cc:v.cc,num:v.num,
+    ts:(same&&prev.ts)?prev.ts:new Date().toISOString(),
+    status:(same&&prev.status==='sent')?'sent':'pending',
+    sentAt:same?prev.sentAt:null,attempts:same?(prev.attempts||0):0};
+  DB.reg=rec;save();phoneStore(rec);
+  if(same&&rec.status==='sent')return {ok:true,rec:rec};
   submitRegistration(rec).then(function(r){try{toast(r&&r.status==='sent'?t('reg_sent'):t('reg_pending'));}catch(e){}});
   return {ok:true,rec:rec};
 }
@@ -286,7 +295,7 @@ var I18N={
   most_worn:'أكتر قطعة بتتلبس',least_worn:'أقل قطعة بتتلبس',colors:'الألوان الغالبة',items:'قطعة',total:'قيمة الدولاب',
   wash_list:'في الغسيل',waste:'فلوس ضاعت',waste_hint:'قطعة اتلبست مرة واحدة أو مرتين وسعرها لسه عالي',
   err_full:'الذاكرة امتلت — امسحي صورة قديمة',saved:'اتحفظ',lang_saved:'اللغة اتغيّرت',
-  none:'مفيش',phone_title:'رقم الموبايل',phone_cc:'كود الدولة',phone_num:'الرقم',phone_note:'الرقم بيتحفظ لحسابك في التطبيق وبيوصل لصاحب التطبيق، ومش بيتبعت لأي حد تاني.',phone_continue:'كمّلي',phone_edit:'تغيير الرقم',phone_err:'الرقم مش صحيح — راجعي الكود والرقم',phone_saved:'الرقم اتحفظ',reg_pending:'الرقم محفوظ على الجهاز، ولسه ما اتبعتش للسيرفر.',reg_sent:'الرقم اتبعت للسيرفر.',reg_failed:'الرقم محفوظ على الجهاز، والإرسال فشل — هيتبعت تاني.',reg_yours:'رقمك',friends:'الأصدقاء',friends_title:'أصدقاء بالكود',my_code:'الكود بتاعك',copy_code:'انسخي الكود',join_code:'كود صاحبتك',join:'ضيفيها',friend_added:'اتضافت',no_friends:'لسه مفيش أصدقاء — ابعتي الكود بتاعك أو اكتبي كود صاحبتك.',chat:'الشات',chat_ph:'اكتبي رسالة…',send:'ابعتي',leave:'امسحي الصداقة',local_only:'الشات ده محلي على الجهاز بس — الرسائل لسه ما بتتبعتش لحد.',chat_live:'رسائلك بتوصل على تليفونها.',code_loading:'بنجهز الكود…',code_notfound:'الكود ده مش موجود — راجعي الحروف',code_notready:'الكود مش جاهز دلوقتي — جرّبي تحديث الصفحة بعد شوية.',code_new:'كودك الجديد',iab_title:'المتصفح ده محدود',iab_body:'افتحيه في كروم أو سفاري عشان يشتغل صح.',iab_copy:'انسخي اللينك',code_hint2:'الكود طويل شوية — ابعتي الكود اللي فوق لصاحبتك، وهي تلزقه هنا. مفيش بحث ولا غرباء.',not_delivered:'لسه ما اتبعتتش',code_hint:'الكود بيتبادل بينكم بس؛ مفيش بحث ولا غرباء.',friend_name:'اسمها',travel:'قائمة السفر',travel_days:'عدد الأيام',travel_build:'اعملي القائمة',travel_title:'هتاخدي إيه',travel_hint:'قائمة من دولابك على حسب الأيام والجو.',colors:'مطابقة الألوان',colors_pick:'اختاري لون',colors_with:'بيماشي معاه',colors_none:'مفيش قطع تانية تماشي اللون ده لسه.',travel_none:'ضيفي قطع الأول.',budget:'ميزانية الشهر',budget_amount:'المبلغ',budget_rank:'رتّبي الاقتراحات',budget_title:'الأولوية في الشراء',budget_hint:'القطع الناقصة في دولابك مرتبة على قد الميزانية.',budget_empty:'دولابك متكامل في الأنواع الأساسية.',share:'شاركي الطقم',share_text:'الطقم النهارده من دولابي',archive_year:'أرشيف السنة',archive_month:'شهر',makeup:'المكياج',makeup_bag:'شنطة المكياج',add_product:'أضيفي منتج',mk_type:'النوع',mk_shade:'الدرجة',mk_name:'اسم الدرجة',mk_brand:'الماركة',mk_opened:'تاريخ الفتح',mk_save:'احفظي المنتج',mk_lip:'روج',mk_foundation:'كريم أساس',mk_eyeshadow:'ظلال عيون',mk_blush:'بلاشر',mk_mascara:'ماسكارا',mk_liner:'آيلاينر',mk_match:'درجات تناسب طقم النهارده',mk_none:'لسه مفيش منتجات — ضيفي أول واحدة.',mk_expired:'خلصت مدتها',mk_months:'شهر من الفتح',mk_left:'فاضل',mk_nomatch:'مفيش درجة مناسبة للطقم ده لسه.',offline:'بدون نت'},
+  none:'مفيش',phone_title:'رقم الموبايل',phone_cc:'كود الدولة',phone_num:'الرقم',phone_note:'الرقم بيتحفظ لحسابك في التطبيق وبيوصل لصاحب التطبيق، ومش بيتبعت لأي حد تاني.',phone_continue:'كمّلي',phone_edit:'تغيير الرقم',phone_err:'الرقم مش صحيح — راجعي الكود والرقم',phone_saved:'الرقم اتحفظ',phone_once:'الرقم بيتسأل مرة واحدة بس على الجهاز ده — بعد كده التطبيق بيفتح على طول، وتقدري تغيّري الرقم من الإعدادات.',reg_pending:'الرقم محفوظ على الجهاز، ولسه ما اتبعتش للسيرفر.',reg_sent:'الرقم اتبعت للسيرفر.',reg_failed:'الرقم محفوظ على الجهاز، والإرسال فشل — هيتبعت تاني.',reg_yours:'رقمك',friends:'الأصدقاء',friends_title:'أصدقاء بالكود',my_code:'الكود بتاعك',copy_code:'انسخي الكود',join_code:'كود صاحبتك',join:'ضيفيها',friend_added:'اتضافت',no_friends:'لسه مفيش أصدقاء — ابعتي الكود بتاعك أو اكتبي كود صاحبتك.',chat:'الشات',chat_ph:'اكتبي رسالة…',send:'ابعتي',leave:'امسحي الصداقة',local_only:'الشات ده محلي على الجهاز بس — الرسائل لسه ما بتتبعتش لحد.',chat_live:'رسائلك بتوصل على تليفونها.',code_loading:'بنجهز الكود…',code_notfound:'الكود ده مش موجود — راجعي الحروف',code_notready:'الكود مش جاهز دلوقتي — جرّبي تحديث الصفحة بعد شوية.',code_new:'كودك الجديد',iab_title:'المتصفح ده محدود',iab_body:'افتحيه في كروم أو سفاري عشان يشتغل صح.',iab_copy:'انسخي اللينك',code_hint2:'الكود طويل شوية — ابعتي الكود اللي فوق لصاحبتك، وهي تلزقه هنا. مفيش بحث ولا غرباء.',not_delivered:'لسه ما اتبعتتش',code_hint:'الكود بيتبادل بينكم بس؛ مفيش بحث ولا غرباء.',friend_name:'اسمها',travel:'قائمة السفر',travel_days:'عدد الأيام',travel_build:'اعملي القائمة',travel_title:'هتاخدي إيه',travel_hint:'قائمة من دولابك على حسب الأيام والجو.',colors:'مطابقة الألوان',colors_pick:'اختاري لون',colors_with:'بيماشي معاه',colors_none:'مفيش قطع تانية تماشي اللون ده لسه.',travel_none:'ضيفي قطع الأول.',budget:'ميزانية الشهر',budget_amount:'المبلغ',budget_rank:'رتّبي الاقتراحات',budget_title:'الأولوية في الشراء',budget_hint:'القطع الناقصة في دولابك مرتبة على قد الميزانية.',budget_empty:'دولابك متكامل في الأنواع الأساسية.',share:'شاركي الطقم',share_text:'الطقم النهارده من دولابي',archive_year:'أرشيف السنة',archive_month:'شهر',makeup:'المكياج',makeup_bag:'شنطة المكياج',add_product:'أضيفي منتج',mk_type:'النوع',mk_shade:'الدرجة',mk_name:'اسم الدرجة',mk_brand:'الماركة',mk_opened:'تاريخ الفتح',mk_save:'احفظي المنتج',mk_lip:'روج',mk_foundation:'كريم أساس',mk_eyeshadow:'ظلال عيون',mk_blush:'بلاشر',mk_mascara:'ماسكارا',mk_liner:'آيلاينر',mk_match:'درجات تناسب طقم النهارده',mk_none:'لسه مفيش منتجات — ضيفي أول واحدة.',mk_expired:'خلصت مدتها',mk_months:'شهر من الفتح',mk_left:'فاضل',mk_nomatch:'مفيش درجة مناسبة للطقم ده لسه.',offline:'بدون نت'},
  en:{app:"Rayhana’s Dolab 🌸🌿",tag:'Your wardrobe, your style',tab_today:'Today',tab_wardrobe:'Wardrobe',tab_add:'Add',tab_mirror:'Mirror',tab_more:'More',
   greet:'Welcome voice',greet_on:'On',greet_off:'Off',theme_title:'Themes',theme_hint:'Pick the app background — your choice is saved.',theme_all:'All themes',dl_quiet:'Get the app on your phone',app_dl_title:'App on your phone',app_dl_sub:'Install it once and it sits with your other apps like any app.',app_dl_btn:'Download the app (APK)',lang:'Language',choose_language:'Choose your language',lang_hint:'You can change the language any time here.',save:'Save',cancel:'Cancel',back:'Back',done:'Done',delete:'Delete',close:'Close',
   today_title:"Today's outfit",weather:'Weather',no_weather:'No connection — pick the weather',hot:'Hot',mild:'Mild',cold:'Cold',
@@ -305,7 +314,7 @@ var I18N={
   most_worn:'Most worn',least_worn:'Least worn',colors:'Dominant colours',items:'items',total:'Wardrobe value',
   wash_list:'In the wash',waste:'Money wasted',waste_hint:'Worn once or twice and still expensive',
   err_full:'Storage is full — delete an old photo',saved:'Saved',lang_saved:'Language changed',
-  none:'None',phone_title:'Phone number',phone_cc:'Country code',phone_num:'Number',phone_note:'Your number is saved for your app account and reaches the app owner; it is not given to anyone else.',phone_continue:'Continue',phone_edit:'Change number',phone_err:'That number looks wrong — check the code and the number',phone_saved:'Number saved',reg_pending:'Saved on this device, not sent to the server yet.',reg_sent:'Sent to the server.',reg_failed:'Saved on this device; sending failed and will retry.',reg_yours:'Your number',friends:'Friends',friends_title:'Friends by code',my_code:'Your code',copy_code:'Copy code',join_code:"Your friend's code",join:'Add friend',friend_added:'Added',no_friends:'No friends yet — share your code or enter your friend\'s.',chat:'Chat',chat_ph:'Write a message…',send:'Send',leave:'Remove friendship',local_only:'This chat lives on this device only — messages are not sent to anyone yet.',chat_live:'Your messages reach her phone.',code_loading:'Preparing your code…',code_notfound:'That code does not exist — check the letters',code_notready:'The code is not ready yet — try refreshing in a moment.',code_new:'Your new code',iab_title:'This browser is limited',iab_body:'Open it in Chrome or Safari so it works properly.',iab_copy:'Copy the link',code_hint2:'The code is a bit long — send the one above to your friend and she pastes it here. No search, no strangers.',not_delivered:'Not sent yet',code_hint:'A code is exchanged between the two of you only; no search, no strangers.',friend_name:'Her name',travel:'Travel list',travel_days:'Days',travel_build:'Build the list',travel_title:'What to pack',travel_hint:'A list from your wardrobe for those days and that weather.',colors:'Colour matching',colors_pick:'Pick a colour',colors_with:'Goes with it',colors_none:'No other pieces match that colour yet.',travel_none:'Add some pieces first.',budget:'Monthly budget',budget_amount:'Amount',budget_rank:'Rank the ideas',budget_title:'What to buy first',budget_hint:'The gaps in your wardrobe ranked to fit the budget.',budget_empty:'Your wardrobe covers the basics already.',share:'Share the look',share_text:"Today's look from my wardrobe",archive_year:'Year archive',archive_month:'Month',makeup:'Makeup',makeup_bag:'Makeup bag',add_product:'Add a product',mk_type:'Type',mk_shade:'Shade',mk_name:'Shade name',mk_brand:'Brand',mk_opened:'Opened on',mk_save:'Save product',mk_lip:'Lipstick',mk_foundation:'Foundation',mk_eyeshadow:'Eyeshadow',mk_blush:'Blush',mk_mascara:'Mascara',mk_liner:'Liner',mk_match:'Shades that suit today’s look',mk_none:'No products yet — add the first one.',mk_expired:'Past its life',mk_months:'months open',mk_left:'left',mk_nomatch:'No shade in the bag matches this look yet.',offline:'offline'},
+  none:'None',phone_title:'Phone number',phone_cc:'Country code',phone_num:'Number',phone_note:'Your number is saved for your app account and reaches the app owner; it is not given to anyone else.',phone_continue:'Continue',phone_edit:'Change number',phone_err:'That number looks wrong — check the code and the number',phone_saved:'Number saved',phone_once:'This is asked once per device — after that the app opens straight away, and you can change the number in settings.',reg_pending:'Saved on this device, not sent to the server yet.',reg_sent:'Sent to the server.',reg_failed:'Saved on this device; sending failed and will retry.',reg_yours:'Your number',friends:'Friends',friends_title:'Friends by code',my_code:'Your code',copy_code:'Copy code',join_code:"Your friend's code",join:'Add friend',friend_added:'Added',no_friends:'No friends yet — share your code or enter your friend\'s.',chat:'Chat',chat_ph:'Write a message…',send:'Send',leave:'Remove friendship',local_only:'This chat lives on this device only — messages are not sent to anyone yet.',chat_live:'Your messages reach her phone.',code_loading:'Preparing your code…',code_notfound:'That code does not exist — check the letters',code_notready:'The code is not ready yet — try refreshing in a moment.',code_new:'Your new code',iab_title:'This browser is limited',iab_body:'Open it in Chrome or Safari so it works properly.',iab_copy:'Copy the link',code_hint2:'The code is a bit long — send the one above to your friend and she pastes it here. No search, no strangers.',not_delivered:'Not sent yet',code_hint:'A code is exchanged between the two of you only; no search, no strangers.',friend_name:'Her name',travel:'Travel list',travel_days:'Days',travel_build:'Build the list',travel_title:'What to pack',travel_hint:'A list from your wardrobe for those days and that weather.',colors:'Colour matching',colors_pick:'Pick a colour',colors_with:'Goes with it',colors_none:'No other pieces match that colour yet.',travel_none:'Add some pieces first.',budget:'Monthly budget',budget_amount:'Amount',budget_rank:'Rank the ideas',budget_title:'What to buy first',budget_hint:'The gaps in your wardrobe ranked to fit the budget.',budget_empty:'Your wardrobe covers the basics already.',share:'Share the look',share_text:"Today's look from my wardrobe",archive_year:'Year archive',archive_month:'Month',makeup:'Makeup',makeup_bag:'Makeup bag',add_product:'Add a product',mk_type:'Type',mk_shade:'Shade',mk_name:'Shade name',mk_brand:'Brand',mk_opened:'Opened on',mk_save:'Save product',mk_lip:'Lipstick',mk_foundation:'Foundation',mk_eyeshadow:'Eyeshadow',mk_blush:'Blush',mk_mascara:'Mascara',mk_liner:'Liner',mk_match:'Shades that suit today’s look',mk_none:'No products yet — add the first one.',mk_expired:'Past its life',mk_months:'months open',mk_left:'left',mk_nomatch:'No shade in the bag matches this look yet.',offline:'offline'},
  fr:{app:'Le Dolab de Rayhana 🌸🌿',tag:'Votre garde-robe, votre style',tab_today:"Aujourd'hui",tab_wardrobe:'Garde-robe',tab_add:'Ajouter',tab_mirror:'Miroir',tab_more:'Plus',
   greet:'Voix de bienvenue',greet_on:'Activée',greet_off:'Coupée',theme_title:'Thèmes',theme_hint:'Choisissez le fond de l’appli — votre choix est enregistré.',theme_all:'Tous les thèmes',dl_quiet:'L’appli sur votre téléphone',app_dl_title:"L'appli sur votre téléphone",app_dl_sub:"Installez-la une fois, elle sera avec vos autres applis comme n'importe quelle appli.",app_dl_btn:"Télécharger l'appli (APK)",lang:'Langue',choose_language:'Choisissez votre langue',lang_hint:'Vous pouvez changer de langue à tout moment ici.',save:'Enregistrer',cancel:'Annuler',back:'Retour',done:'Terminé',delete:'Supprimer',close:'Fermer',
   today_title:"La tenue du jour",weather:'Météo',no_weather:'Pas de connexion — choisissez la météo',hot:'Chaud',mild:'Doux',cold:'Froid',
@@ -324,7 +333,7 @@ var I18N={
   most_worn:'La plus portée',least_worn:'La moins portée',colors:'Couleurs dominantes',items:'pièces',total:'Valeur', 
   wash_list:'Au lavage',waste:'Argent perdu',waste_hint:'Portée une ou deux fois et encore chère',
   err_full:'Stockage plein — supprimez une photo',saved:'Enregistré',lang_saved:'Langue changée',
-  none:'Aucun',phone_title:'Numéro de téléphone',phone_cc:'Indicatif',phone_num:'Numéro',phone_note:"Votre numéro est enregistré pour votre compte dans l’application et parvient au propriétaire de l’application ; il n’est donné à personne d’autre.",phone_continue:'Continuer',phone_edit:'Changer le numéro',phone_err:'Ce numéro semble incorrect — vérifiez l’indicatif et le numéro',phone_saved:'Numéro enregistré',reg_pending:'Enregistré sur cet appareil, pas encore envoyé au serveur.',reg_sent:'Envoyé au serveur.',reg_failed:'Enregistré sur cet appareil ; l’envoi a échoué et sera réessayé.',reg_yours:'Votre numéro',friends:'Amies',friends_title:'Amies par code',my_code:'Votre code',copy_code:'Copier le code',join_code:'Le code de votre amie',join:'Ajouter',friend_added:'Ajoutée',no_friends:'Pas encore d’amies — partagez votre code ou saisissez le sien.',chat:'Discussion',chat_ph:'Écrivez un message…',send:'Envoyer',leave:'Supprimer l’amitié',local_only:'Cette discussion reste sur cet appareil — les messages ne sont encore envoyés à personne.',chat_live:'Vos messages arrivent sur son téléphone.',code_loading:'Préparation de votre code…',code_notfound:'Ce code n’existe pas — vérifiez les lettres',code_notready:'Le code n’est pas prêt — réessayez dans un instant.',code_new:'Votre nouveau code',iab_title:'Ce navigateur est limité',iab_body:'Ouvrez-le dans Chrome ou Safari pour qu’il fonctionne bien.',iab_copy:'Copier le lien',code_hint2:'Le code est un peu long — envoyez celui ci-dessus à votre amie, elle le colle ici. Pas de recherche, pas d’inconnus.',not_delivered:'Pas encore envoyé',code_hint:'Un code s’échange entre vous deux seulement ; pas de recherche, pas d’inconnus.',friend_name:'Son nom',travel:'Liste de voyage',travel_days:'Jours',travel_build:'Créer la liste',travel_title:'À emporter',travel_hint:'Une liste tirée de votre garde-robe pour ces jours et cette météo.',colors:'Accord des couleurs',colors_pick:'Choisissez une couleur',colors_with:'Va avec',colors_none:'Aucune autre pièce ne va encore avec cette couleur.',travel_none:"Ajoutez d'abord des pièces.",budget:'Budget du mois',budget_amount:'Montant',budget_rank:'Classer les idées',budget_title:'Quoi acheter en premier',budget_hint:'Les manques de votre garde-robe classés selon le budget.',budget_empty:'Votre garde-robe couvre déjà l’essentiel.',share:'Partager la tenue',share_text:'La tenue du jour, de ma garde-robe',archive_year:'Archive de l’année',archive_month:'Mois',makeup:'Maquillage',makeup_bag:'Trousse de maquillage',add_product:'Ajouter un produit',mk_type:'Type',mk_shade:'Nuance',mk_name:'Nom de la nuance',mk_brand:'Marque',mk_opened:'Ouvert le',mk_save:'Enregistrer',mk_lip:'Rouge à lèvres',mk_foundation:'Fond de teint',mk_eyeshadow:'Fard à paupières',mk_blush:'Blush',mk_mascara:'Mascara',mk_liner:'Eye-liner',mk_match:'Les nuances qui vont avec la tenue du jour',mk_none:'Pas encore de produits — ajoutez le premier.',mk_expired:'Périmé',mk_months:'mois ouvert',mk_left:'restant',mk_nomatch:'Aucune nuance ne correspond encore à cette tenue.',offline:'hors ligne'}
+  none:'Aucun',phone_title:'Numéro de téléphone',phone_cc:'Indicatif',phone_num:'Numéro',phone_note:"Votre numéro est enregistré pour votre compte dans l’application et parvient au propriétaire de l’application ; il n’est donné à personne d’autre.",phone_continue:'Continuer',phone_edit:'Changer le numéro',phone_err:'Ce numéro semble incorrect — vérifiez l’indicatif et le numéro',phone_saved:'Numéro enregistré',phone_once:'Demandé une seule fois sur cet appareil — ensuite l’appli s’ouvre directement, et vous pouvez changer le numéro dans les réglages.',reg_pending:'Enregistré sur cet appareil, pas encore envoyé au serveur.',reg_sent:'Envoyé au serveur.',reg_failed:'Enregistré sur cet appareil ; l’envoi a échoué et sera réessayé.',reg_yours:'Votre numéro',friends:'Amies',friends_title:'Amies par code',my_code:'Votre code',copy_code:'Copier le code',join_code:'Le code de votre amie',join:'Ajouter',friend_added:'Ajoutée',no_friends:'Pas encore d’amies — partagez votre code ou saisissez le sien.',chat:'Discussion',chat_ph:'Écrivez un message…',send:'Envoyer',leave:'Supprimer l’amitié',local_only:'Cette discussion reste sur cet appareil — les messages ne sont encore envoyés à personne.',chat_live:'Vos messages arrivent sur son téléphone.',code_loading:'Préparation de votre code…',code_notfound:'Ce code n’existe pas — vérifiez les lettres',code_notready:'Le code n’est pas prêt — réessayez dans un instant.',code_new:'Votre nouveau code',iab_title:'Ce navigateur est limité',iab_body:'Ouvrez-le dans Chrome ou Safari pour qu’il fonctionne bien.',iab_copy:'Copier le lien',code_hint2:'Le code est un peu long — envoyez celui ci-dessus à votre amie, elle le colle ici. Pas de recherche, pas d’inconnus.',not_delivered:'Pas encore envoyé',code_hint:'Un code s’échange entre vous deux seulement ; pas de recherche, pas d’inconnus.',friend_name:'Son nom',travel:'Liste de voyage',travel_days:'Jours',travel_build:'Créer la liste',travel_title:'À emporter',travel_hint:'Une liste tirée de votre garde-robe pour ces jours et cette météo.',colors:'Accord des couleurs',colors_pick:'Choisissez une couleur',colors_with:'Va avec',colors_none:'Aucune autre pièce ne va encore avec cette couleur.',travel_none:"Ajoutez d'abord des pièces.",budget:'Budget du mois',budget_amount:'Montant',budget_rank:'Classer les idées',budget_title:'Quoi acheter en premier',budget_hint:'Les manques de votre garde-robe classés selon le budget.',budget_empty:'Votre garde-robe couvre déjà l’essentiel.',share:'Partager la tenue',share_text:'La tenue du jour, de ma garde-robe',archive_year:'Archive de l’année',archive_month:'Mois',makeup:'Maquillage',makeup_bag:'Trousse de maquillage',add_product:'Ajouter un produit',mk_type:'Type',mk_shade:'Nuance',mk_name:'Nom de la nuance',mk_brand:'Marque',mk_opened:'Ouvert le',mk_save:'Enregistrer',mk_lip:'Rouge à lèvres',mk_foundation:'Fond de teint',mk_eyeshadow:'Fard à paupières',mk_blush:'Blush',mk_mascara:'Mascara',mk_liner:'Eye-liner',mk_match:'Les nuances qui vont avec la tenue du jour',mk_none:'Pas encore de produits — ajoutez le premier.',mk_expired:'Périmé',mk_months:'mois ouvert',mk_left:'restant',mk_nomatch:'Aucune nuance ne correspond encore à cette tenue.',offline:'hors ligne'}
 };
 var LANG_KEY=NS+'.lang.v1';
 var LANG=(function(){try{var v=localStorage.getItem(LANG_KEY);if(v&&I18N[v])return v;}catch(e){}return 'ar';})();
@@ -753,6 +762,7 @@ function screenPhone(editing){
   if(PH.err)h+='<p class="sub" style="color:#a4406a;font-weight:700">'+esc(t('phone_err'))+'</p>';
   h+='<button class="btn primary block" id="pGo" style="margin-top:14px">'+esc(t('phone_continue'))+'</button>';
   h+='<p class="sub" style="margin-top:14px">'+esc(t('phone_note'))+'</p>';
+  if(!editing)h+='<p class="sub" style="margin-top:8px;font-weight:700">'+esc(t('phone_once'))+'</p>';
   h+='</section></div>';
   return h;
 }
@@ -1404,30 +1414,56 @@ function screenCheck(){
 }
 
 /* ---------------- ترحيب صوتي — welcome voice ---------------- */
-var GREET={el:null,played:false};
+var GREET={el:null,played:false,listening:false};
 function greetMuted(){return !!((DB.settings||{}).muteGreet);}
-function setGreetMuted(v){DB.settings=DB.settings||{};DB.settings.muteGreet=!!v;save();render();}
+function setGreetMuted(v){
+  DB.settings=DB.settings||{};DB.settings.muteGreet=!!v;save();
+  if(v&&GREET.el){try{GREET.el.pause();}catch(e){}GREET.played=true;markGreet('off');}
+  render();
+}
 function markGreet(state){try{document.documentElement.setAttribute('data-greet',state);}catch(e){}}
+function greetAudio(){
+  if(!GREET.el){
+    GREET.el=new Audio('./welcome.mp3');
+    GREET.el.preload='auto';
+    GREET.el.volume=0.9;
+  }
+  return GREET.el;
+}
+/* محاولة تلقائية عند الفتح — لو المتصفح رفض، بنستنى أول لمسة */
+function greetTry(){
+  if(GREET.played||greetMuted())return false;
+  var pr;
+  try{pr=greetAudio().play();}catch(e){markGreet('blocked');return false;}
+  if(pr&&pr.then){
+    pr.then(function(){GREET.played=true;markGreet('played');}).catch(function(){GREET.played=false;markGreet('blocked');armGreet();});
+    return true;
+  }
+  GREET.played=true;markGreet('played');return true;
+}
+/* من داخل لمسة المستخدم */
 function playGreet(){
-  if(GREET.played)return;
-  if(greetMuted()){markGreet('off');return;}
-  GREET.played=true;
-  try{
-    if(!GREET.el){
-      GREET.el=new Audio('./welcome.mp3');
-      GREET.el.preload='auto';
-      GREET.el.volume=0.9;
-    }
-    var pr=GREET.el.play();
-    markGreet('played');
-    if(pr&&pr.catch)pr.catch(function(){markGreet('blocked');});
-  }catch(e){markGreet('blocked');}
+  if(GREET.played||greetMuted())return;
+  var pr;
+  try{pr=greetAudio().play();}catch(e){markGreet('blocked');return;}
+  GREET.played=true;markGreet('played');
+  if(pr&&pr.catch)pr.catch(function(){GREET.played=false;markGreet('blocked');armGreet();});
 }
 function armGreet(){
-  if(GREET.played||greetMuted())return;
-  var once=function(){playGreet();document.removeEventListener('pointerdown',once,true);document.removeEventListener('click',once,true);};
+  if(GREET.listening||GREET.played||greetMuted())return;
+  GREET.listening=true;
+  var once=function(){
+    document.removeEventListener('pointerdown',once,true);
+    document.removeEventListener('click',once,true);
+    GREET.listening=false;
+    if(!GREET.played)playGreet();
+  };
   document.addEventListener('pointerdown',once,true);
   document.addEventListener('click',once,true);
+}
+function greetBoot(){
+  if(greetMuted()){markGreet('off');return;}
+  if(!greetTry())armGreet();
 }
 /* ---------------- ثيمات — themes ---------------- */
 var THEMES={
@@ -1746,7 +1782,7 @@ $('#mshot').onclick=shoot;
 window.addEventListener('hashchange',render);
 touchStreak();
 applyTheme();
-if(isRegistered())armGreet();
+greetBoot();
 if(DB.reg&&DB.reg.status!=='sent'){setTimeout(function(){submitRegistration(DB.reg);},900);}
 try{if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){});});}}catch(e){}
 applyDir();
