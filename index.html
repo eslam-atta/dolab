@@ -803,55 +803,68 @@ function screenLang(){
 
 /* ---------------- مكتبة — Library ---------------- */
 /* ====== صيحات الموسم: البيانات هنا فقط. لتحديث الصيحات عدّلي TRENDS بس (id, season, date, src, t/b/own في التلات لغات). مفيش كود محتاج يتغير. ====== */
-var TRENDS=[
-{id:"t1",date:"2026-11-19",season:{ar:"خريف وشتا ٢٠٢٦",en:"Autumn/Winter 2026",fr:"Automne-hiver 2026"},
- src:"https://www.almasryalyoum.com/news/details/4414483",srcName:"المصري اليوم",types:["top","outer"],
- t:{ar:"الوردي القوي رجع",en:"Strong pink is back",fr:"Le rose vif revient"},
- b:{ar:"الفوشيا والوردي الفاقع من أبرز ألوان الموسم، وبيتلبسوا في قطعة واحدة بس — بلوزة أو جاكيت — على ملابس هادية. القطعة هي البطلة والباقي بيختفي.",
-    en:"Fuchsia and hot pink are among the season’s headline colours, worn as a single piece — a blouse or a jacket — against quiet clothes. The piece leads; the rest steps back.",
-    fr:"Le fuchsia et le rose vif comptent parmi les couleurs du moment, portés en une seule pièce — blouse ou veste — sur des vêtements calmes. La pièce mène, le reste s’efface."},
- own:{ar:"توب أو جاكيت عندك باللون ده، فوق بنطلون محايد — من غير شراء حاجة.",en:"A top or jacket you own in that colour, over neutral trousers — nothing to buy.",fr:"Un haut ou une veste que vous avez dans cette couleur, sur un pantalon neutre — rien à acheter."}},
-{id:"t2",date:"2026-12-10",season:{ar:"شتا ٢٠٢٦",en:"Winter 2026",fr:"Hiver 2026"},
- src:"https://www.masrawy.com/howa_w_hya/fashion-moda/details/2026/12/10/3091942",srcName:"مصراوي",types:["acc","outer","top"],
- t:{ar:"بروش الزهور على الياقة",en:"Flower brooches on the collar",fr:"Broches fleuries au col"},
- b:{ar:"دبابيس زهور بقماش وريش ومعدن، بتتحط على الياقات والمعاطف والسترات. الإكسسوار بقى هو اللي بيبني اللوك مش بس بيكمّله.",
-    en:"Flower pins in fabric, feathers and metal, placed on collars, coats and jackets. The accessory now builds the look rather than finishing it.",
-    fr:"Des épingles fleuries en tissu, plumes et métal, sur les cols, manteaux et vestes. L’accessoire construit la tenue au lieu de la terminer."},
- own:{ar:"أي بروش أو دبوس عندك على ياقة قميص أو جاكيت — الأثر نفسه من غير شراء.",en:"Any brooch or pin you own, on a shirt collar or jacket — same effect, no purchase.",fr:"Une broche ou une épingle que vous avez, sur un col de chemise ou une veste — même effet, sans achat."}},
-{id:"t3",date:"2026-12-10",season:{ar:"شتا ٢٠٢٦",en:"Winter 2026",fr:"Hiver 2026"},
- src:"https://www.masrawy.com/howa_w_hya/fashion-moda/details/2026/12/10/3091942",srcName:"مصراوي",types:["acc"],
- t:{ar:"نظارات بإطار عريض",en:"Wide-frame glasses",fr:"Lunettes à large monture"},
- b:{ar:"إطارات عريضة بتغطي مساحة كبيرة من الوش، بتصميمات رياضية ومستقبلية. النظارة بقت قطعة أساسية في اللوك.",
-    en:"Wide frames covering a large part of the face, in sporty and futuristic shapes. The glasses become a main piece, not a detail.",
-    fr:"Des montures larges couvrant une grande partie du visage, aux formes sportives et futuristes. Les lunettes deviennent une pièce principale."},
- own:{ar:"لو عندك نظارة بإطار عريض، اعمليها محور اللوك وخلي الباقي بسيط.",en:"If you own wide frames, make them the centre of the outfit and keep the rest simple.",fr:"Si vous avez une large monture, faites-en le centre de la tenue et gardez le reste simple."}},
-{id:"t4",date:"2026-12-10",season:{ar:"شتا ٢٠٢٦",en:"Winter 2026",fr:"Hiver 2026"},
- src:"https://www.masrawy.com/howa_w_hya/fashion-moda/details/2026/12/10/3091942",srcName:"مصراوي",types:["acc","outer","bottom"],
- t:{ar:"أحزمة بأبازيم كبيرة",en:"Big-buckle belts",fr:"Ceintures à grande boucle"},
- b:{ar:"أحزمة مستوحاة من الغرب الأمريكي بأبازيم كبيرة، بتتلبس فوق المعاطف والبنطلونات والقطع البسيطة، وبتغيّر شكلها من غير ما تغيّري القطعة.",
-    en:"Western-inspired belts with large buckles, worn over coats, trousers and plain pieces, changing their shape without changing the garment.",
-    fr:"Des ceintures d’inspiration western à grande boucle, portées sur les manteaux, les pantalons et les pièces simples, et qui changent leur allure."},
- own:{ar:"حزام عندك فوق معطف أو بلوزة واسعة — أرخص طريقة تتبعي الصيحة.",en:"A belt you own over a coat or a loose blouse — the cheapest way to follow this.",fr:"Une ceinture que vous avez sur un manteau ou une blouse ample — la façon la moins chère de suivre."}},
-{id:"t5",date:"2026-10-31",season:{ar:"خريف ٢٠٢٦",en:"Autumn 2026",fr:"Automne 2026"},
- src:"https://www.youm7.com/story/2026/10/31/7594274",srcName:"اليوم السابع",types:["outer","top"],
- t:{ar:"طبقات ومعاطف أوفر سايز",en:"Layers and oversized coats",fr:"Couches et manteaux oversize"},
- b:{ar:"الطبقات والمعاطف الأوفر سايز والفرو الصناعي من صيحات الموسم. في القاهرة الطبقة الخفيفة أهم من المعطف التقيل، فالملمس بيلعب دور الطبقات.",
-    en:"Layering, oversized coats and faux fur are part of the season. In Cairo a light layer matters more than a heavy coat, so texture does the work of layers.",
-    fr:"Les couches, les manteaux oversize et la fausse fourrure font partie de la saison. Au Caire, une couche légère compte plus qu’un manteau lourd ; la matière fait le travail."},
- own:{ar:"معطف أو جاكيت أوفر سايز عندك فوق طبقة خفيفة — أو فرو صناعي كطبقة خارجية.",en:"An oversized coat or jacket you own over a light layer, or faux fur as the outer layer.",fr:"Un manteau ou une veste oversize sur une couche légère, ou de la fausse fourrure en couche externe."}},
-{id:"t6",date:"2026-09-21",season:{ar:"خريف ٢٠٢٦",en:"Autumn 2026",fr:"Automne 2026"},
- src:"https://www.elle.eg/ar/the-fall-forecast-7-styling-shifts-for-the-season/",srcName:"ELLE Egypt",types:["bottom","dress","shoes"],
- t:{ar:"جوارب ملوّنة ونسب غير معتادة",en:"Coloured tights and odd proportions",fr:"Collants colorés et proportions inattendues"},
- b:{ar:"الجوارب السودة بقت على الحياد: الموسم ده جوارب ملوّنة — أزرق بودري، لافندر، وردي ناعم — بتكمّل اللوك بدل ما تختفي تحته. ومعاها لعب في النسب: قطعة أطول أو أعرض من المعتاد.",
-    en:"Black tights step aside this season: coloured ones — powder blue, lavender, soft pink — carry the outfit instead of hiding under it. Alongside that, proportions get shifted: one piece longer or wider than usual.",
-    fr:"Les collants noirs passent au second plan : place aux colorés — bleu poudré, lavande, rose pâle — qui portent la tenue au lieu de disparaître dessous. Et des proportions décalées : une pièce plus longue ou plus large que d’habitude."},
- own:{ar:"جيبة أو فستان قصير عندك + جوارب ملوّنة = التغيير الأرخص في اللوك.",en:"A skirt or short dress you own plus coloured tights is the cheapest change you can make.",fr:"Une jupe ou une robe courte que vous avez avec des collants colorés : le changement le moins cher."}}
-];
+
+var DEFAULT_COUNTRY="dz";
+/* ====== صيحات الموسم: البيانات هنا بس. لإضافة بلد: زوّدي مفتاح جديد في TRENDS_BY_COUNTRY (season, date, src, t/b/own بالتلات لغات). مفيش كود محتاج يتغير. ====== */
+var TRENDS_BY_COUNTRY={
+dz:[
+{id:"dz1",date:"2026-08-02",season:{ar:"صيف ٢٠٢٦",en:"Summer 2026",fr:"Été 2026"},
+ src:"https://dropdz.space/ar/blog/mode-gen-z-y2k-algerie",srcName:"Dropdz",types:["bottom","top","shoes"],
+ t:{ar:"ستريت وير وقصّات واسعة وY2K",en:"Streetwear, baggy cuts and Y2K",fr:"Streetwear, coupes baggy et Y2K"},
+ b:{ar:"جيلها في الجزائر بيلبس ستريت وير: بنطلونات واسعة وكارغو، هوديز وتيشيرتات أوفر سايز، وستايل الألفينات (Y2K) رجع معاهم على تيك توك وإنستجرام.",
+    en:"Her generation in Algeria wears streetwear: wide and cargo trousers, hoodies and oversized tees, and the Y2K look came back with them on TikTok and Instagram.",
+    fr:"Sa génération en Algérie porte du streetwear : pantalons larges et cargo, hoodies et t-shirts oversize, et le look Y2K est revenu avec elle sur TikTok et Instagram."},
+ own:{ar:"بنطلون واسع أو كارغو عندك + توب أو تيشيرت أوفر سايز + سنيكرز. لو عندك قطعة واسعة واحدة، ده أول لوك تجربيه.",
+    en:"A wide or cargo trouser you own, an oversized top or tee, sneakers. One loose piece is enough to start.",
+    fr:"Un pantalon large ou cargo que vous avez, un haut ou t-shirt oversize, des baskets. Une seule pièce ample suffit pour commencer."}},
+{id:"dz2",date:"2026-12-12",season:{ar:"شتا ٢٠٢٦",en:"Winter 2026",fr:"Hiver 2026"},
+ src:"https://www.jeune-independant.net/de-el-bala-au-thrift-la-fripe-reinvente-la-mode-urbaine-en-algerie/",srcName:"Le Jeune Indépendant",types:["top","outer","bottom"],
+ t:{ar:"الفريپ (الملابس المستعملة) كموضة حضرية",en:"The fripe as urban fashion",fr:"La fripe comme mode urbaine"},
+ b:{ar:"الفريپ، اللي كان «البلّة»، بقى موضة حضرية في الجزائر مش بس بديل رخيص: قطعة قديمة بتتنسّق من جديد وبتطلع بلوك مختلف تمامًا.",
+    en:"The fripe, once just “el-bala”, has become urban fashion in Algeria, not only a cheap alternative: an old piece restyled comes out as a completely different look.",
+    fr:"La fripe, autrefois « el-bala », est devenue une mode urbaine en Algérie, pas seulement une alternative bon marché : une pièce ancienne retravaillée donne un look tout autre."},
+ own:{ar:"أي قطعة مستعملة أو قديمة عندك: غيّري التنسيق بدل الشراء — حزام، طبقة فوقها، أو جزمة مختلفة.",
+    en:"Any second-hand or old piece you own: change how you style it instead of buying — a belt, a layer over it, different shoes.",
+    fr:"Une pièce d’occasion ou ancienne que vous avez : changez le styling au lieu d’acheter — une ceinture, une couche, d’autres chaussures."}},
+{id:"dz3",date:"2026-08-27",season:{ar:"صيف ٢٠٢٦",en:"Summer 2026",fr:"Été 2026"},
+ src:"https://www.fashionracha.com/2026/08/gnader-saif-2026_09025360.html",srcName:"Fashion Racha",types:["dress","acc","shoes"],
+ t:{ar:"قنادر صيف حديثة",en:"Modern summer guenadri",fr:"Guenadri d’été modernes"},
+ b:{ar:"القنادر الصيفية الموسم ده بقماش خفيف وقصّات مريحة، والتفاصيل التقليدية فيها بتتنسّق بشكل معاصر مش فولكلوري.",
+    en:"This season’s summer guenadri use light fabric and easy cuts, with their traditional details styled in a modern way rather than a folkloric one.",
+    fr:"Les guenadri d’été de cette saison jouent la matière légère et les coupes faciles, avec des détails traditionnels stylés de façon moderne."},
+ own:{ar:"قندورة أو فستان بقماش خفيف عندك + حزام أو جزمة بسيطة بيخلّيها تبان معاصرة.",
+    en:"A guenadra or light-fabric dress you own, with a belt or simple shoes, reads modern.",
+    fr:"Une guenadra ou une robe légère que vous avez, avec une ceinture ou des chaussures simples, paraît moderne."}},
+{id:"dz4",date:"2026-04-30",season:{ar:"مواسم ٢٠٢٥–٢٠٢٦",en:"Seasons 2025–2026",fr:"Saisons 2025-2026"},
+ src:"https://www.dzirielle.com/article/selection-karakou-2026-dzirielle-createurs-algeriens",srcName:"Dzirielle",
+ src2:"https://www.fashionracha.com/2025/12/algerian-bridal-trends-2026-karako-kaftan.html",srcName2:"Fashion Racha",
+ types:["dress","acc"],
+ t:{ar:"الكاراكو والقفطان للمناسبات",en:"Karakou and kaftan for occasions",fr:"Karakou et caftan pour les grandes occasions"},
+ b:{ar:"الكاراكو والقفطان هما لبس الأعراس والمناسبات، وبيتجدّدوا كل موسم عند المصممين الجزائريين — القصّة والتطريز بيتغيروا، واللبسة نفسها بتفضل.",
+    en:"The karakou and the kaftan are the dress for weddings and occasions, renewed each season by Algerian designers: the cut and embroidery change, the garment stays.",
+    fr:"Le karakou et le caftan restent la tenue des mariages et des grandes occasions, renouvelés chaque saison par les créateurs algériens : la coupe et la broderie changent, la pièce reste."},
+ own:{ar:"قطعة مناسباتك (كاراكو أو قفطان أو فستان مطرّز) + إكسسوار بسيط = لوك حديث بدل ما تشتري جديد.",
+    en:"Your occasion piece (karakou, kaftan or an embroidered dress) plus one simple accessory reads modern without buying anything.",
+    fr:"Votre pièce de cérémonie (karakou, caftan ou robe brodée) avec un accessoire simple paraît moderne sans rien acheter."}},
+{id:"dz5",date:"2025-11-08",season:{ar:"كل المواسم",en:"All seasons",fr:"Toutes saisons"},
+ src:"https://www.dzirielle.com/article/marques-algeriennes-pret-a-porter-a-suivre",srcName:"Dzirielle",types:["top","bottom","outer"],
+ t:{ar:"ماركات جزائرية جاهزة للملابس اليومية",en:"Algerian ready-to-wear for every day",fr:"Prêt-à-porter algérien du quotidien"},
+ b:{ar:"في ماركات جزائرية جاهزة (pret-à-porter) بتصمم قطع عملية للبس كل يوم، وقريبة من اللي بتلبسيه فعلًا بدل قطع العروض.",
+    en:"Algerian ready-to-wear labels design practical pieces for every day, closer to what you actually wear than runway pieces.",
+    fr:"Des marques algériennes de prêt-à-porter dessinent des pièces pratiques du quotidien, plus proches de ce que vous portez vraiment."},
+ own:{ar:"قبل ما تشتري، قارني القطعة باللي عندك في الدولاب: لو مش هتتلبس مع تلات حاجات موجودة، سيبها.",
+    en:"Before buying, compare it with what you own: if it does not work with three existing pieces, leave it.",
+    fr:"Avant d’acheter, comparez avec ce que vous possédez : si elle ne va pas avec trois pièces existantes, laissez-la."}}
+]};
+
+function myCountry(){var st=(DB.settings||{}).country;return st||DEFAULT_COUNTRY;}
+function trendsFor(k){return (TRENDS_BY_COUNTRY[k]||[]);}
+function allTrends(){var o=[];Object.keys(TRENDS_BY_COUNTRY).forEach(function(k){o=o.concat(TRENDS_BY_COUNTRY[k]||[]);});return o;}
 
 var LK={
- ar:{lib:"المكتبة",lib_hint:"حاجات ترجعي لها في أي وقت — من غير نت.",lib_style:"أساسيات التنسيق",lib_makeup:"دليل المكياج",lib_skin:"روتين البشرة والشعر",lib_looks:"أفكار لوكات",lib_tip:"نصيحة اليوم",lib_search_ph:"دوّري في المكتبة وفي دولابك…",lib_none:"مفيش نتيجة للبحث ده.",lib_results:"نتيجة",lib_from_wardrobe:"من دولابك",lib_read:"اقرأي",lib_favs:"المفضلة",lib_fav_add:"ضيفي للمفضلة",lib_fav_remove:"شيلها من المفضلة",lib_fav_empty:"لسه مفيش حاجة في المفضلة. اضغطي النجمة على أي كارت أو لوك أو قطعة.",cont_title:"كمّلي من حيث ما وقفتي",streak:"{n} يوم متتابع",lib_have:"عندك {n}",lib_missing:"ناقص",lib_build:"اعملي الطقم من دولابي",lib_need:"محتاجة قطعة {t} الأول",lib_tip_of:"نصيحة اليوم",lib_cards:"كارت",lib_trends:"صيحات الموسم",lib_where:"من دولابك",lib_source:"المصدر",lib_season:"الموسم",lib_date:"التاريخ",lib_trends_hint:"صيحات منشورة في مصر، كل واحدة بمصدرها وتاريخها."},
- en:{lib:"Library",lib_hint:"Things to come back to, any time — no internet needed.",lib_style:"Styling basics",lib_makeup:"Makeup guide",lib_skin:"Skin and hair routine",lib_looks:"Look ideas",lib_tip:"Today's tip",lib_search_ph:"Search the library and your wardrobe…",lib_none:"Nothing matches that search.",lib_results:"results",lib_from_wardrobe:"From your wardrobe",lib_read:"Read",lib_favs:"Favourites",lib_fav_add:"Add to favourites",lib_fav_remove:"Remove from favourites",lib_fav_empty:"Nothing saved yet. Tap the star on any card, look or item.",cont_title:"Continue where you left off",streak:"{n} days in a row",lib_have:"You have {n}",lib_missing:"Missing",lib_build:"Build it from my wardrobe",lib_need:"You need a {t} first",lib_tip_of:"Today's tip",lib_cards:"cards",lib_trends:"Season trends",lib_where:"From your wardrobe",lib_source:"Source",lib_season:"Season",lib_date:"Date",lib_trends_hint:"Trends reported in Egypt, each with its source and date."},
- fr:{lib:"Bibliothèque",lib_hint:"Des choses à retrouver à tout moment — sans internet.",lib_style:"Les bases du style",lib_makeup:"Guide maquillage",lib_skin:"Routine peau et cheveux",lib_looks:"Idées de looks",lib_tip:"Le conseil du jour",lib_search_ph:"Cherchez dans la bibliothèque et votre garde-robe…",lib_none:"Aucun résultat pour cette recherche.",lib_results:"résultats",lib_from_wardrobe:"De votre garde-robe",lib_read:"Lire",lib_favs:"Favoris",lib_fav_add:"Ajouter aux favoris",lib_fav_remove:"Retirer des favoris",lib_fav_empty:"Rien d’enregistré. Touchez l’étoile sur une fiche, un look ou une pièce.",cont_title:"Reprendre où vous étiez",streak:"{n} jours de suite",lib_have:"Vous en avez {n}",lib_missing:"Manque",lib_build:"Créer avec ma garde-robe",lib_need:"Il vous faut d’abord un {t}",lib_tip_of:"Le conseil du jour",lib_cards:"fiches",lib_trends:"Tendances de la saison",lib_where:"De votre garde-robe",lib_source:"Source",lib_season:"Saison",lib_date:"Date",lib_trends_hint:"Des tendances publiées en Égypte, chacune avec sa source et sa date."}
+ ar:{lib:"المكتبة",lib_hint:"حاجات ترجعي لها في أي وقت — من غير نت.",lib_style:"أساسيات التنسيق",lib_makeup:"دليل المكياج",lib_skin:"روتين البشرة والشعر",lib_looks:"أفكار لوكات",lib_tip:"نصيحة اليوم",lib_search_ph:"دوّري في المكتبة وفي دولابك…",lib_none:"مفيش نتيجة للبحث ده.",lib_results:"نتيجة",lib_from_wardrobe:"من دولابك",lib_read:"اقرأي",lib_favs:"المفضلة",lib_fav_add:"ضيفي للمفضلة",lib_fav_remove:"شيلها من المفضلة",lib_fav_empty:"لسه مفيش حاجة في المفضلة. اضغطي النجمة على أي كارت أو لوك أو قطعة.",cont_title:"كمّلي من حيث ما وقفتي",streak:"{n} يوم متتابع",lib_have:"عندك {n}",lib_missing:"ناقص",lib_build:"اعملي الطقم من دولابي",lib_need:"محتاجة قطعة {t} الأول",lib_tip_of:"نصيحة اليوم",lib_cards:"كارت",lib_trends:"صيحات الموسم",lib_where:"من دولابك",lib_source:"المصدر",lib_season:"الموسم",lib_date:"التاريخ",lib_trends_hint:"صيحات منشورة، كل واحدة بمصدرها وتاريخها.",lib_intl:"عالمي",lib_country:"البلد",lib_intl_note:"مفيش صيحات محلية منشورة للبلد دي لسه — اللي تحت صيحات عالمية من مصادر منشورة، مش صيحات محلية."},
+ en:{lib:"Library",lib_hint:"Things to come back to, any time — no internet needed.",lib_style:"Styling basics",lib_makeup:"Makeup guide",lib_skin:"Skin and hair routine",lib_looks:"Look ideas",lib_tip:"Today's tip",lib_search_ph:"Search the library and your wardrobe…",lib_none:"Nothing matches that search.",lib_results:"results",lib_from_wardrobe:"From your wardrobe",lib_read:"Read",lib_favs:"Favourites",lib_fav_add:"Add to favourites",lib_fav_remove:"Remove from favourites",lib_fav_empty:"Nothing saved yet. Tap the star on any card, look or item.",cont_title:"Continue where you left off",streak:"{n} days in a row",lib_have:"You have {n}",lib_missing:"Missing",lib_build:"Build it from my wardrobe",lib_need:"You need a {t} first",lib_tip_of:"Today's tip",lib_cards:"cards",lib_trends:"Season trends",lib_where:"From your wardrobe",lib_source:"Source",lib_season:"Season",lib_date:"Date",lib_trends_hint:"Reported trends, each with its source and date.",lib_intl:"International",lib_country:"Country",lib_intl_note:"No local trends published for this country yet — the ones below are international, from published sources, not local ones."},
+ fr:{lib:"Bibliothèque",lib_hint:"Des choses à retrouver à tout moment — sans internet.",lib_style:"Les bases du style",lib_makeup:"Guide maquillage",lib_skin:"Routine peau et cheveux",lib_looks:"Idées de looks",lib_tip:"Le conseil du jour",lib_search_ph:"Cherchez dans la bibliothèque et votre garde-robe…",lib_none:"Aucun résultat pour cette recherche.",lib_results:"résultats",lib_from_wardrobe:"De votre garde-robe",lib_read:"Lire",lib_favs:"Favoris",lib_fav_add:"Ajouter aux favoris",lib_fav_remove:"Retirer des favoris",lib_fav_empty:"Rien d’enregistré. Touchez l’étoile sur une fiche, un look ou une pièce.",cont_title:"Reprendre où vous étiez",streak:"{n} jours de suite",lib_have:"Vous en avez {n}",lib_missing:"Manque",lib_build:"Créer avec ma garde-robe",lib_need:"Il vous faut d’abord un {t}",lib_tip_of:"Le conseil du jour",lib_cards:"fiches",lib_trends:"Tendances de la saison",lib_where:"De votre garde-robe",lib_source:"Source",lib_season:"Saison",lib_date:"Date",lib_trends_hint:"Des tendances publiées, chacune avec sa source et sa date.",lib_intl:"International",lib_country:"Pays",lib_intl_note:"Aucune tendance locale publiée pour ce pays pour l’instant — celles ci-dessous sont internationales, issues de sources publiées."}
 };
 Object.keys(LK).forEach(function(l){for(var k in LK[l])I18N[l][k]=LK[l][k];});
 
@@ -1066,13 +1079,16 @@ function screenLooks(){
   return h;
 }
 function screenTrends(){
+  var ck=myCountry(),list=trendsFor(ck),isIntl=false;
+  if(!list.length){list=allTrends();isIntl=true;}
   var h='<div class="wrap"><div class="top"><button class="iconbtn" data-go="#/lib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div style="flex:1"><h1 style="font-size:22px">'+esc(t("lib_trends"))+'</h1><div class="sub">'+esc(t("lib_trends_hint"))+'</div></div></div>';
-  TRENDS.slice().sort(function(a,b){return a.date<b.date?1:-1;}).forEach(function(tr){
+  if(isIntl)h+='<section class="card"><p class="sub" style="margin:0;font-size:12.5px">'+esc(t("lib_intl_note"))+'</p></section>';
+  list.slice().sort(function(a,b){return a.date<b.date?1:-1;}).forEach(function(tr){
     var chips=(tr.types||[]).map(function(ty){var n=typeCount(ty);return '<span class="tag" style="margin:2px 4px 2px 0">'+esc(t("type_"+ty))+' · '+esc(n?t("lib_have").replace("{n}",n):t("lib_missing"))+'</span>';}).join('');
     h+='<section class="card"><div class="row"><h2 style="flex:1">'+esc(tr.t[LANG]||tr.t.ar)+'</h2>'+starHTML("trend:"+tr.id)+'</div>'+
       '<p style="margin:8px 0 0;font-size:14.5px">'+esc(tr.b[LANG]||tr.b.ar)+'</p>'+
       '<div style="margin-top:10px;padding:10px 12px;background:var(--rose-l);border-radius:14px"><b style="font-size:12.5px">'+esc(t("lib_where"))+'</b><p style="margin:4px 0 0;font-size:13.5px">'+esc(tr.own[LANG]||tr.own.ar)+'</p><div style="margin-top:6px">'+chips+'</div></div>'+
-      '<p class="sub" style="margin:10px 0 0;font-size:12px">'+esc(tr.season[LANG]||tr.season.ar)+' · '+esc(tr.date)+' · <a href="'+esc(tr.src)+'" target="_blank" rel="noopener">'+esc(t("lib_source"))+': '+esc(tr.srcName)+'</a></p></section>';
+      '<p class="sub" style="margin:10px 0 0;font-size:12px">'+esc(tr.season[LANG]||tr.season.ar)+' · '+esc(tr.date)+' · <a href="'+esc(tr.src)+'" target="_blank" rel="noopener">'+esc(tr.srcName)+'</a>'+(tr.src2?' · <a href="'+esc(tr.src2)+'" target="_blank" rel="noopener">'+esc(tr.srcName2)+'</a>':'')+'</p></section>';
   });
   h+='</div>';
   return h;
@@ -1086,7 +1102,7 @@ function screenFavs(){
     var p=k.split(":"),id=p[1],title="",go_="";
     if(p[0]==="card"){var c=libCard(id);if(c){title=c.t[LANG]||c.t.ar;go_="#/lib";}else return;}
     else if(p[0]==="look"){var l=lookById(id);if(l){title=l.n[LANG]||l.n.ar;go_="#/lib/looks";}else return;}
-    else if(p[0]==="trend"){var tr=null;TRENDS.forEach(function(x){if(x.id===id)tr=x;});if(!tr)return;title=tr.t[LANG]||tr.t.ar;go_="#/lib/trends";}
+    else if(p[0]==="trend"){var tr=null;allTrends().forEach(function(x){if(x.id===id)tr=x;});if(!tr)return;title=tr.t[LANG]||tr.t.ar;go_="#/lib/trends";}
     else if(p[0]==="item"){var it=byId(id);if(it){title=it.name||t("type_"+it.type);go_="#/item/"+id;}else return;}
     h+='<div class="kv"><span style="flex:1"><a href="'+go_+'">'+esc(title)+'</a></span>'+starHTML(k)+'</div>';
   });
@@ -1105,7 +1121,7 @@ function libSearch(q){
     var tx=((l.n[LANG]||l.n.ar)+" "+(l.d[LANG]||l.d.ar)).toLowerCase();
     if(tx.indexOf(q)>=0)out.push('<div class="kv"><span style="flex:1"><a href="#/lib/looks">'+esc(l.n[LANG]||l.n.ar)+'</a><br><span class="sub" style="font-size:12px">'+esc(t("lib_looks"))+'</span></span>'+starHTML("look:"+l.id)+'</div>');
   });
-  TRENDS.forEach(function(tr){
+  allTrends().forEach(function(tr){
     var tx=((tr.t[LANG]||tr.t.ar)+" "+(tr.b[LANG]||tr.b.ar)+" "+(tr.own[LANG]||tr.own.ar)).toLowerCase();
     if(tx.indexOf(q)>=0)out.push('<div class="kv"><span style="flex:1"><a href="#/lib/trends">'+esc(tr.t[LANG]||tr.t.ar)+'</a><br><span class="sub" style="font-size:12px">'+esc(t("lib_trends"))+'</span></span>'+starHTML("trend:"+tr.id)+'</div>');
   });
