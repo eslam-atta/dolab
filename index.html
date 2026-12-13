@@ -14,7 +14,7 @@
 :root{
   --bg:#f8f4f1; --bg2:#f3eae6; --card:#fffefd; --line:rgba(120,80,95,.10);
   --ink:#2f2228; --ink2:#7a626b; --ink3:#a8939b;
-  --rose:#b8446b; --rose-d:#9c3055; --rose-l:#f7e3ea;
+  --rose:#b8446b; --rose-d:#9c3055; --rose-l:#f7e3ea; --on-rose:#fff;
   --sand:#efe4dc; --sage:#e2e8e2; --gold:#c9a227;
   --r:24px; --r2:18px;
   --shadow:0 1px 2px rgba(90,50,65,.05),0 12px 28px rgba(90,50,65,.07);
@@ -46,7 +46,7 @@ a{color:inherit;text-decoration:none}
 .card h2{font-size:17px}
 .sub{color:var(--ink2);font-size:13px;margin:4px 0 0}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:16px;padding:13px 18px;min-height:50px;font-weight:700;background:#fff;border:1px solid var(--line);color:var(--ink);box-shadow:0 1px 2px rgba(90,50,65,.04)}
-.btn.primary{background:var(--rose);color:#fff;border-color:transparent;box-shadow:0 10px 22px rgba(184,68,107,.26)}
+.btn.primary{background:var(--rose);color:var(--on-rose,#fff);border-color:transparent;box-shadow:0 10px 22px rgba(184,68,107,.26)}
 .btn.ghost{background:rgba(255,255,255,.7)}
 .btn.sm{min-height:40px;padding:8px 12px;font-size:14px;border-radius:12px}
 .btn.block{display:flex;width:100%}
@@ -54,7 +54,7 @@ a{color:inherit;text-decoration:none}
 .row{display:flex;align-items:center;gap:10px}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .chip{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:13px;font-weight:600;color:var(--ink2)}
-.chip.on{background:var(--rose);border-color:var(--rose);color:#fff}
+.chip.on{background:var(--rose);border-color:var(--rose);color:var(--on-rose,#fff)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
 .item{background:var(--card);border:1px solid var(--line);border-radius:var(--r2);overflow:hidden;box-shadow:var(--shadow);text-align:start;transition:transform .16s ease,box-shadow .2s ease}
 .item .ph{aspect-ratio:4/5;background:var(--sand);display:grid;place-items:center;font-size:30px;color:var(--ink3);overflow:hidden}
@@ -82,7 +82,7 @@ a{color:inherit;text-decoration:none}
 .tabbar .in{max-width:460px;margin:0 auto;display:flex}
 .tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px;border-radius:18px;font-size:10.5px;font-weight:700;color:var(--ink3);transition:background .18s ease,color .18s ease}
 .tabbar a svg{width:22px;height:22px}
-.tabbar a.on{color:#fff;background:var(--rose);box-shadow:0 8px 18px rgba(184,68,107,.28)}
+.tabbar a.on{color:var(--on-rose,#fff);background:var(--rose);box-shadow:0 8px 18px rgba(184,68,107,.28)}
 .toast{position:fixed;inset-inline:0;bottom:96px;margin:auto;width:max-content;max-width:80%;background:#3c2730;color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;transform:translateY(8px);transition:.2s;z-index:60;pointer-events:none}
 .toast.on{opacity:1;transform:none}
 .empty{text-align:center;padding:26px 10px;color:var(--ink3)}
@@ -115,6 +115,17 @@ html[dir="ltr"] .bar .iconbtn svg{transform:scaleX(-1)}
 .iab b{font-size:13px}
 .tart{display:flex;justify-content:center;margin:2px 0 12px}
 .tart svg{width:100%;max-width:210px;height:auto}
+.swrow{display:flex;gap:10px;overflow-x:auto;padding:12px 0 2px;margin:0 -2px;scrollbar-width:none}
+.swrow::-webkit-scrollbar{display:none}
+.sw{position:relative;flex:0 0 auto;width:52px;height:52px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--bg2);padding:0}
+.sw img{width:100%;height:100%;object-fit:cover;display:block}
+.sw .swdef{display:block;width:100%;height:100%;background:radial-gradient(120% 100% at 30% 20%,#fdf1f4,#f3e6ea 60%,#efe4dc)}
+.sw.on{border-color:var(--rose);box-shadow:0 0 0 2px var(--rose) inset}
+.swtick{position:absolute;inset:auto 4px 4px auto;background:var(--rose);color:#fff;width:17px;height:17px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-style:normal;line-height:1}
+.sw.big{width:auto;height:auto;flex:1 1 30%;border-radius:18px}
+.sw.big img,.sw.big .swdef{height:84px}
+.swname{display:block;font-size:11.5px;padding:6px 4px;color:var(--ink2);text-align:center;line-height:1.25}
+.swgrid{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
 /* library */
 .libgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .libtile{background:var(--card);border:1px solid var(--line);border-radius:var(--r2);padding:14px;text-align:start;box-shadow:var(--shadow);min-height:78px}
@@ -258,7 +269,7 @@ function registerNumber(cc,num){
 /* ---------------- i18n ---------------- */
 var I18N={
  ar:{app:'دولاب ريحانة 🌸🌿',tag:'دولابك، بأناقتك',tab_today:'اليوم',tab_wardrobe:'الدُرج',tab_add:'أضيفي',tab_mirror:'المرآة',tab_more:'المزيد',
-  dl_quiet:'حمّلي التطبيق على الموبايل',app_dl_title:'التطبيق على الموبايل',app_dl_sub:'حمّلي التطبيق مرة واحدة، وبعد كده هتلاقيه معاكي زي أي تطبيق على الموبايل.',app_dl_btn:'تحميل التطبيق (APK)',lang:'اللغة',choose_language:'اختاري اللغة',lang_hint:'تقدري تغيّري اللغة في أي وقت من هنا.',save:'حفظ',cancel:'إلغاء',back:'رجوع',done:'تم',delete:'حذف',close:'إغلاق',
+  theme_title:'الثيمات',theme_hint:'اختاري خلفية التطبيق — اختيارك بيفضل محفوظ.',theme_all:'كل الثيمات',dl_quiet:'حمّلي التطبيق على الموبايل',app_dl_title:'التطبيق على الموبايل',app_dl_sub:'حمّلي التطبيق مرة واحدة، وبعد كده هتلاقيه معاكي زي أي تطبيق على الموبايل.',app_dl_btn:'تحميل التطبيق (APK)',lang:'اللغة',choose_language:'اختاري اللغة',lang_hint:'تقدري تغيّري اللغة في أي وقت من هنا.',save:'حفظ',cancel:'إلغاء',back:'رجوع',done:'تم',delete:'حذف',close:'إغلاق',
   today_title:'اقتراح النهارده',weather:'الجو',no_weather:'مفيش نت — اختاري الجو',hot:'حر',mild:'معتدل',cold:'برد',
   occasion:'المناسبة',occ_casual:'خروج عادي',occ_work:'شغل / جامعة',occ_formal:'مناسبة',occ_sport:'رياضة',
   new_outfit:'اقتراح تاني',wear_today:'لبستها النهارده',need_items:'ضيفي شوية هدوم الأول عشان أقدر أرشحلك طقم.',add_now:'أضيفي قطعة',
@@ -277,7 +288,7 @@ var I18N={
   err_full:'الذاكرة امتلت — امسحي صورة قديمة',saved:'اتحفظ',lang_saved:'اللغة اتغيّرت',
   none:'مفيش',phone_title:'رقم الموبايل',phone_cc:'كود الدولة',phone_num:'الرقم',phone_note:'الرقم بيتحفظ لحسابك في التطبيق وبيوصل لصاحب التطبيق، ومش بيتبعت لأي حد تاني.',phone_continue:'كمّلي',phone_edit:'تغيير الرقم',phone_err:'الرقم مش صحيح — راجعي الكود والرقم',phone_saved:'الرقم اتحفظ',reg_pending:'الرقم محفوظ على الجهاز، ولسه ما اتبعتش للسيرفر.',reg_sent:'الرقم اتبعت للسيرفر.',reg_failed:'الرقم محفوظ على الجهاز، والإرسال فشل — هيتبعت تاني.',reg_yours:'رقمك',friends:'الأصدقاء',friends_title:'أصدقاء بالكود',my_code:'الكود بتاعك',copy_code:'انسخي الكود',join_code:'كود صاحبتك',join:'ضيفيها',friend_added:'اتضافت',no_friends:'لسه مفيش أصدقاء — ابعتي الكود بتاعك أو اكتبي كود صاحبتك.',chat:'الشات',chat_ph:'اكتبي رسالة…',send:'ابعتي',leave:'امسحي الصداقة',local_only:'الشات ده محلي على الجهاز بس — الرسائل لسه ما بتتبعتش لحد.',chat_live:'رسائلك بتوصل على تليفونها.',code_loading:'بنجهز الكود…',code_notfound:'الكود ده مش موجود — راجعي الحروف',code_notready:'الكود مش جاهز دلوقتي — جرّبي تحديث الصفحة بعد شوية.',code_new:'كودك الجديد',iab_title:'المتصفح ده محدود',iab_body:'افتحيه في كروم أو سفاري عشان يشتغل صح.',iab_copy:'انسخي اللينك',code_hint2:'الكود طويل شوية — ابعتي الكود اللي فوق لصاحبتك، وهي تلزقه هنا. مفيش بحث ولا غرباء.',not_delivered:'لسه ما اتبعتتش',code_hint:'الكود بيتبادل بينكم بس؛ مفيش بحث ولا غرباء.',friend_name:'اسمها',travel:'قائمة السفر',travel_days:'عدد الأيام',travel_build:'اعملي القائمة',travel_title:'هتاخدي إيه',travel_hint:'قائمة من دولابك على حسب الأيام والجو.',colors:'مطابقة الألوان',colors_pick:'اختاري لون',colors_with:'بيماشي معاه',colors_none:'مفيش قطع تانية تماشي اللون ده لسه.',travel_none:'ضيفي قطع الأول.',budget:'ميزانية الشهر',budget_amount:'المبلغ',budget_rank:'رتّبي الاقتراحات',budget_title:'الأولوية في الشراء',budget_hint:'القطع الناقصة في دولابك مرتبة على قد الميزانية.',budget_empty:'دولابك متكامل في الأنواع الأساسية.',share:'شاركي الطقم',share_text:'الطقم النهارده من دولابي',archive_year:'أرشيف السنة',archive_month:'شهر',makeup:'المكياج',makeup_bag:'شنطة المكياج',add_product:'أضيفي منتج',mk_type:'النوع',mk_shade:'الدرجة',mk_name:'اسم الدرجة',mk_brand:'الماركة',mk_opened:'تاريخ الفتح',mk_save:'احفظي المنتج',mk_lip:'روج',mk_foundation:'كريم أساس',mk_eyeshadow:'ظلال عيون',mk_blush:'بلاشر',mk_mascara:'ماسكارا',mk_liner:'آيلاينر',mk_match:'درجات تناسب طقم النهارده',mk_none:'لسه مفيش منتجات — ضيفي أول واحدة.',mk_expired:'خلصت مدتها',mk_months:'شهر من الفتح',mk_left:'فاضل',mk_nomatch:'مفيش درجة مناسبة للطقم ده لسه.',offline:'بدون نت'},
  en:{app:"Rayhana’s Dolab 🌸🌿",tag:'Your wardrobe, your style',tab_today:'Today',tab_wardrobe:'Wardrobe',tab_add:'Add',tab_mirror:'Mirror',tab_more:'More',
-  dl_quiet:'Get the app on your phone',app_dl_title:'App on your phone',app_dl_sub:'Install it once and it sits with your other apps like any app.',app_dl_btn:'Download the app (APK)',lang:'Language',choose_language:'Choose your language',lang_hint:'You can change the language any time here.',save:'Save',cancel:'Cancel',back:'Back',done:'Done',delete:'Delete',close:'Close',
+  theme_title:'Themes',theme_hint:'Pick the app background — your choice is saved.',theme_all:'All themes',dl_quiet:'Get the app on your phone',app_dl_title:'App on your phone',app_dl_sub:'Install it once and it sits with your other apps like any app.',app_dl_btn:'Download the app (APK)',lang:'Language',choose_language:'Choose your language',lang_hint:'You can change the language any time here.',save:'Save',cancel:'Cancel',back:'Back',done:'Done',delete:'Delete',close:'Close',
   today_title:"Today's outfit",weather:'Weather',no_weather:'No connection — pick the weather',hot:'Hot',mild:'Mild',cold:'Cold',
   occasion:'Occasion',occ_casual:'Everyday',occ_work:'Work / uni',occ_formal:'Occasion',occ_sport:'Sport',
   new_outfit:'Another idea',wear_today:'Wearing it today',need_items:'Add a few pieces first and I can build a look.',add_now:'Add a piece',
@@ -296,7 +307,7 @@ var I18N={
   err_full:'Storage is full — delete an old photo',saved:'Saved',lang_saved:'Language changed',
   none:'None',phone_title:'Phone number',phone_cc:'Country code',phone_num:'Number',phone_note:'Your number is saved for your app account and reaches the app owner; it is not given to anyone else.',phone_continue:'Continue',phone_edit:'Change number',phone_err:'That number looks wrong — check the code and the number',phone_saved:'Number saved',reg_pending:'Saved on this device, not sent to the server yet.',reg_sent:'Sent to the server.',reg_failed:'Saved on this device; sending failed and will retry.',reg_yours:'Your number',friends:'Friends',friends_title:'Friends by code',my_code:'Your code',copy_code:'Copy code',join_code:"Your friend's code",join:'Add friend',friend_added:'Added',no_friends:'No friends yet — share your code or enter your friend\'s.',chat:'Chat',chat_ph:'Write a message…',send:'Send',leave:'Remove friendship',local_only:'This chat lives on this device only — messages are not sent to anyone yet.',chat_live:'Your messages reach her phone.',code_loading:'Preparing your code…',code_notfound:'That code does not exist — check the letters',code_notready:'The code is not ready yet — try refreshing in a moment.',code_new:'Your new code',iab_title:'This browser is limited',iab_body:'Open it in Chrome or Safari so it works properly.',iab_copy:'Copy the link',code_hint2:'The code is a bit long — send the one above to your friend and she pastes it here. No search, no strangers.',not_delivered:'Not sent yet',code_hint:'A code is exchanged between the two of you only; no search, no strangers.',friend_name:'Her name',travel:'Travel list',travel_days:'Days',travel_build:'Build the list',travel_title:'What to pack',travel_hint:'A list from your wardrobe for those days and that weather.',colors:'Colour matching',colors_pick:'Pick a colour',colors_with:'Goes with it',colors_none:'No other pieces match that colour yet.',travel_none:'Add some pieces first.',budget:'Monthly budget',budget_amount:'Amount',budget_rank:'Rank the ideas',budget_title:'What to buy first',budget_hint:'The gaps in your wardrobe ranked to fit the budget.',budget_empty:'Your wardrobe covers the basics already.',share:'Share the look',share_text:"Today's look from my wardrobe",archive_year:'Year archive',archive_month:'Month',makeup:'Makeup',makeup_bag:'Makeup bag',add_product:'Add a product',mk_type:'Type',mk_shade:'Shade',mk_name:'Shade name',mk_brand:'Brand',mk_opened:'Opened on',mk_save:'Save product',mk_lip:'Lipstick',mk_foundation:'Foundation',mk_eyeshadow:'Eyeshadow',mk_blush:'Blush',mk_mascara:'Mascara',mk_liner:'Liner',mk_match:'Shades that suit today’s look',mk_none:'No products yet — add the first one.',mk_expired:'Past its life',mk_months:'months open',mk_left:'left',mk_nomatch:'No shade in the bag matches this look yet.',offline:'offline'},
  fr:{app:'Le Dolab de Rayhana 🌸🌿',tag:'Votre garde-robe, votre style',tab_today:"Aujourd'hui",tab_wardrobe:'Garde-robe',tab_add:'Ajouter',tab_mirror:'Miroir',tab_more:'Plus',
-  dl_quiet:'L’appli sur votre téléphone',app_dl_title:"L'appli sur votre téléphone",app_dl_sub:"Installez-la une fois, elle sera avec vos autres applis comme n'importe quelle appli.",app_dl_btn:"Télécharger l'appli (APK)",lang:'Langue',choose_language:'Choisissez votre langue',lang_hint:'Vous pouvez changer de langue à tout moment ici.',save:'Enregistrer',cancel:'Annuler',back:'Retour',done:'Terminé',delete:'Supprimer',close:'Fermer',
+  theme_title:'Thèmes',theme_hint:'Choisissez le fond de l’appli — votre choix est enregistré.',theme_all:'Tous les thèmes',dl_quiet:'L’appli sur votre téléphone',app_dl_title:"L'appli sur votre téléphone",app_dl_sub:"Installez-la une fois, elle sera avec vos autres applis comme n'importe quelle appli.",app_dl_btn:"Télécharger l'appli (APK)",lang:'Langue',choose_language:'Choisissez votre langue',lang_hint:'Vous pouvez changer de langue à tout moment ici.',save:'Enregistrer',cancel:'Annuler',back:'Retour',done:'Terminé',delete:'Supprimer',close:'Fermer',
   today_title:"La tenue du jour",weather:'Météo',no_weather:'Pas de connexion — choisissez la météo',hot:'Chaud',mild:'Doux',cold:'Froid',
   occasion:'Occasion',occ_casual:'Tous les jours',occ_work:'Travail / fac',occ_formal:'Occasion',occ_sport:'Sport',
   new_outfit:'Une autre idée',wear_today:"Je la porte aujourd'hui",need_items:"Ajoutez d'abord quelques pièces et je composerai une tenue.",add_now:'Ajouter une pièce',
@@ -557,6 +568,7 @@ function screenMore(){
   var wash=items.filter(function(i){return i.washing;});
   var waste=items.filter(function(i){return (i.wears||0)<=2&&(Number(i.price)||0)>=300;});
   var h='<div class="wrap"><div class="top"><div><h1>'+esc(t('more'))+'</h1><div class="sub">'+esc(t('app'))+'</div></div></div>';
+  h+=themesCardHTML();
   h+='<section class="card"><h2>'+esc(t('stats'))+'</h2>';
   h+='<div class="kv"><span>'+esc(t('items'))+'</span><b>'+items.length+'</b></div>';
   h+='<div class="kv"><span>'+esc(t('total'))+'</span><b>'+esc(money(total))+'</b></div>';
@@ -1391,6 +1403,66 @@ function screenCheck(){
   return h;
 }
 
+/* ---------------- ثيمات — themes ---------------- */
+var THEMES={
+ def:{id:'def',img:'',dark:false,accent:'#b8446b',deep:'#9c3055',wash:'#f7e3ea',bg:'#f8f4f1',ink:'#2f2228',ink2:'#7a626b',ink3:'#a8939b',card:'#fffefd',line:'rgba(120,80,95,.10)',
+   n:{ar:'الأصلي',en:'Original',fr:'Original'}},
+ t1:{id:'t1',img:'./themes/t1.webp',dark:false,accent:'#a8485f',deep:'#8e3650',wash:'#f6e4e6',bg:'#f6eeea',ink:'#3a2830',ink2:'#7d6169',ink3:'#a99199',card:'rgba(255,253,252,.93)',line:'rgba(120,80,95,.12)',
+   n:{ar:'وردي بترتر',en:'Floral sparkle',fr:'Fleurs scintillantes'}},
+ t2:{id:'t2',img:'./themes/t2.webp',dark:false,accent:'#9c3a52',deep:'#822c44',wash:'#f7e1e6',bg:'#f7eef0',ink:'#33222a',ink2:'#7a5b64',ink3:'#a68d96',card:'rgba(255,252,252,.93)',line:'rgba(120,70,85,.12)',
+   n:{ar:'دانتيل مطرّز',en:'Embroidered lace',fr:'Dentelle brodée'}},
+ t3:{id:'t3',img:'./themes/t3.webp',dark:false,accent:'#a94458',deep:'#8d3348',wash:'#f8e3e6',bg:'#f7eff0',ink:'#34232a',ink2:'#7c5c65',ink3:'#a88d96',card:'rgba(255,252,252,.93)',line:'rgba(125,70,85,.12)',
+   n:{ar:'لمعة الترتر',en:'Sequin swirl',fr:'Tourbillon de sequins'}},
+ t4:{id:'t4',img:'./themes/t4.webp',dark:false,accent:'#a14a60',deep:'#87374e',wash:'#f9e7ea',bg:'#f9f1f1',ink:'#3a2830',ink2:'#81646d',ink3:'#ab939b',card:'rgba(255,253,253,.94)',line:'rgba(130,80,95,.12)',
+   n:{ar:'وردي فاتح',en:'Pale pink weave',fr:'Rose pâle tissé'}},
+ t5:{id:'t5',img:'./themes/t5.webp',dark:true,onRose:'#3a1c28',accent:'#f2c6d2',deep:'#e2a5b7',wash:'rgba(242,198,210,.16)',bg:'#1d1015',ink:'#fbeef2',ink2:'#dcbfc8',ink3:'#b79aa4',card:'rgba(38,22,29,.82)',line:'rgba(255,225,235,.16)',
+   n:{ar:'رخام غامق',en:'Dark marble',fr:'Marbre sombre'}},
+ t6:{id:'t6',img:'./themes/t6.webp',dark:true,pos:'right bottom',onRose:'#3a1c28',accent:'#e6bcc8',deep:'#d3a2b2',wash:'rgba(230,188,200,.16)',bg:'#1a0f16',ink:'#fbeef2',ink2:'#dcbfc8',ink3:'#b79aa4',card:'rgba(36,19,27,.84)',line:'rgba(255,225,235,.16)',
+   n:{ar:'حلم البرقوق',en:'Plum dream',fr:'Rêve prune'}}
+};
+var THEME_ORDER=['def','t1','t2','t3','t4','t5','t6'];
+function themeId(){var id=(DB.settings||{}).theme;return THEMES[id]?id:'def';}
+function applyTheme(){
+  var t=THEMES[themeId()],r=document.documentElement.style;
+  r.setProperty('--on-rose',t.onRose||'#fff');
+  r.setProperty('--rose',t.accent);
+  r.setProperty('--rose-d',t.deep);
+  r.setProperty('--rose-l',t.wash);
+  r.setProperty('--bg',t.bg);
+  r.setProperty('--bg2',t.dark?'rgba(255,240,245,.10)':'#f3eae6');
+  r.setProperty('--ink',t.ink);
+  r.setProperty('--ink2',t.ink2);
+  r.setProperty('--ink3',t.ink3);
+  r.setProperty('--card',t.card);
+  r.setProperty('--line',t.line);
+  if(t.img){
+    var veil=t.dark?'rgba(20,10,15,.42)':'rgba(255,252,250,.62)';
+    document.body.style.backgroundImage='linear-gradient('+veil+','+veil+'), url("'+t.img+'")';
+    document.body.style.backgroundSize='cover';
+    document.body.style.backgroundAttachment='fixed';
+    document.body.style.backgroundPosition=t.pos||'center top';
+    document.body.style.backgroundRepeat='no-repeat';
+  }else{
+    document.body.style.backgroundImage='';
+    document.body.style.backgroundSize='';
+    document.body.style.backgroundAttachment='';
+  }
+  var m=document.querySelector('meta[name="theme-color"]');
+  if(m)m.setAttribute('content',t.dark?t.bg:'#fbf1f3');
+}
+function setTheme(id){DB.settings=DB.settings||{};DB.settings.theme=id;save();applyTheme();render();}
+function themeSwatchHTML(id,big){
+  var t=THEMES[id],on=(themeId()===id);
+  var inner=t.img?'<img src="'+t.img+'" alt="">':'<span class="swdef"></span>';
+  return '<button class="sw'+(on?' on':'')+(big?' big':'')+'" data-theme="'+id+'" aria-pressed="'+(on?'true':'false')+'" aria-label="'+esc(t.n[LANG]||t.n.ar)+'">'+inner+
+    (on?'<i class="swtick">✓</i>':'')+(big?'<span class="swname">'+esc(t.n[LANG]||t.n.ar)+'</span>':'')+'</button>';
+}
+function themesCardHTML(){
+  return '<section class="card"><div class="row"><h2 style="flex:1">'+esc(t('theme_title'))+'</h2><span class="sub" style="font-size:12px">'+esc(THEMES[themeId()].n[LANG]||THEMES[themeId()].n.ar)+'</span></div>'+
+    '<div class="swrow">'+THEME_ORDER.map(function(k){return themeSwatchHTML(k,false);}).join('')+'</div>'+
+    '<p class="sub" style="margin:8px 0 0;font-size:12px">'+esc(t('theme_hint'))+'</p></section>';
+}
+
 /* ---------------- render ---------------- */
 function route(){
   var h=(location.hash||'#/today').replace(/^#\/?/,'');
@@ -1448,6 +1520,7 @@ function bind(r){
   if(ic)ic.onclick=function(){IAB_OFF=true;var b=$('#iabBox');if(b)b.style.display='none';};
   $$('[data-libsec]').forEach(function(b){b.onclick=function(){go('#/lib/'+b.getAttribute('data-libsec'));};});
   $$('[data-look]').forEach(function(b){b.onclick=function(e){e.stopPropagation();buildFromLook(b.getAttribute('data-look'));};});
+  $$('[data-theme]').forEach(function(b){b.onclick=function(){setTheme(b.getAttribute('data-theme'));};});
   var cq=$('#chkQ');
   if(cq){cq.oninput=function(){CHK.q=cq.value;var box=document.getElementById('chkBody');render();var el=document.getElementById('chkQ');if(el){el.focus();el.setSelectionRange(el.value.length,el.value.length);}};}
   var cm=$('#chkMic');
@@ -1643,6 +1716,7 @@ $('#mclose').onclick=closeMirror;
 $('#mshot').onclick=shoot;
 window.addEventListener('hashchange',render);
 touchStreak();
+applyTheme();
 if(DB.reg&&DB.reg.status!=='sent'){setTimeout(function(){submitRegistration(DB.reg);},900);}
 try{if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){});});}}catch(e){}
 applyDir();

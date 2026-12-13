@@ -1,6 +1,6 @@
 /* دولاب ريحانة — service worker: shell cache, network-first for the app page */
-var CACHE='dolab-shell-v2';
-var SHELL=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
+var CACHE='dolab-shell-v4';
+var SHELL=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./themes/t1.webp','./themes/t2.webp','./themes/t3.webp','./themes/t4.webp','./themes/t5.webp','./themes/t6.webp'];
 self.addEventListener('install',function(e){
   self.skipWaiting();
   e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(SHELL);}).catch(function(){}));
