@@ -462,6 +462,7 @@ function screenWardrobe(){
   if(STATE.ts!=='all')items=items.filter(function(i){return (i.season||'all')===STATE.ts;});
   var h='<div class="wrap">';
   h+='<div class="top"><div><h1>'+esc(t('wardrobe'))+'</h1><div class="sub">'+DB.items.length+' '+esc(t('items'))+'</div></div><div class="sp"></div>'+
+     '<button class="iconbtn" data-go="#/check" aria-label="'+esc(t('check_title'))+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L21 21"/></svg></button>'+
      '<button class="iconbtn" data-go="#/add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button></div>';
   h+='<div class="chips"><button class="chip'+(STATE.tf==='all'?' on':'')+'" data-tf="all">'+esc(t('all'))+'</button>'+
      TYPES.map(function(k){return '<button class="chip'+(STATE.tf===k?' on':'')+'" data-tf="'+k+'">'+esc(t('type_'+k))+'</button>';}).join('')+'</div>';
@@ -489,6 +490,7 @@ function screenAdd(){
   h+='<input type="file" accept="image/*" capture="environment" id="camIn" style="display:none">';
   h+='<input type="file" accept="image/*" id="galIn" style="display:none">';
   h+='<div class="row" style="margin-top:10px"><button class="btn sm" id="btnCam">'+esc(t('take_photo'))+'</button><button class="btn sm ghost" id="btnGal">'+esc(t('from_gallery'))+'</button></div>';
+  h+='<button class="btn ghost block" data-go="#/check" style="margin-top:10px">'+esc(t('check_title'))+'</button>';
   h+='<div class="field"><label>'+esc(t('name'))+'</label><input type="text" id="fName" placeholder="'+esc(t('name_ph'))+'"></div>';
   h+='<div class="field"><label>'+esc(t('filter_type'))+'</label><div class="chips">'+TYPES.map(function(k){
       return '<button class="chip'+(ADD.type===k?' on':'')+'" data-at="'+k+'">'+esc(t('type_'+k))+'</button>';}).join('')+'</div></div>';
@@ -989,9 +991,9 @@ function trendsFor(k){return (TRENDS_BY_COUNTRY[k]||[]);}
 function allTrends(){var o=[];Object.keys(TRENDS_BY_COUNTRY).forEach(function(k){o=o.concat(TRENDS_BY_COUNTRY[k]||[]);});return o;}
 
 var LK={
- ar:{lib:"المكتبة",lib_hint:"حاجات ترجعي لها في أي وقت — من غير نت.",lib_style:"أساسيات التنسيق",lib_makeup:"دليل المكياج",lib_skin:"روتين البشرة والشعر",lib_looks:"أفكار لوكات",lib_tip:"نصيحة اليوم",lib_search_ph:"دوّري في المكتبة وفي دولابك…",lib_none:"مفيش نتيجة للبحث ده.",lib_results:"نتيجة",lib_from_wardrobe:"من دولابك",lib_read:"اقرأي",lib_favs:"المفضلة",lib_fav_add:"ضيفي للمفضلة",lib_fav_remove:"شيلها من المفضلة",lib_fav_empty:"لسه مفيش حاجة في المفضلة. اضغطي النجمة على أي كارت أو لوك أو قطعة.",cont_title:"كمّلي من حيث ما وقفتي",streak:"{n} يوم متتابع",lib_have:"عندك {n}",lib_missing:"ناقص",lib_build:"اعملي الطقم من دولابي",lib_need:"محتاجة قطعة {t} الأول",lib_tip_of:"نصيحة اليوم",lib_cards:"كارت",lib_trends:"صيحات الموسم",lib_where:"من دولابك",lib_source:"المصدر",lib_season:"الموسم",lib_date:"التاريخ",lib_trends_hint:"صيحات منشورة، كل واحدة بمصدرها وتاريخها.",lib_intl:"عالمي",lib_country:"البلد",lib_trends_art:'الصور دي رسومات من عندنا، مش صور من المصادر.',lib_intl_note:"مفيش صيحات محلية منشورة للبلد دي لسه — اللي تحت صيحات عالمية من مصادر منشورة، مش صيحات محلية."},
- en:{lib:"Library",lib_hint:"Things to come back to, any time — no internet needed.",lib_style:"Styling basics",lib_makeup:"Makeup guide",lib_skin:"Skin and hair routine",lib_looks:"Look ideas",lib_tip:"Today's tip",lib_search_ph:"Search the library and your wardrobe…",lib_none:"Nothing matches that search.",lib_results:"results",lib_from_wardrobe:"From your wardrobe",lib_read:"Read",lib_favs:"Favourites",lib_fav_add:"Add to favourites",lib_fav_remove:"Remove from favourites",lib_fav_empty:"Nothing saved yet. Tap the star on any card, look or item.",cont_title:"Continue where you left off",streak:"{n} days in a row",lib_have:"You have {n}",lib_missing:"Missing",lib_build:"Build it from my wardrobe",lib_need:"You need a {t} first",lib_tip_of:"Today's tip",lib_cards:"cards",lib_trends:"Season trends",lib_where:"From your wardrobe",lib_source:"Source",lib_season:"Season",lib_date:"Date",lib_trends_hint:"Reported trends, each with its source and date.",lib_intl:"International",lib_country:"Country",lib_trends_art:'These pictures are our own illustrations, not images from the sources.',lib_intl_note:"No local trends published for this country yet — the ones below are international, from published sources, not local ones."},
- fr:{lib:"Bibliothèque",lib_hint:"Des choses à retrouver à tout moment — sans internet.",lib_style:"Les bases du style",lib_makeup:"Guide maquillage",lib_skin:"Routine peau et cheveux",lib_looks:"Idées de looks",lib_tip:"Le conseil du jour",lib_search_ph:"Cherchez dans la bibliothèque et votre garde-robe…",lib_none:"Aucun résultat pour cette recherche.",lib_results:"résultats",lib_from_wardrobe:"De votre garde-robe",lib_read:"Lire",lib_favs:"Favoris",lib_fav_add:"Ajouter aux favoris",lib_fav_remove:"Retirer des favoris",lib_fav_empty:"Rien d’enregistré. Touchez l’étoile sur une fiche, un look ou une pièce.",cont_title:"Reprendre où vous étiez",streak:"{n} jours de suite",lib_have:"Vous en avez {n}",lib_missing:"Manque",lib_build:"Créer avec ma garde-robe",lib_need:"Il vous faut d’abord un {t}",lib_tip_of:"Le conseil du jour",lib_cards:"fiches",lib_trends:"Tendances de la saison",lib_where:"De votre garde-robe",lib_source:"Source",lib_season:"Saison",lib_date:"Date",lib_trends_hint:"Des tendances publiées, chacune avec sa source et sa date.",lib_intl:"International",lib_country:"Pays",lib_trends_art:'Ces images sont nos illustrations, pas des images des sources.',lib_intl_note:"Aucune tendance locale publiée pour ce pays pour l’instant — celles ci-dessous sont internationales, issues de sources publiées."}
+ ar:{lib:"المكتبة",lib_hint:"حاجات ترجعي لها في أي وقت — من غير نت.",lib_style:"أساسيات التنسيق",lib_makeup:"دليل المكياج",lib_skin:"روتين البشرة والشعر",lib_looks:"أفكار لوكات",lib_tip:"نصيحة اليوم",lib_search_ph:"دوّري في المكتبة وفي دولابك…",lib_none:"مفيش نتيجة للبحث ده.",lib_results:"نتيجة",lib_from_wardrobe:"من دولابك",lib_read:"اقرأي",lib_favs:"المفضلة",lib_fav_add:"ضيفي للمفضلة",lib_fav_remove:"شيلها من المفضلة",lib_fav_empty:"لسه مفيش حاجة في المفضلة. اضغطي النجمة على أي كارت أو لوك أو قطعة.",cont_title:"كمّلي من حيث ما وقفتي",streak:"{n} يوم متتابع",lib_have:"عندك {n}",lib_missing:"ناقص",lib_build:"اعملي الطقم من دولابي",lib_need:"محتاجة قطعة {t} الأول",lib_tip_of:"نصيحة اليوم",lib_cards:"كارت",lib_trends:"صيحات الموسم",lib_where:"من دولابك",lib_source:"المصدر",lib_season:"الموسم",lib_date:"التاريخ",lib_trends_hint:"صيحات منشورة، كل واحدة بمصدرها وتاريخها.",lib_intl:"عالمي",lib_country:"البلد",check_title:'قبل ما تشتري',check_hint:'اكتبي اسم الحاجة اللي هتشتريها، والتطبيق يقولك عندك زيها ولا لأ.',check_ph:'مثلاً: بنطلون جينز أزرق',check_ph2:'اكتبي اسم القطعة فوق، وهنقولك عندك زيها ولا لأ.',check_say:'اتكلمي',check_heard:'سمعتك — عدّلي لو محتاجة.',check_have:'عندك حاجة قريبة من دي',check_have_body:'{n} عندك بالفعل — كلّفتك {p} ولبستيها {w} مرة. مش محتاجة نسخة تانية.',check_similar:'القطع القريبة في دولابك',check_worn:'لبستيها {n} مرة',check_per_wear:'للبسّة',check_no:'مفيش عندك زيها',check_no_body:'دولابك مفيهوش حاجة قريبة من القطعة دي — لو هتلبسيها أكتر من كام مرة، اشتريها.',check_close:'قريبة شوية بس مش نفسها',check_add:'ضيفيها للدولاب',check_mic_err:'مش قادرة أسمع دلوقتي — اكتبي بالكلام.',lib_trends_art:'الصور دي رسومات من عندنا، مش صور من المصادر.',lib_intl_note:"مفيش صيحات محلية منشورة للبلد دي لسه — اللي تحت صيحات عالمية من مصادر منشورة، مش صيحات محلية."},
+ en:{lib:"Library",lib_hint:"Things to come back to, any time — no internet needed.",lib_style:"Styling basics",lib_makeup:"Makeup guide",lib_skin:"Skin and hair routine",lib_looks:"Look ideas",lib_tip:"Today's tip",lib_search_ph:"Search the library and your wardrobe…",lib_none:"Nothing matches that search.",lib_results:"results",lib_from_wardrobe:"From your wardrobe",lib_read:"Read",lib_favs:"Favourites",lib_fav_add:"Add to favourites",lib_fav_remove:"Remove from favourites",lib_fav_empty:"Nothing saved yet. Tap the star on any card, look or item.",cont_title:"Continue where you left off",streak:"{n} days in a row",lib_have:"You have {n}",lib_missing:"Missing",lib_build:"Build it from my wardrobe",lib_need:"You need a {t} first",lib_tip_of:"Today's tip",lib_cards:"cards",lib_trends:"Season trends",lib_where:"From your wardrobe",lib_source:"Source",lib_season:"Season",lib_date:"Date",lib_trends_hint:"Reported trends, each with its source and date.",lib_intl:"International",lib_country:"Country",check_title:'Before you buy',check_hint:'Type the name of what you are about to buy and the app tells you whether you already have something like it.',check_ph:'e.g. blue jeans',check_ph2:'Type the piece above and we will tell you whether you already have it.',check_say:'Speak',check_heard:'I heard you — edit it if it is off.',check_have:'You already have something close',check_have_body:'You already own {n} — it cost you {p} and you wore it {w} times. You do not need a second one.',check_similar:'Close pieces in your wardrobe',check_worn:'worn {n} times',check_per_wear:'per wear',check_no:'You do not have this',check_no_body:'Nothing close in your wardrobe — if you will wear it more than a few times, buy it.',check_close:'Close, but not the same',check_add:'Add it to the wardrobe',check_mic_err:'I cannot listen right now — type it instead.',lib_trends_art:'These pictures are our own illustrations, not images from the sources.',lib_intl_note:"No local trends published for this country yet — the ones below are international, from published sources, not local ones."},
+ fr:{lib:"Bibliothèque",lib_hint:"Des choses à retrouver à tout moment — sans internet.",lib_style:"Les bases du style",lib_makeup:"Guide maquillage",lib_skin:"Routine peau et cheveux",lib_looks:"Idées de looks",lib_tip:"Le conseil du jour",lib_search_ph:"Cherchez dans la bibliothèque et votre garde-robe…",lib_none:"Aucun résultat pour cette recherche.",lib_results:"résultats",lib_from_wardrobe:"De votre garde-robe",lib_read:"Lire",lib_favs:"Favoris",lib_fav_add:"Ajouter aux favoris",lib_fav_remove:"Retirer des favoris",lib_fav_empty:"Rien d’enregistré. Touchez l’étoile sur une fiche, un look ou une pièce.",cont_title:"Reprendre où vous étiez",streak:"{n} jours de suite",lib_have:"Vous en avez {n}",lib_missing:"Manque",lib_build:"Créer avec ma garde-robe",lib_need:"Il vous faut d’abord un {t}",lib_tip_of:"Le conseil du jour",lib_cards:"fiches",lib_trends:"Tendances de la saison",lib_where:"De votre garde-robe",lib_source:"Source",lib_season:"Saison",lib_date:"Date",lib_trends_hint:"Des tendances publiées, chacune avec sa source et sa date.",lib_intl:"International",lib_country:"Pays",check_title:'Avant d’acheter',check_hint:'Tapez le nom de ce que vous allez acheter et l’application vous dit si vous avez déjà quelque chose de proche.',check_ph:'ex. : jean bleu',check_ph2:'Tapez la pièce ci-dessus et nous vous dirons si vous l’avez déjà.',check_say:'Parler',check_heard:'Je vous ai entendue — corrigez si besoin.',check_have:'Vous avez déjà quelque chose de proche',check_have_body:'Vous possédez déjà {n} — {p}, porté {w} fois. Pas besoin d’un second.',check_similar:'Pièces proches dans votre garde-robe',check_worn:'porté {n} fois',check_per_wear:'par port',check_no:'Vous ne l’avez pas',check_no_body:'Rien de proche dans votre garde-robe — si vous allez le porter souvent, achetez-le.',check_close:'Proche, mais pas identique',check_add:'Ajouter à la garde-robe',check_mic_err:'Je ne peux pas écouter — tapez plutôt.',lib_trends_art:'Ces images sont nos illustrations, pas des images des sources.',lib_intl_note:"Aucune tendance locale publiée pour ce pays pour l’instant — celles ci-dessous sont internationales, issues de sources publiées."}
 };
 Object.keys(LK).forEach(function(l){for(var k in LK[l])I18N[l][k]=LK[l][k];});
 
@@ -1290,6 +1292,95 @@ function libEntryHTML(){
     '<div class="chips"><button class="chip" data-go="#/lib/trends">'+esc(t("lib_trends"))+'</button><button class="chip" data-go="#/lib/looks">'+esc(t("lib_looks"))+'</button><button class="chip" data-go="#/lib/makeup">'+esc(t("lib_makeup"))+'</button><button class="chip" data-go="#/lib/trends" style="display:none"></button></div></section>';
 }
 
+/* ---------------- قبل ما تشتري — buy check ---------------- */
+var CHK={q:'',heard:''};
+var TYPE_WORDS={
+ bottom:['بنطلون','بنطالون','جيبة','جيب','شورت','جينز','pants','trousers','jeans','skirt','shorts','pantalon','jupe','short'],
+ top:['توب','بلوزة','قميص','تيشيرت','بادي','top','blouse','shirt','tee','tshirt','haut','chemise'],
+ dress:['فستان','قندورة','جلابية','dress','robe','caftan','قفطان'],
+ outer:['جاكيت','معطف','بالطو','كارديجان','جاكيت','jacket','coat','cardigan','veste','manteau'],
+ shoes:['جزمة','جزم','كوتشي','سنيكرز','بوت','صندل','shoes','sneakers','boots','heels','chaussures','baskets','bottes'],
+ bag:['شنطة','حقيبة','bag','sac'],
+ acc:['حزام','بروش','نظارة','نضارة','إكسسوار','اكسسوار','سلسلة','belt','brooch','glasses','bag','accessory','ceinture','broche','lunettes']
+};
+function normTxt(s){
+  return String(s||'').toLowerCase()
+    .replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي')
+    .replace(/[^\u0600-\u06FF0-9a-z ]/g,' ')
+    .replace(/\s+/g,' ').trim();
+}
+function typeFromQuery(q){
+  for(var k in TYPE_WORDS){
+    var ws=TYPE_WORDS[k];
+    for(var i=0;i<ws.length;i++){
+      if(q.indexOf(normTxt(ws[i]))>=0)return k;
+    }
+  }
+  return '';
+}
+function checkMatch(q){
+  var nq=normTxt(q);
+  if(!nq)return {verdict:'',hits:[],type:''};
+  var ty=typeFromQuery(nq);
+  var tyWords={};
+  for(var tk in TYPE_WORDS){TYPE_WORDS[tk].forEach(function(w){tyWords[normTxt(w)]=1;});}
+  var toks=nq.split(' ').filter(function(w){return w.length>=3&&!tyWords[w];});
+  var hits=[];
+  (DB.items||[]).forEach(function(it){
+    var name=normTxt(it.name||'');
+    var nt=t('type_'+it.type);
+    var score=0,why='';
+    if(name&&name.indexOf(nq)>=0){score=1;why='name';}
+    else{
+      var hit=0;
+      toks.forEach(function(w){if(name.indexOf(w)>=0)hit++;});
+      if(hit&&toks.length){score=hit/toks.length;why='name';}
+    }
+    if(it.type===ty){
+      if(score>0)score=Math.min(1,score+0.25);
+      else{score=0.5;why='type';}
+    }
+    if(score>0)hits.push({it:it,score:score,why:why});
+  });
+  hits.sort(function(a,b){return b.score-a.score;});
+  var strong=hits.filter(function(x){return x.why==='name'&&x.score>=0.5;});
+  return {verdict:strong.length?'have':'no',hits:hits.slice(0,4),type:ty};
+}
+function screenCheck(){
+  var res=checkMatch(CHK.q);
+  var h='<div class="wrap"><div class="top"><button class="iconbtn" data-go="#/wardrobe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><div style="flex:1"><h1 style="font-size:22px">'+esc(t('check_title'))+'</h1><div class="sub">'+esc(t('check_hint'))+'</div></div></div>';
+  h+='<section class="card"><div class="row"><input class="srch" id="chkQ" style="flex:1" type="text" value="'+esc(CHK.q)+'" placeholder="'+esc(t('check_ph'))+'" autocomplete="off">'+
+     ((window.SpeechRecognition||window.webkitSpeechRecognition)?'<button class="iconbtn" id="chkMic" aria-label="'+esc(t('check_say'))+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button>':'')+'</div>';
+  if(CHK.heard)h+='<p class="sub" style="margin:8px 0 0;font-size:12px">'+esc(t('check_heard'))+'</p>';
+  h+='</section>';
+  if(!res.verdict){
+    h+='<section class="card"><p class="sub" style="margin:0">'+esc(t('check_ph2'))+'</p></section>';
+  }else if(res.verdict==='have'){
+    var first=res.hits[0];
+    h+='<section class="card" style="background:var(--rose-l)"><h2>'+esc(t('check_have'))+'</h2>'+
+       '<p style="margin:8px 0 0;font-size:14px">'+esc(t('check_have_body').replace('{n}',first.it.name||t('type_'+first.it.type)).replace('{p}',money(first.it.price)).replace('{w}',String(first.it.wears||0)))+'</p></section>';
+    h+='<section class="card"><h2>'+esc(t('check_similar'))+'</h2>';
+    h+=res.hits.map(function(x){
+      var it=x.it, cpw=(Number(it.price)>0)?Math.round(Number(it.price)/Math.max(1,it.wears||0)):null;
+      return '<div class="kv"><span style="flex:1"><a href="#/item/'+it.id+'"><b>'+esc(it.name||t('type_'+it.type))+'</b></a><br><span class="sub" style="font-size:12px">'+esc(t('type_'+it.type))+' · '+esc(t('check_worn').replace('{n}',String(it.wears||0)))+(cpw!==null?' · '+esc(money(cpw))+' '+esc(t('check_per_wear')):'')+'</span></span><b>'+esc(money(it.price))+'</b></div>';
+    }).join('');
+    h+='</section>';
+  }else{
+    h+='<section class="card" style="background:var(--sage)"><h2>'+esc(t('check_no'))+'</h2><p style="margin:8px 0 0;font-size:14px">'+esc(t('check_no_body'))+'</p></section>';
+    if(res.hits.length){
+      h+='<section class="card"><h2>'+esc(t('check_close'))+'</h2>';
+      h+=res.hits.map(function(x){
+        var it=x.it;
+        return '<div class="kv"><span style="flex:1"><a href="#/item/'+it.id+'">'+esc(it.name||t('type_'+it.type))+'</a><br><span class="sub" style="font-size:12px">'+esc(t('type_'+it.type))+' · '+esc(t('check_worn').replace('{n}',String(it.wears||0)))+'</span></span><b>'+esc(money(it.price))+'</b></div>';
+      }).join('');
+      h+='</section>';
+    }
+    h+='<section class="card"><button class="btn primary block" data-go="#/add">'+esc(t('check_add'))+'</button></section>';
+  }
+  h+='</div>';
+  return h;
+}
+
 /* ---------------- render ---------------- */
 function route(){
   var h=(location.hash||'#/today').replace(/^#\/?/,'');
@@ -1328,6 +1419,7 @@ function render(){
   else if(r.name==='makeup-add'){html=screenMakeupAdd();active='more';}
   else if(r.name==='lib'){if(r.arg==='looks')html=screenLooks();else if(r.arg==='trends')html=screenTrends();else if(r.arg)html=screenLibSec(r.arg);else html=screenLib();active='more';}
   else if(r.name==='favs'){html=screenFavs();active='more';}
+  else if(r.name==='check'){html=screenCheck();active='wardrobe';}
   else if(r.name==='chat'){html=screenChat(r.arg);active='more';}
   else if(r.name==='lang'){html=screenLang();active='more';}
   else {html=screenToday();active='today';}
@@ -1346,6 +1438,18 @@ function bind(r){
   if(ic)ic.onclick=function(){IAB_OFF=true;var b=$('#iabBox');if(b)b.style.display='none';};
   $$('[data-libsec]').forEach(function(b){b.onclick=function(){go('#/lib/'+b.getAttribute('data-libsec'));};});
   $$('[data-look]').forEach(function(b){b.onclick=function(e){e.stopPropagation();buildFromLook(b.getAttribute('data-look'));};});
+  var cq=$('#chkQ');
+  if(cq){cq.oninput=function(){CHK.q=cq.value;var box=document.getElementById('chkBody');render();var el=document.getElementById('chkQ');if(el){el.focus();el.setSelectionRange(el.value.length,el.value.length);}};}
+  var cm=$('#chkMic');
+  if(cm)cm.onclick=function(){
+    try{
+      var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+      var r=new SR();r.lang=(LANG==='ar'?'ar-EG':(LANG==='fr'?'fr-FR':'en-US'));r.interimResults=false;r.maxAlternatives=1;
+      r.onresult=function(e){CHK.q=e.results[0][0].transcript;CHK.heard=1;render();};
+      r.onerror=function(){toast(t('check_mic_err'));};
+      r.start();
+    }catch(e){toast(t('check_mic_err'));}
+  };
   var lq=$('#libQ');
   if(lq)lq.oninput=function(){var rr=$('#libRes');if(rr)rr.innerHTML=libSearch(lq.value);bindFavs();};
   if(r.name==='lib'&&r.arg){var sec=null;LIB.forEach(function(x){if(x.id===r.arg)sec=x;});
