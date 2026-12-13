@@ -1548,7 +1548,7 @@ function bind(r){
   if(ic)ic.onclick=function(){IAB_OFF=true;var b=$('#iabBox');if(b)b.style.display='none';};
   $$('[data-libsec]').forEach(function(b){b.onclick=function(){go('#/lib/'+b.getAttribute('data-libsec'));};});
   $$('[data-look]').forEach(function(b){b.onclick=function(e){e.stopPropagation();buildFromLook(b.getAttribute('data-look'));};});
-  $$('[data-greet]').forEach(function(b){b.onclick=function(){setGreetMuted(b.getAttribute('data-greet')==='1');};});
+  $$('button[data-greet]').forEach(function(b){b.onclick=function(){setGreetMuted(b.getAttribute('data-greet')==='1');};});
   $$('[data-theme]').forEach(function(b){b.onclick=function(){setTheme(b.getAttribute('data-theme'));};});
   var cq=$('#chkQ');
   if(cq){cq.oninput=function(){CHK.q=cq.value;var box=document.getElementById('chkBody');render();var el=document.getElementById('chkQ');if(el){el.focus();el.setSelectionRange(el.value.length,el.value.length);}};}
