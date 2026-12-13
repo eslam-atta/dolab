@@ -247,12 +247,16 @@ function submitRegistration(rec){
   rec.attempts=(rec.attempts||0)+1;rec.lastTry=new Date().toISOString();
   DB.reg=rec;save();
   if(!fbInit()){rec.status='pending';rec.err=FB_STATE.err||'nosdk';DB.reg=rec;save();return Promise.resolve(rec);}
-  var docId=String(rec.e164||'').replace(/[^0-9]/g,'');
+  var docId=String(rec.e164||'').replace(/[^0-9]/g,'')||('r'+Date.now());
   return fbSignIn().then(function(){
     var col=firebase.firestore().collection('registrations');
-    var payload={phone:rec.e164,source:'dolab',createdAt:firebase.firestore.FieldValue.serverTimestamp()};
-    if(docId)return col.doc(docId).set(payload,{merge:true});
-    return col.add(payload);
+    var TS=firebase.firestore.FieldValue.serverTimestamp();
+    /* مستند واحد لكل رقم: الـ id هو الرقم، فالكتابة التانية بتحدّث نفس المستند */
+    return col.doc(docId).set({phone:rec.e164,source:'dolab',createdAt:TS},{merge:true}).catch(function(e){
+      /* القواعد بتسمح بالإضافة بس — لو المستند موجود أصلاً يبقى الرقم متسجل خلاص */
+      if(e&&(e.code==='permission-denied'||/insufficient permissions/i.test(String(e.message||''))))return {already:true};
+      throw e;
+    });
   }).then(function(){
     rec.status='sent';rec.sentAt=new Date().toISOString();rec.err='';DB.reg=rec;save();phoneStore(rec);return rec;
   }).catch(function(e){
