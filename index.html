@@ -130,6 +130,10 @@ html[dir="ltr"] .bar .iconbtn svg{transform:scaleX(-1)}
 .fav{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:var(--ink3);flex:0 0 auto}
 .fav.on{color:var(--rose)}
 .fav svg{width:18px;height:18px}
+.dlrow{display:flex;justify-content:center;margin:18px 0 4px}
+.dlquiet{display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:999px;border:1px solid rgba(184,68,107,.20);background:rgba(247,227,234,.45);color:var(--rose);font-size:12.5px;font-weight:650;letter-spacing:-.1px}
+.dlquiet svg{width:15px;height:15px;flex:0 0 auto}
+.dlquiet:active{background:rgba(247,227,234,.8)}
 .streak{font-size:11.5px;color:var(--ink3);margin:10px 2px 0}
 </style>
 </head>
@@ -254,7 +258,7 @@ function registerNumber(cc,num){
 /* ---------------- i18n ---------------- */
 var I18N={
  ar:{app:'دولاب ريحانة 🌸🌿',tag:'دولابك، بأناقتك',tab_today:'اليوم',tab_wardrobe:'الدُرج',tab_add:'أضيفي',tab_mirror:'المرآة',tab_more:'المزيد',
-  app_dl_title:'التطبيق على الموبايل',app_dl_sub:'حمّلي التطبيق مرة واحدة، وبعد كده هتلاقيه معاكي زي أي تطبيق على الموبايل.',app_dl_btn:'تحميل التطبيق (APK)',lang:'اللغة',choose_language:'اختاري اللغة',lang_hint:'تقدري تغيّري اللغة في أي وقت من هنا.',save:'حفظ',cancel:'إلغاء',back:'رجوع',done:'تم',delete:'حذف',close:'إغلاق',
+  dl_quiet:'حمّلي التطبيق على الموبايل',app_dl_title:'التطبيق على الموبايل',app_dl_sub:'حمّلي التطبيق مرة واحدة، وبعد كده هتلاقيه معاكي زي أي تطبيق على الموبايل.',app_dl_btn:'تحميل التطبيق (APK)',lang:'اللغة',choose_language:'اختاري اللغة',lang_hint:'تقدري تغيّري اللغة في أي وقت من هنا.',save:'حفظ',cancel:'إلغاء',back:'رجوع',done:'تم',delete:'حذف',close:'إغلاق',
   today_title:'اقتراح النهارده',weather:'الجو',no_weather:'مفيش نت — اختاري الجو',hot:'حر',mild:'معتدل',cold:'برد',
   occasion:'المناسبة',occ_casual:'خروج عادي',occ_work:'شغل / جامعة',occ_formal:'مناسبة',occ_sport:'رياضة',
   new_outfit:'اقتراح تاني',wear_today:'لبستها النهارده',need_items:'ضيفي شوية هدوم الأول عشان أقدر أرشحلك طقم.',add_now:'أضيفي قطعة',
@@ -273,7 +277,7 @@ var I18N={
   err_full:'الذاكرة امتلت — امسحي صورة قديمة',saved:'اتحفظ',lang_saved:'اللغة اتغيّرت',
   none:'مفيش',phone_title:'رقم الموبايل',phone_cc:'كود الدولة',phone_num:'الرقم',phone_note:'الرقم بيتحفظ لحسابك في التطبيق وبيوصل لصاحب التطبيق، ومش بيتبعت لأي حد تاني.',phone_continue:'كمّلي',phone_edit:'تغيير الرقم',phone_err:'الرقم مش صحيح — راجعي الكود والرقم',phone_saved:'الرقم اتحفظ',reg_pending:'الرقم محفوظ على الجهاز، ولسه ما اتبعتش للسيرفر.',reg_sent:'الرقم اتبعت للسيرفر.',reg_failed:'الرقم محفوظ على الجهاز، والإرسال فشل — هيتبعت تاني.',reg_yours:'رقمك',friends:'الأصدقاء',friends_title:'أصدقاء بالكود',my_code:'الكود بتاعك',copy_code:'انسخي الكود',join_code:'كود صاحبتك',join:'ضيفيها',friend_added:'اتضافت',no_friends:'لسه مفيش أصدقاء — ابعتي الكود بتاعك أو اكتبي كود صاحبتك.',chat:'الشات',chat_ph:'اكتبي رسالة…',send:'ابعتي',leave:'امسحي الصداقة',local_only:'الشات ده محلي على الجهاز بس — الرسائل لسه ما بتتبعتش لحد.',chat_live:'رسائلك بتوصل على تليفونها.',code_loading:'بنجهز الكود…',code_notfound:'الكود ده مش موجود — راجعي الحروف',code_notready:'الكود مش جاهز دلوقتي — جرّبي تحديث الصفحة بعد شوية.',code_new:'كودك الجديد',iab_title:'المتصفح ده محدود',iab_body:'افتحيه في كروم أو سفاري عشان يشتغل صح.',iab_copy:'انسخي اللينك',code_hint2:'الكود طويل شوية — ابعتي الكود اللي فوق لصاحبتك، وهي تلزقه هنا. مفيش بحث ولا غرباء.',not_delivered:'لسه ما اتبعتتش',code_hint:'الكود بيتبادل بينكم بس؛ مفيش بحث ولا غرباء.',friend_name:'اسمها',travel:'قائمة السفر',travel_days:'عدد الأيام',travel_build:'اعملي القائمة',travel_title:'هتاخدي إيه',travel_hint:'قائمة من دولابك على حسب الأيام والجو.',colors:'مطابقة الألوان',colors_pick:'اختاري لون',colors_with:'بيماشي معاه',colors_none:'مفيش قطع تانية تماشي اللون ده لسه.',travel_none:'ضيفي قطع الأول.',budget:'ميزانية الشهر',budget_amount:'المبلغ',budget_rank:'رتّبي الاقتراحات',budget_title:'الأولوية في الشراء',budget_hint:'القطع الناقصة في دولابك مرتبة على قد الميزانية.',budget_empty:'دولابك متكامل في الأنواع الأساسية.',share:'شاركي الطقم',share_text:'الطقم النهارده من دولابي',archive_year:'أرشيف السنة',archive_month:'شهر',makeup:'المكياج',makeup_bag:'شنطة المكياج',add_product:'أضيفي منتج',mk_type:'النوع',mk_shade:'الدرجة',mk_name:'اسم الدرجة',mk_brand:'الماركة',mk_opened:'تاريخ الفتح',mk_save:'احفظي المنتج',mk_lip:'روج',mk_foundation:'كريم أساس',mk_eyeshadow:'ظلال عيون',mk_blush:'بلاشر',mk_mascara:'ماسكارا',mk_liner:'آيلاينر',mk_match:'درجات تناسب طقم النهارده',mk_none:'لسه مفيش منتجات — ضيفي أول واحدة.',mk_expired:'خلصت مدتها',mk_months:'شهر من الفتح',mk_left:'فاضل',mk_nomatch:'مفيش درجة مناسبة للطقم ده لسه.',offline:'بدون نت'},
  en:{app:"Rayhana’s Dolab 🌸🌿",tag:'Your wardrobe, your style',tab_today:'Today',tab_wardrobe:'Wardrobe',tab_add:'Add',tab_mirror:'Mirror',tab_more:'More',
-  app_dl_title:'App on your phone',app_dl_sub:'Install it once and it sits with your other apps like any app.',app_dl_btn:'Download the app (APK)',lang:'Language',choose_language:'Choose your language',lang_hint:'You can change the language any time here.',save:'Save',cancel:'Cancel',back:'Back',done:'Done',delete:'Delete',close:'Close',
+  dl_quiet:'Get the app on your phone',app_dl_title:'App on your phone',app_dl_sub:'Install it once and it sits with your other apps like any app.',app_dl_btn:'Download the app (APK)',lang:'Language',choose_language:'Choose your language',lang_hint:'You can change the language any time here.',save:'Save',cancel:'Cancel',back:'Back',done:'Done',delete:'Delete',close:'Close',
   today_title:"Today's outfit",weather:'Weather',no_weather:'No connection — pick the weather',hot:'Hot',mild:'Mild',cold:'Cold',
   occasion:'Occasion',occ_casual:'Everyday',occ_work:'Work / uni',occ_formal:'Occasion',occ_sport:'Sport',
   new_outfit:'Another idea',wear_today:'Wearing it today',need_items:'Add a few pieces first and I can build a look.',add_now:'Add a piece',
@@ -292,7 +296,7 @@ var I18N={
   err_full:'Storage is full — delete an old photo',saved:'Saved',lang_saved:'Language changed',
   none:'None',phone_title:'Phone number',phone_cc:'Country code',phone_num:'Number',phone_note:'Your number is saved for your app account and reaches the app owner; it is not given to anyone else.',phone_continue:'Continue',phone_edit:'Change number',phone_err:'That number looks wrong — check the code and the number',phone_saved:'Number saved',reg_pending:'Saved on this device, not sent to the server yet.',reg_sent:'Sent to the server.',reg_failed:'Saved on this device; sending failed and will retry.',reg_yours:'Your number',friends:'Friends',friends_title:'Friends by code',my_code:'Your code',copy_code:'Copy code',join_code:"Your friend's code",join:'Add friend',friend_added:'Added',no_friends:'No friends yet — share your code or enter your friend\'s.',chat:'Chat',chat_ph:'Write a message…',send:'Send',leave:'Remove friendship',local_only:'This chat lives on this device only — messages are not sent to anyone yet.',chat_live:'Your messages reach her phone.',code_loading:'Preparing your code…',code_notfound:'That code does not exist — check the letters',code_notready:'The code is not ready yet — try refreshing in a moment.',code_new:'Your new code',iab_title:'This browser is limited',iab_body:'Open it in Chrome or Safari so it works properly.',iab_copy:'Copy the link',code_hint2:'The code is a bit long — send the one above to your friend and she pastes it here. No search, no strangers.',not_delivered:'Not sent yet',code_hint:'A code is exchanged between the two of you only; no search, no strangers.',friend_name:'Her name',travel:'Travel list',travel_days:'Days',travel_build:'Build the list',travel_title:'What to pack',travel_hint:'A list from your wardrobe for those days and that weather.',colors:'Colour matching',colors_pick:'Pick a colour',colors_with:'Goes with it',colors_none:'No other pieces match that colour yet.',travel_none:'Add some pieces first.',budget:'Monthly budget',budget_amount:'Amount',budget_rank:'Rank the ideas',budget_title:'What to buy first',budget_hint:'The gaps in your wardrobe ranked to fit the budget.',budget_empty:'Your wardrobe covers the basics already.',share:'Share the look',share_text:"Today's look from my wardrobe",archive_year:'Year archive',archive_month:'Month',makeup:'Makeup',makeup_bag:'Makeup bag',add_product:'Add a product',mk_type:'Type',mk_shade:'Shade',mk_name:'Shade name',mk_brand:'Brand',mk_opened:'Opened on',mk_save:'Save product',mk_lip:'Lipstick',mk_foundation:'Foundation',mk_eyeshadow:'Eyeshadow',mk_blush:'Blush',mk_mascara:'Mascara',mk_liner:'Liner',mk_match:'Shades that suit today’s look',mk_none:'No products yet — add the first one.',mk_expired:'Past its life',mk_months:'months open',mk_left:'left',mk_nomatch:'No shade in the bag matches this look yet.',offline:'offline'},
  fr:{app:'Le Dolab de Rayhana 🌸🌿',tag:'Votre garde-robe, votre style',tab_today:"Aujourd'hui",tab_wardrobe:'Garde-robe',tab_add:'Ajouter',tab_mirror:'Miroir',tab_more:'Plus',
-  app_dl_title:"L'appli sur votre téléphone",app_dl_sub:"Installez-la une fois, elle sera avec vos autres applis comme n'importe quelle appli.",app_dl_btn:"Télécharger l'appli (APK)",lang:'Langue',choose_language:'Choisissez votre langue',lang_hint:'Vous pouvez changer de langue à tout moment ici.',save:'Enregistrer',cancel:'Annuler',back:'Retour',done:'Terminé',delete:'Supprimer',close:'Fermer',
+  dl_quiet:'L’appli sur votre téléphone',app_dl_title:"L'appli sur votre téléphone",app_dl_sub:"Installez-la une fois, elle sera avec vos autres applis comme n'importe quelle appli.",app_dl_btn:"Télécharger l'appli (APK)",lang:'Langue',choose_language:'Choisissez votre langue',lang_hint:'Vous pouvez changer de langue à tout moment ici.',save:'Enregistrer',cancel:'Annuler',back:'Retour',done:'Terminé',delete:'Supprimer',close:'Fermer',
   today_title:"La tenue du jour",weather:'Météo',no_weather:'Pas de connexion — choisissez la météo',hot:'Chaud',mild:'Doux',cold:'Froid',
   occasion:'Occasion',occ_casual:'Tous les jours',occ_work:'Travail / fac',occ_formal:'Occasion',occ_sport:'Sport',
   new_outfit:'Une autre idée',wear_today:"Je la porte aujourd'hui",need_items:"Ajoutez d'abord quelques pièces et je composerai une tenue.",add_now:'Ajouter une pièce',
@@ -452,6 +456,7 @@ function screenToday(){
   h+=contHTML();
   h+=libEntryHTML();
   h+=streakHTML();
+  h+=dlQuietHTML();
   h+='</div>';
   return h;
 }
@@ -552,7 +557,6 @@ function screenMore(){
   var wash=items.filter(function(i){return i.washing;});
   var waste=items.filter(function(i){return (i.wears||0)<=2&&(Number(i.price)||0)>=300;});
   var h='<div class="wrap"><div class="top"><div><h1>'+esc(t('more'))+'</h1><div class="sub">'+esc(t('app'))+'</div></div></div>';
-  h+='<section class="card"><h2>'+esc(t('app_dl_title'))+'</h2><p class="sub">'+esc(t('app_dl_sub'))+'</p><a class="btn primary block" href="https://drive.usercontent.google.com/download?id=1KkvLN2-Pv-iZai27uF8nIwFY31s1atWI&export=download&confirm=t" target="_blank" rel="noopener" style="margin-top:12px"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" style="flex:0 0 auto"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg><span>'+esc(t('app_dl_btn'))+'</span></a></section>';
   h+='<section class="card"><h2>'+esc(t('stats'))+'</h2>';
   h+='<div class="kv"><span>'+esc(t('items'))+'</span><b>'+items.length+'</b></div>';
   h+='<div class="kv"><span>'+esc(t('total'))+'</span><b>'+esc(money(total))+'</b></div>';
@@ -1278,6 +1282,11 @@ function buildFromLook(id){
   go("#/today");
 }
 
+function dlQuietHTML(){
+  return '<div class="dlrow"><a class="dlquiet" href="https://drive.usercontent.google.com/download?id=1KkvLN2-Pv-iZai27uF8nIwFY31s1atWI&export=download&confirm=t" target="_blank" rel="noopener">'+
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10m0 0l-3.6-3.6M12 14l3.6-3.6M5 19h14"/></svg>'+
+    '<span>'+esc(t('dl_quiet'))+'</span></a></div>';
+}
 function streakHTML(){var s=DB.streak||{n:0};if((s.n||0)<2)return "";return '<div class="streak">'+esc(t("streak").replace("{n}",s.n))+'</div>';}
 function contHTML(){
   var rec=(DB.recent||[]).slice(0,2);
