@@ -1047,7 +1047,7 @@ function screenLib(){
     h+='<button class="libtile" data-libsec="'+sec.id+'"><b>'+esc(t(sec.key))+'</b><span>'+sec.cards.length+' '+esc(t("lib_cards"))+'</span></button>';
   });
   h+='<button class="libtile" data-go="#/lib/looks"><b>'+esc(t("lib_looks"))+'</b><span>'+LOOKS.length+' '+esc(t("lib_cards"))+'</span></button>';
-  h+='<button class="libtile" data-go="#/lib/trends" style="grid-column:1/-1"><b>'+esc(t("lib_trends"))+'</b><span>'+TRENDS.length+' · '+esc(t("lib_trends_hint"))+'</span></button>';
+  h+='<button class="libtile" data-go="#/lib/trends" style="grid-column:1/-1"><b>'+esc(t("lib_trends"))+'</b><span>'+trendsFor(myCountry()).length+' · '+esc(t("lib_trends_hint"))+'</span></button>';
   h+='</div>';
   h+='</div>';
   return h;
@@ -1185,6 +1185,7 @@ function render(){
     };
     return;
   }
+  try{
   if(r.name==='phone'){html=screenPhone(true);}
   if(r.name==='phone'){/* already set */}
   else if(r.name==='wardrobe')html=screenWardrobe();
@@ -1203,6 +1204,7 @@ function render(){
   else if(r.name==='chat'){html=screenChat(r.arg);active='more';}
   else if(r.name==='lang'){html=screenLang();active='more';}
   else {html=screenToday();active='today';}
+  }catch(e){html='<div class="wrap"><section class="card"><h2>'+esc(t('app'))+'</h2><p class="sub">'+esc(String((e&&e.message)||e))+'</p><button class="btn primary block" style="margin-top:10px" data-go="#/today">'+esc(t('tab_today'))+'</button></section></div>';active='today';}
   $('#app').innerHTML=html;
   $('#tabs').innerHTML='<div class="in">'+tabsHTML(active)+'</div>';
   bind(r);
