@@ -1,0 +1,17 @@
+{
+  "name": "دولاب ريحانة 🌹",
+  "short_name": "دولاب ريحانة",
+  "description": "دولابك، بأناقتك — قطعك، أطقم اليوم، المكياج، والمكتبة.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f8f4f1",
+  "theme_color": "#b8446b",
+  "icons": [
+    {"src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
