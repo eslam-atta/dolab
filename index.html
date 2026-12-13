@@ -106,6 +106,23 @@ html[dir="ltr"] .bar .iconbtn svg{transform:scaleX(-1)}
 .mk b{display:block;font-size:14px;line-height:1.25}
 .mk span{font-size:11.5px;color:var(--ink3)}
 .warn{color:#a4406a;font-weight:700}
+
+/* library */
+.libgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.libtile{background:var(--card);border:1px solid var(--line);border-radius:var(--r2);padding:14px;text-align:start;box-shadow:var(--shadow);min-height:78px}
+.libtile b{display:block;font-size:14.5px;letter-spacing:-.3px}
+.libtile span{display:block;margin-top:4px;font-size:11.5px;color:var(--ink3);line-height:1.45}
+.srch{width:100%;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:#fff;margin:2px 0 0}
+.srch:focus{outline:none;border-color:var(--rose)}
+.lcard{padding:12px 0;border-bottom:1px solid var(--line)}
+.lcard:first-child{padding-top:2px}
+.lcard:last-child{border-bottom:0;padding-bottom:2px}
+.lcard b{font-size:15px;letter-spacing:-.3px}
+.lcard p{margin:5px 0 0;font-size:13.5px;color:var(--ink2);line-height:1.65}
+.fav{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:var(--ink3);flex:0 0 auto}
+.fav.on{color:var(--rose)}
+.fav svg{width:18px;height:18px}
+.streak{font-size:11.5px;color:var(--ink3);margin:10px 2px 0}
 </style>
 </head>
 <body>
@@ -372,6 +389,9 @@ function screenToday(){
     h+='<button class="btn ghost block" id="shareLook" style="margin-top:8px">'+esc(t('share'))+'</button>';
   }
   h+='</section>';
+  h+=contHTML();
+  h+=libEntryHTML();
+  h+=streakHTML();
   h+='</div>';
   return h;
 }
@@ -483,7 +503,7 @@ function screenMore(){
   h+=wash.length?wash.map(function(i){return '<div class="kv"><span>'+esc(i.name||t('type_'+i.type))+'</span><button class="btn sm ghost" data-unwash="'+i.id+'">'+esc(t('wash_off'))+'</button></div>';}).join(''):'<div class="empty">'+esc(t('none'))+'</div>';
   h+='</section>';
   var reg=regRecord();
-  h+='<section class="card"><button class="btn block" data-go="#/makeup">'+esc(t('makeup_bag'))+'</button><button class="btn block" data-go="#/travel" style="margin-top:8px">'+esc(t('travel'))+'</button><button class="btn block" data-go="#/budget" style="margin-top:8px">'+esc(t('budget'))+'</button><button class="btn block" data-go="#/colors" style="margin-top:8px">'+esc(t('colors'))+'</button><button class="btn block" data-go="#/friends" style="margin-top:8px">'+esc(t('friends'))+'</button></section>';
+  h+='<section class="card"><button class="btn block" data-go="#/lib">'+esc(t('lib'))+'</button><button class="btn block" data-go="#/favs" style="margin-top:8px">'+esc(t('lib_favs'))+'</button><button class="btn block" data-go="#/makeup" style="margin-top:8px">'+esc(t('makeup_bag'))+'</button><button class="btn block" data-go="#/travel" style="margin-top:8px">'+esc(t('travel'))+'</button><button class="btn block" data-go="#/budget" style="margin-top:8px">'+esc(t('budget'))+'</button><button class="btn block" data-go="#/colors" style="margin-top:8px">'+esc(t('colors'))+'</button><button class="btn block" data-go="#/friends" style="margin-top:8px">'+esc(t('friends'))+'</button></section>';
   h+='<section class="card"><h2>'+esc(t('reg_yours'))+'</h2>';
   h+='<div class="kv"><span>'+esc(t('phone_title'))+'</span><b dir="ltr">'+esc(reg?reg.e164:'—')+'</b></div>';
   if(reg)h+='<p class="sub" style="margin-top:8px">'+esc(reg.status==='sent'?t('reg_sent'):(reg.status==='failed'?t('reg_failed'):t('reg_pending')))+'</p>';
@@ -781,6 +801,352 @@ function screenLang(){
   return h;
 }
 
+/* ---------------- مكتبة — Library ---------------- */
+/* ====== صيحات الموسم: البيانات هنا فقط. لتحديث الصيحات عدّلي TRENDS بس (id, season, date, src, t/b/own في التلات لغات). مفيش كود محتاج يتغير. ====== */
+var TRENDS=[
+{id:"t1",date:"2026-11-19",season:{ar:"خريف وشتا ٢٠٢٦",en:"Autumn/Winter 2026",fr:"Automne-hiver 2026"},
+ src:"https://www.almasryalyoum.com/news/details/4414483",srcName:"المصري اليوم",types:["top","outer"],
+ t:{ar:"الوردي القوي رجع",en:"Strong pink is back",fr:"Le rose vif revient"},
+ b:{ar:"الفوشيا والوردي الفاقع من أبرز ألوان الموسم، وبيتلبسوا في قطعة واحدة بس — بلوزة أو جاكيت — على ملابس هادية. القطعة هي البطلة والباقي بيختفي.",
+    en:"Fuchsia and hot pink are among the season’s headline colours, worn as a single piece — a blouse or a jacket — against quiet clothes. The piece leads; the rest steps back.",
+    fr:"Le fuchsia et le rose vif comptent parmi les couleurs du moment, portés en une seule pièce — blouse ou veste — sur des vêtements calmes. La pièce mène, le reste s’efface."},
+ own:{ar:"توب أو جاكيت عندك باللون ده، فوق بنطلون محايد — من غير شراء حاجة.",en:"A top or jacket you own in that colour, over neutral trousers — nothing to buy.",fr:"Un haut ou une veste que vous avez dans cette couleur, sur un pantalon neutre — rien à acheter."}},
+{id:"t2",date:"2026-12-10",season:{ar:"شتا ٢٠٢٦",en:"Winter 2026",fr:"Hiver 2026"},
+ src:"https://www.masrawy.com/howa_w_hya/fashion-moda/details/2026/12/10/3091942",srcName:"مصراوي",types:["acc","outer","top"],
+ t:{ar:"بروش الزهور على الياقة",en:"Flower brooches on the collar",fr:"Broches fleuries au col"},
+ b:{ar:"دبابيس زهور بقماش وريش ومعدن، بتتحط على الياقات والمعاطف والسترات. الإكسسوار بقى هو اللي بيبني اللوك مش بس بيكمّله.",
+    en:"Flower pins in fabric, feathers and metal, placed on collars, coats and jackets. The accessory now builds the look rather than finishing it.",
+    fr:"Des épingles fleuries en tissu, plumes et métal, sur les cols, manteaux et vestes. L’accessoire construit la tenue au lieu de la terminer."},
+ own:{ar:"أي بروش أو دبوس عندك على ياقة قميص أو جاكيت — الأثر نفسه من غير شراء.",en:"Any brooch or pin you own, on a shirt collar or jacket — same effect, no purchase.",fr:"Une broche ou une épingle que vous avez, sur un col de chemise ou une veste — même effet, sans achat."}},
+{id:"t3",date:"2026-12-10",season:{ar:"شتا ٢٠٢٦",en:"Winter 2026",fr:"Hiver 2026"},
+ src:"https://www.masrawy.com/howa_w_hya/fashion-moda/details/2026/12/10/3091942",srcName:"مصراوي",types:["acc"],
+ t:{ar:"نظارات بإطار عريض",en:"Wide-frame glasses",fr:"Lunettes à large monture"},
+ b:{ar:"إطارات عريضة بتغطي مساحة كبيرة من الوش، بتصميمات رياضية ومستقبلية. النظارة بقت قطعة أساسية في اللوك.",
+    en:"Wide frames covering a large part of the face, in sporty and futuristic shapes. The glasses become a main piece, not a detail.",
+    fr:"Des montures larges couvrant une grande partie du visage, aux formes sportives et futuristes. Les lunettes deviennent une pièce principale."},
+ own:{ar:"لو عندك نظارة بإطار عريض، اعمليها محور اللوك وخلي الباقي بسيط.",en:"If you own wide frames, make them the centre of the outfit and keep the rest simple.",fr:"Si vous avez une large monture, faites-en le centre de la tenue et gardez le reste simple."}},
+{id:"t4",date:"2026-12-10",season:{ar:"شتا ٢٠٢٦",en:"Winter 2026",fr:"Hiver 2026"},
+ src:"https://www.masrawy.com/howa_w_hya/fashion-moda/details/2026/12/10/3091942",srcName:"مصراوي",types:["acc","outer","bottom"],
+ t:{ar:"أحزمة بأبازيم كبيرة",en:"Big-buckle belts",fr:"Ceintures à grande boucle"},
+ b:{ar:"أحزمة مستوحاة من الغرب الأمريكي بأبازيم كبيرة، بتتلبس فوق المعاطف والبنطلونات والقطع البسيطة، وبتغيّر شكلها من غير ما تغيّري القطعة.",
+    en:"Western-inspired belts with large buckles, worn over coats, trousers and plain pieces, changing their shape without changing the garment.",
+    fr:"Des ceintures d’inspiration western à grande boucle, portées sur les manteaux, les pantalons et les pièces simples, et qui changent leur allure."},
+ own:{ar:"حزام عندك فوق معطف أو بلوزة واسعة — أرخص طريقة تتبعي الصيحة.",en:"A belt you own over a coat or a loose blouse — the cheapest way to follow this.",fr:"Une ceinture que vous avez sur un manteau ou une blouse ample — la façon la moins chère de suivre."}},
+{id:"t5",date:"2026-10-31",season:{ar:"خريف ٢٠٢٦",en:"Autumn 2026",fr:"Automne 2026"},
+ src:"https://www.youm7.com/story/2026/10/31/7594274",srcName:"اليوم السابع",types:["outer","top"],
+ t:{ar:"طبقات ومعاطف أوفر سايز",en:"Layers and oversized coats",fr:"Couches et manteaux oversize"},
+ b:{ar:"الطبقات والمعاطف الأوفر سايز والفرو الصناعي من صيحات الموسم. في القاهرة الطبقة الخفيفة أهم من المعطف التقيل، فالملمس بيلعب دور الطبقات.",
+    en:"Layering, oversized coats and faux fur are part of the season. In Cairo a light layer matters more than a heavy coat, so texture does the work of layers.",
+    fr:"Les couches, les manteaux oversize et la fausse fourrure font partie de la saison. Au Caire, une couche légère compte plus qu’un manteau lourd ; la matière fait le travail."},
+ own:{ar:"معطف أو جاكيت أوفر سايز عندك فوق طبقة خفيفة — أو فرو صناعي كطبقة خارجية.",en:"An oversized coat or jacket you own over a light layer, or faux fur as the outer layer.",fr:"Un manteau ou une veste oversize sur une couche légère, ou de la fausse fourrure en couche externe."}},
+{id:"t6",date:"2026-09-21",season:{ar:"خريف ٢٠٢٦",en:"Autumn 2026",fr:"Automne 2026"},
+ src:"https://www.elle.eg/ar/the-fall-forecast-7-styling-shifts-for-the-season/",srcName:"ELLE Egypt",types:["bottom","dress","shoes"],
+ t:{ar:"جوارب ملوّنة ونسب غير معتادة",en:"Coloured tights and odd proportions",fr:"Collants colorés et proportions inattendues"},
+ b:{ar:"الجوارب السودة بقت على الحياد: الموسم ده جوارب ملوّنة — أزرق بودري، لافندر، وردي ناعم — بتكمّل اللوك بدل ما تختفي تحته. ومعاها لعب في النسب: قطعة أطول أو أعرض من المعتاد.",
+    en:"Black tights step aside this season: coloured ones — powder blue, lavender, soft pink — carry the outfit instead of hiding under it. Alongside that, proportions get shifted: one piece longer or wider than usual.",
+    fr:"Les collants noirs passent au second plan : place aux colorés — bleu poudré, lavande, rose pâle — qui portent la tenue au lieu de disparaître dessous. Et des proportions décalées : une pièce plus longue ou plus large que d’habitude."},
+ own:{ar:"جيبة أو فستان قصير عندك + جوارب ملوّنة = التغيير الأرخص في اللوك.",en:"A skirt or short dress you own plus coloured tights is the cheapest change you can make.",fr:"Une jupe ou une robe courte que vous avez avec des collants colorés : le changement le moins cher."}}
+];
+
+var LK={
+ ar:{lib:"المكتبة",lib_hint:"حاجات ترجعي لها في أي وقت — من غير نت.",lib_style:"أساسيات التنسيق",lib_makeup:"دليل المكياج",lib_skin:"روتين البشرة والشعر",lib_looks:"أفكار لوكات",lib_tip:"نصيحة اليوم",lib_search_ph:"دوّري في المكتبة وفي دولابك…",lib_none:"مفيش نتيجة للبحث ده.",lib_results:"نتيجة",lib_from_wardrobe:"من دولابك",lib_read:"اقرأي",lib_favs:"المفضلة",lib_fav_add:"ضيفي للمفضلة",lib_fav_remove:"شيلها من المفضلة",lib_fav_empty:"لسه مفيش حاجة في المفضلة. اضغطي النجمة على أي كارت أو لوك أو قطعة.",cont_title:"كمّلي من حيث ما وقفتي",streak:"{n} يوم متتابع",lib_have:"عندك {n}",lib_missing:"ناقص",lib_build:"اعملي الطقم من دولابي",lib_need:"محتاجة قطعة {t} الأول",lib_tip_of:"نصيحة اليوم",lib_cards:"كارت",lib_trends:"صيحات الموسم",lib_where:"من دولابك",lib_source:"المصدر",lib_season:"الموسم",lib_date:"التاريخ",lib_trends_hint:"صيحات منشورة في مصر، كل واحدة بمصدرها وتاريخها."},
+ en:{lib:"Library",lib_hint:"Things to come back to, any time — no internet needed.",lib_style:"Styling basics",lib_makeup:"Makeup guide",lib_skin:"Skin and hair routine",lib_looks:"Look ideas",lib_tip:"Today's tip",lib_search_ph:"Search the library and your wardrobe…",lib_none:"Nothing matches that search.",lib_results:"results",lib_from_wardrobe:"From your wardrobe",lib_read:"Read",lib_favs:"Favourites",lib_fav_add:"Add to favourites",lib_fav_remove:"Remove from favourites",lib_fav_empty:"Nothing saved yet. Tap the star on any card, look or item.",cont_title:"Continue where you left off",streak:"{n} days in a row",lib_have:"You have {n}",lib_missing:"Missing",lib_build:"Build it from my wardrobe",lib_need:"You need a {t} first",lib_tip_of:"Today's tip",lib_cards:"cards",lib_trends:"Season trends",lib_where:"From your wardrobe",lib_source:"Source",lib_season:"Season",lib_date:"Date",lib_trends_hint:"Trends reported in Egypt, each with its source and date."},
+ fr:{lib:"Bibliothèque",lib_hint:"Des choses à retrouver à tout moment — sans internet.",lib_style:"Les bases du style",lib_makeup:"Guide maquillage",lib_skin:"Routine peau et cheveux",lib_looks:"Idées de looks",lib_tip:"Le conseil du jour",lib_search_ph:"Cherchez dans la bibliothèque et votre garde-robe…",lib_none:"Aucun résultat pour cette recherche.",lib_results:"résultats",lib_from_wardrobe:"De votre garde-robe",lib_read:"Lire",lib_favs:"Favoris",lib_fav_add:"Ajouter aux favoris",lib_fav_remove:"Retirer des favoris",lib_fav_empty:"Rien d’enregistré. Touchez l’étoile sur une fiche, un look ou une pièce.",cont_title:"Reprendre où vous étiez",streak:"{n} jours de suite",lib_have:"Vous en avez {n}",lib_missing:"Manque",lib_build:"Créer avec ma garde-robe",lib_need:"Il vous faut d’abord un {t}",lib_tip_of:"Le conseil du jour",lib_cards:"fiches",lib_trends:"Tendances de la saison",lib_where:"De votre garde-robe",lib_source:"Source",lib_season:"Saison",lib_date:"Date",lib_trends_hint:"Des tendances publiées en Égypte, chacune avec sa source et sa date."}
+};
+Object.keys(LK).forEach(function(l){for(var k in LK[l])I18N[l][k]=LK[l][k];});
+
+var LIB=[
+{id:"style",key:"lib_style",cards:[
+ {id:"s1",t:{ar:"تلاتة ألوان بالكتير",en:"Three colours at most",fr:"Trois couleurs maximum"},
+  b:{ar:"اختاري لون أساسي، لون تاني يكمّله، ولمسة واحدة صغيرة. لو الطقم فيه لون رابع، هدوءه بيروح. البيج والأبيض والرمادي والكحلي محايدين ومش بيتحسبوا في التلاتة.",
+     en:"Pick a main colour, one that supports it, and one small accent. A fourth colour usually costs the outfit its calm. Beige, white, grey and navy are neutral and do not count toward the three.",
+     fr:"Choisissez une couleur principale, une qui la soutient et une petite touche. Une quatrième couleur fait perdre son calme à la tenue. Le beige, le blanc, le gris et le marine sont neutres et ne comptent pas dans les trois."}},
+ {id:"s2",t:{ar:"واسع مع ضيق",en:"Wide with narrow",fr:"Large avec ajusté"},
+  b:{ar:"لو تحت واسع، خلي التوب مظبوط على الجسم، والعكس. التوازن ده بيدي شكل مرتب من غير حزام ولا مجهود.",
+     en:"If the bottom is wide, keep the top close to the body, and the other way round. That balance reads tidy without a belt or any effort.",
+     fr:"Si le bas est large, gardez le haut près du corps, et inversement. Cet équilibre paraît soigné sans ceinture ni effort."}},
+ {id:"s3",t:{ar:"درجات من عيلة واحدة",en:"Shades from one family",fr:"Des nuances d’une même famille"},
+  b:{ar:"الطبقات بنفس العيلة اللونية — بيج على بيج، رمادي على رمادي — بتطوّل الشكل وبتخلي القطع البسيطة تبان أرقى من نفس القطع بألوان متفرقة.",
+     en:"Layers in one colour family — beige on beige, grey on grey — lengthen the line and make simple pieces look more considered than the same pieces in scattered colours.",
+     fr:"Des couches dans une même famille — beige sur beige, gris sur gris — allongent la silhouette et rendent des pièces simples plus soignées qu’en couleurs éparpillées."}},
+ {id:"s4",t:{ar:"قطعة واحدة بتتكلم",en:"Let one piece speak",fr:"Une seule pièce parle"},
+  b:{ar:"خلي قطعة واحدة هي البطلة: لون قوي، قصّة مختلفة، أو إكسسوار كبير. أكتر من بطلة في نفس اللوك بيتخانقوا على النظر.",
+     en:"Give one piece the lead: a strong colour, an unusual cut, or one big accessory. Two leads in the same outfit compete for the eye.",
+     fr:"Donnez le premier rôle à une seule pièce : une couleur forte, une coupe différente ou un grand accessoire. Deux vedettes se disputent le regard."}},
+ {id:"s5",t:{ar:"الطول والوسط",en:"Length and waist",fr:"Longueur et taille"},
+  b:{ar:"الجاكيت القصير مع بنطلون عالي الوسط بيرفعوا النظر لفوق. الكارديجان الطويل فوق عمود لوني واحد بيعمل العكس — بيطوّل. الاتنين شغالين، بس مش في نفس اللوك.",
+     en:"A short jacket with a high waist lifts the eye. A long cardigan over one colour column does the opposite and lengthens. Both work, not in the same outfit.",
+     fr:"Une veste courte sur une taille haute remonte le regard. Un long gilet sur une colonne de couleur fait l’inverse et allonge. Les deux marchent, pas ensemble."}},
+ {id:"s6",t:{ar:"٧٠ / ٣٠",en:"70 / 30",fr:"70 / 30"},
+  b:{ar:"خلي ٧٠٪ من الدولاب أساسيات بتتلبس مع بعض، و٣٠٪ قطع فيها شخصية. النسبة دي بتخلي الخروج اليومي أسرع بكتير واللبس أقل تكرارًا.",
+     en:"Keep about 70% of the wardrobe as basics that work together and 30% as pieces with character. That ratio makes getting dressed faster and the outfits less repetitive.",
+     fr:"Gardez environ 70% de basiques qui s’accordent et 30% de pièces avec du caractère. Ce ratio accélère l’habillage et rend les tenues moins répétitives."}}
+]},
+{id:"makeup",key:"lib_makeup",cards:[
+ {id:"m1",t:{ar:"ترتيب الطبقات",en:"The order of layers",fr:"L’ordre des couches"},
+  b:{ar:"مرطب أو برايمر خفيف، بعدين أساس خفيف، كونسيلر على الأماكن اللي محتاجة بس، بودرة في منطقة T لو بشرتك دهنية، وبعد كده بلاشر، عين، روج. الترتيب ده بيمنع التكتّل.",
+     en:"Light moisturiser or primer, then a thin base, concealer only where it is needed, powder on the T-zone if your skin is oily, then blush, eyes, lips. That order keeps things from bunching.",
+     fr:"Hydratant ou base légère, puis un fond de teint fin, anticernes seulement où il faut, poudre sur la zone T si la peau est grasse, puis blush, yeux, lèvres. Cet ordre évite les amas."}},
+ {id:"m2",t:{ar:"درجة الأساس على الرقبة",en:"Match the base on your neck",fr:"Assortir le fond au cou"},
+  b:{ar:"جرّبي الدرجة على خط الفك في نور النهار، مش على الوش تحت نور الأوضة. لو الفرق بين الوش والرقبة باين، الدرجة مش مضبوطة — حتى لو اللون عاجبك.",
+     en:"Test the shade on the jawline in daylight, not on the cheek under room light. If the face and neck read as two colours, the shade is wrong, even if you like the tone.",
+     fr:"Testez la nuance sur la mâchoire à la lumière du jour, pas sur la joue sous la lumière de la pièce. Si le visage et le cou font deux couleurs, la nuance est fausse."}},
+ {id:"m3",t:{ar:"دافي ولا بارد",en:"Warm or cool",fr:"Chaud ou froid"},
+  b:{ar:"لو لون بشرتك دافي (ذهبي أو زيتوني) الدرجات الدافية بتمشي أكتر، ولو بارد (وردي أو بيج فاتح) الباردة. قسم المكياج في التطبيق بيطابق درجاتك مع طقم اليوم من نفس القاعدة.",
+     en:"Warm skin (golden or olive) usually suits warm shades, cool skin (pink or fair beige) suits cool ones. The makeup section matches your shades to the day’s outfit on that same rule.",
+     fr:"Une peau chaude (dorée ou olive) va mieux aux nuances chaudes, une peau froide (rose ou beige clair) aux froides. La section maquillage assortit vos nuances à la tenue du jour selon cette règle."}},
+ {id:"m4",t:{ar:"الماسكارا ٦ شهور",en:"Mascara: six months",fr:"Mascara : six mois"},
+  b:{ar:"الماسكارا بتتغير بعد ٦ شهور من الفتح، حتى لو لسه فيها منتج. التطبيق بيحسب المدة من تاريخ الفتح اللي بتسجليه وينبهك قبل ما تخلص. لو جفّت، ما تحطيش مية جواها.",
+     en:"Mascara changes after six months open, even if product is left. The app counts from the opened date you save and warns you before it runs out. If it dries, do not add water to the tube.",
+     fr:"Un mascara change après six mois d’ouverture, même s’il en reste. L’application compte depuis la date d’ouverture enregistrée et prévient avant la fin. S’il sèche, n’ajoutez pas d’eau."}},
+ {id:"m5",t:{ar:"آيلاينر للمبتدئين",en:"Liner for beginners",fr:"Eye-liner pour débuter"},
+  b:{ar:"نقط صغيرة متوصلة بلطف أحسن من خط طويل من أول مرة. ابدئي من نص العين للطرف، واستني ٥ ثواني قبل ما تصلّحي أي حاجة.",
+     en:"Small dots joined gently beat one long line on the first try. Start at the middle of the eye and work outward, and wait five seconds before fixing anything.",
+     fr:"De petits points joints doucement valent mieux qu’une longue ligne du premier coup. Partez du milieu de l’œil vers l’extérieur et attendez cinq secondes avant de corriger."}},
+ {id:"m6",t:{ar:"عين قوية أو شفايف قوية",en:"Strong eyes or strong lips",fr:"Yeux forts ou lèvres fortes"},
+  b:{ar:"اختاري واحدة. لو العين فيها شغل، خلي الشفايف لون هادي، ولو الروج جرافيكي، خلي العين بسيطة. الاتنين مع بعض بيسحبوا من بعض.",
+     en:"Choose one. If the eyes are worked, keep the lips quiet; if the lip is graphic, keep the eyes simple. Both at once take from each other.",
+     fr:"Choisissez l’un. Si les yeux sont travaillés, gardez les lèvres discrètes ; si la bouche est graphique, gardez les yeux simples. Les deux se volent la vedette."}}
+]},
+{id:"skin",key:"lib_skin",cards:[
+ {id:"k1",t:{ar:"روتين تلات خطوات",en:"A three-step routine",fr:"Une routine en trois étapes"},
+  b:{ar:"منظف لطيف، مرطب، وواقي شمس بالنهار. مش محتاجة عشر خطوات عشان الروتين يبقى كويس — المحافظة على التلاتة أهم من عدد المنتجات.",
+     en:"A gentle cleanser, a moisturiser, and sunscreen in the morning. Ten steps are not what makes a routine work; keeping to three matters more than the number of products.",
+     fr:"Un nettoyant doux, un hydratant et une protection solaire le matin. Dix étapes ne font pas une bonne routine ; la régularité compte plus que le nombre de produits."}},
+ {id:"k2",t:{ar:"واقي الشمس كل يوم",en:"Sunscreen every day",fr:"Protection solaire chaque jour"},
+  b:{ar:"حتى في الشتا، وحتى لو قعدتك جوه قريبة من الشباك. في الشمس المباشرة أعيدي كل ساعتين لثلاثة، وأكتر لو عرقتي أو نزلتي مية.",
+     en:"In winter too, and indoors near a window. In direct sun reapply every two to three hours, more often if you sweat or swim.",
+     fr:"Même en hiver, et même à l’intérieur près d’une fenêtre. Au soleil direct, renouvelez toutes les deux à trois heures, plus souvent si vous transpirez ou nagez."}},
+ {id:"k3",t:{ar:"منتج جديد لوحده",en:"One new product at a time",fr:"Un seul produit à la fois"},
+  b:{ar:"جرّبي منتج جديد كل أسبوعين على الأقل، وحطّي شوية على منطقة صغيرة الأول (خلف الودن أو الكوع). كده لو حصل تهيّج تعرفي هو من إيه بالظبط.",
+     en:"Introduce one new product at least two weeks apart, and patch-test a little behind the ear or on the inner elbow first. Then if something irritates, you know what caused it.",
+     fr:"Un nouveau produit toutes les deux semaines au moins, et testez d’abord un peu derrière l’oreille ou au pli du coude. Ainsi, en cas d’irritation, vous savez d’où elle vient."}},
+ {id:"k4",t:{ar:"البلسم على الأطراف",en:"Conditioner on the ends",fr:"Après-shampooing sur les pointes"},
+  b:{ar:"البلسم على الأطراف مش على الجذور، وماء دافي مش سخن. الشعر بيتعب أكتر من الحرارة العالية والشد المستمر منه من الغسيل نفسه.",
+     en:"Conditioner on the ends, not the roots, and warm water rather than hot. High heat and constant tight styling tire hair more than washing does.",
+     fr:"Après-shampooing sur les pointes, pas sur les racines, et de l’eau tiède plutôt que brûlante. La chaleur forte et les coiffures serrées fatiguent plus que le lavage."}},
+ {id:"k5",t:{ar:"قناع ترطيب مرة في الأسبوع",en:"A mask once a week",fr:"Un masque par semaine"},
+  b:{ar:"قناع ترطيب مرة في الأسبوع كفاية لمعظم أنواع الشعر. بعد الغسيل سيبيه ينشف في منشفة قطن شوية قبل السيشوار أو المكواة.",
+     en:"One hydrating mask a week is enough for most hair. After washing, let it dry in a cotton towel a little before a dryer or straightener.",
+     fr:"Un masque hydratant par semaine suffit pour la plupart des cheveux. Après le lavage, laissez sécher un peu dans une serviette en coton avant le séchoir ou le lisseur."}},
+ {id:"k6",t:{ar:"لو حصل حاجة غريبة",en:"If something looks wrong",fr:"Si quelque chose cloche"},
+  b:{ar:"حرقان مستمر، طفح، أو تساقط ملحوظ مش وقت تجربة منتجات تانية. ده وقت دكتورة جلدية. التطبيق ده معلومات عامة ومش بديل عن التشخيص.",
+     en:"Persistent burning, a rash, or noticeable hair loss is not the moment to try another product. That is a dermatologist’s call. This app is general information, not a diagnosis.",
+     fr:"Une brûlure persistante, une éruption ou une chute de cheveux visible : ce n’est pas le moment d’essayer autre chose. C’est l’affaire d’un dermatologue. L’application informe, elle ne diagnostique pas."}},
+ {id:"k7",t:{ar:"نوم ومية",en:"Sleep and water",fr:"Sommeil et eau"},
+  b:{ar:"ده اللي بيبان على البشرة أكتر من أي منتج. مش وعد بنتيجة، بس مع قلة النوم وقلة المية البشرة بتبان متعبة مهما حطيتي.",
+     en:"This shows on skin more than any product does. Not a promise of a result: with little sleep and little water, skin looks tired whatever you put on it.",
+     fr:"Cela se voit sur la peau plus que n’importe quel produit. Sans promesse de résultat : avec peu de sommeil et peu d’eau, la peau paraît fatiguée quoi qu’on applique."}}
+]}];
+
+var LOOKS=[
+{id:"l1",occ:"casual",types:["top","bottom","shoes"],
+ n:{ar:"لوك الجامعة الصبح",en:"Morning campus",fr:"Matin sur le campus"},
+ d:{ar:"توب قطن + بنطلون واسع + سنيكرز أبيض. مريح، سريع، وبيتبني من أي حاجة عندك.",
+    en:"Cotton top, wide trousers, white sneakers. Comfortable, quick, built from whatever you own.",
+    fr:"Haut en coton, pantalon large, baskets blanches. Confortable, rapide, avec ce que vous avez."}},
+{id:"l2",occ:"work",types:["top","bottom","outer","shoes"],
+ n:{ar:"لوك شغل أو مقابلة",en:"Work or an interview",fr:"Travail ou entretien"},
+ d:{ar:"بلوزة سادة + بنطلون مستقيم + جاكيت قصير + جزمة كلاسيك. لون أساسي واحد والباقي محايد.",
+    en:"Plain blouse, straight trousers, short jacket, classic shoes. One main colour, the rest neutral.",
+    fr:"Blouse unie, pantalon droit, veste courte, chaussures classiques. Une couleur principale, le reste neutre."}},
+{id:"l3",occ:"formal",types:["dress","shoes","bag"],
+ n:{ar:"لوك خروج بالليل",en:"Evening out",fr:"Sortie le soir"},
+ d:{ar:"فستان لون واحد + جزمة ناعمة + شنطة صغيرة. الإكسسوار لوحده يكفي، مش محتاجة حاجة تانية.",
+    en:"One-colour dress, fine shoes, small bag. One accessory is enough; nothing else needed.",
+    fr:"Robe d’une seule couleur, chaussures fines, petit sac. Un accessoire suffit, rien d’autre."}},
+{id:"l4",occ:"casual",types:["top","bottom","shoes","bag"],
+ n:{ar:"لوك قهوة الويك إند",en:"Weekend coffee",fr:"Café du week-end"},
+ d:{ar:"توب دافي + جينز مستقيم + سنيكرز + شنطة كتف. لو الجو اتغير، طبقة خفيفة تحلّها.",
+    en:"Warm top, straight jeans, sneakers, shoulder bag. If the weather turns, one light layer fixes it.",
+    fr:"Haut chaud, jean droit, baskets, sac à l’épaule. Si le temps change, une couche légère suffit."}},
+{id:"l5",occ:"casual",types:["top","bottom","outer"],
+ n:{ar:"لوك محايد بالكامل",en:"Fully neutral",fr:"Entièrement neutre"},
+ d:{ar:"بيج + أبيض + بيج غامق. تلات درجات من عيلة واحدة، وبيبان مظبوط من غير مجهود.",
+    en:"Beige, white, dark beige. Three shades from one family, and it looks put together with no effort.",
+    fr:"Beige, blanc, beige foncé. Trois nuances d’une même famille, et l’ensemble paraît soigné sans effort."}},
+{id:"l6",occ:"sport",types:["top","bottom","shoes"],
+ n:{ar:"لوك رياضي خفيف",en:"Light sport",fr:"Sport léger"},
+ d:{ar:"توب رياضي + ليجنز أو بنطلون واسع + سنيكرز. لو الجو بارد زوّدي جاكيت خفيف.",
+    en:"Sports top, leggings or wide trousers, sneakers. If it is cold, add a light jacket.",
+    fr:"Haut de sport, legging ou pantalon large, baskets. S’il fait froid, ajoutez une veste légère."}}
+];
+
+var TIPS=[
+{ar:"لو مش عارفة تلبسي إيه، ابدئي من الجزمة وابني الطقم فوقها.",en:"When nothing works, start from the shoes and build upward.",fr:"Quand rien ne va, partez des chaussures et construisez au-dessus."},
+{ar:"قطعة جديدة واحدة بتغيّر تلات لوكات قديمة — جرّبيها قبل ما تشتري تانية.",en:"One new piece changes three old outfits — try it before buying another.",fr:"Une nouvelle pièce change trois tenues — essayez-la avant d’en acheter une autre."},
+{ar:"الغسيل الصح بيطوّل عمر القطع أكتر من الماركة.",en:"Washing things properly makes them last longer than the label does.",fr:"Un bon lavage fait durer les pièces plus longtemps que la marque."},
+{ar:"علّقي القطع اللي بتلبسيها كتير في أول الدولاب — هتوفري وقت الصبح.",en:"Hang what you wear most at the front — it saves time in the morning.",fr:"Placez devant ce que vous portez le plus — cela fait gagner du temps le matin."},
+{ar:"قبل ما تشتري، شوفي عندك إيه بيتماشى معاها. لو مفيش تلات حاجات، غالبًا مش هتتلبس.",en:"Before buying, check what it goes with. If there are not three things, it will probably stay unworn.",fr:"Avant d’acheter, voyez avec quoi elle s’accorde. Sans trois pièces, elle restera probablement au placard."},
+{ar:"الأساسيات بلون واحد بتبان أرقى من كتير قطع متفرقة.",en:"Basics in one colour look better than many pieces in scattered colours.",fr:"Des basiques d’une seule couleur font plus chic que des pièces éparpillées."},
+{ar:"نضّفي فرش المكياج مرة في الأسبوع — بيفرق في النتيجة أكتر من منتج جديد.",en:"Clean your brushes weekly — it changes the result more than a new product does.",fr:"Nettoyez les pinceaux chaque semaine — cela change plus le résultat qu’un nouveau produit."},
+{ar:"لو شعرك بيتقصف، البلسم على الأطراف وبعديه ماء بارد شوية.",en:"If your hair frays, keep conditioner on the ends and finish with cooler water.",fr:"Si vos cheveux s’effilochent, après-shampooing sur les pointes et rinçage plus frais."},
+{ar:"الشمس مش في الصيف بس — واقي الشمس جزء من الروتين اليومي.",en:"Sun is not only a summer thing — sunscreen belongs in the daily routine.",fr:"Le soleil n’est pas qu’en été — la protection solaire fait partie de la routine."},
+{ar:"حطي حاجة واحدة جرافيكية بس في اللوك، وسيبي الباقي يهدى.",en:"Keep one graphic thing in the outfit and let the rest settle.",fr:"Une seule chose graphique dans la tenue, le reste reste calme."},
+{ar:"الجاكيت القصير بيرفع النظر لفوق — جرّبيه مع بنطلون عالي الوسط.",en:"A short jacket lifts the eye — try it with a high waist.",fr:"Une veste courte remonte le regard — essayez avec une taille haute."},
+{ar:"الماسكارا بتخلص بعد ٦ شهور من الفتح، حتى لو لسه فيها.",en:"Mascara is done six months after opening, even with product left.",fr:"Un mascara est fini six mois après ouverture, même s’il en reste."},
+{ar:"قطعة مش بتتلبس؟ جرّبيها مع حاجة مختلفة قبل ما تخرجيها من الدولاب.",en:"An unworn piece? Try it with something different before giving up on it.",fr:"Une pièce jamais portée ? Essayez-la autrement avant de l’écarter."},
+{ar:"خططي لوك بكرة بالليل — بيوفر ١٠ دقايق الصبح.",en:"Plan tomorrow’s look at night — it saves ten minutes in the morning.",fr:"Préparez la tenue de demain le soir — dix minutes gagnées le matin."}
+];
+
+function dayKey(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);}
+function tipOfDay(){
+  var d=new Date();
+  var n=Math.floor((new Date(d.getFullYear(),d.getMonth(),d.getDate())-new Date(2020,0,1))/864e5);
+  return TIPS[((n%TIPS.length)+TIPS.length)%TIPS.length];
+}
+function touchStreak(){
+  var k=dayKey(new Date());
+  DB.streak=DB.streak||{n:0,last:""};
+  if(DB.streak.last===k)return;
+  var y=new Date(Date.now()-864e5);
+  DB.streak.n=(DB.streak.last===dayKey(y))?(DB.streak.n||0)+1:1;
+  DB.streak.last=k;save();
+}
+function pushRecent(r,label){
+  DB.recent=(DB.recent||[]).filter(function(x){return x.r!==r;});
+  DB.recent.unshift({r:r,label:label,ts:Date.now()});
+  DB.recent=DB.recent.slice(0,6);save();
+}
+function favs(){return DB.favs||(DB.favs=[]);}
+function isFav(k){return favs().indexOf(k)>=0;}
+function toggleFav(k){var a=favs(),i=a.indexOf(k);if(i>=0)a.splice(i,1);else a.push(k);save();}
+function libCard(id){
+  for(var i=0;i<LIB.length;i++)for(var j=0;j<LIB[i].cards.length;j++)if(LIB[i].cards[j].id===id)return LIB[i].cards[j];
+  return null;
+}
+function lookById(id){for(var i=0;i<LOOKS.length;i++)if(LOOKS[i].id===id)return LOOKS[i];return null;}
+function starHTML(k){
+  var on=isFav(k);
+  return '<button class="fav'+(on?" on":"")+'" data-fav="'+esc(k)+'" aria-label="'+esc(t(on?"lib_fav_remove":"lib_fav_add"))+'">'+
+    '<svg viewBox="0 0 24 24" fill="'+(on?"currentColor":"none")+'" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 4l2.5 5.2 5.5.8-4 3.9 1 5.6-5-2.8-5 2.8 1-5.6-4-3.9 5.5-.8z"/></svg></button>';
+}
+function typeCount(ty){return (DB.items||[]).filter(function(i){return i.type===ty;}).length;}
+
+function screenLib(){
+  var tip=tipOfDay();
+  var h='<div class="wrap"><div class="top"><button class="iconbtn" data-go="#/today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div style="flex:1"><h1 style="font-size:24px">'+esc(t("lib"))+'</h1><div class="sub">'+esc(t("lib_hint"))+'</div></div>'+
+    '<button class="iconbtn" data-go="#/favs" aria-label="'+esc(t("lib_favs"))+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 4l2.5 5.2 5.5.8-4 3.9 1 5.6-5-2.8-5 2.8 1-5.6-4-3.9 5.5-.8z"/></svg></button></div>';
+  h+='<section class="card"><input class="srch" id="libQ" type="search" placeholder="'+esc(t("lib_search_ph"))+'" autocomplete="off"><div id="libRes"></div></section>';
+  h+='<section class="card"><h2>'+esc(t("lib_tip_of"))+'</h2><p style="margin:8px 0 0;font-size:15px">'+esc(tip[LANG]||tip.ar)+'</p></section>';
+  h+='<div class="libgrid">';
+  LIB.forEach(function(sec){
+    h+='<button class="libtile" data-libsec="'+sec.id+'"><b>'+esc(t(sec.key))+'</b><span>'+sec.cards.length+' '+esc(t("lib_cards"))+'</span></button>';
+  });
+  h+='<button class="libtile" data-go="#/lib/looks"><b>'+esc(t("lib_looks"))+'</b><span>'+LOOKS.length+' '+esc(t("lib_cards"))+'</span></button>';
+  h+='<button class="libtile" data-go="#/lib/trends" style="grid-column:1/-1"><b>'+esc(t("lib_trends"))+'</b><span>'+TRENDS.length+' · '+esc(t("lib_trends_hint"))+'</span></button>';
+  h+='</div>';
+  h+='</div>';
+  return h;
+}
+function screenLibSec(id){
+  var sec=null;LIB.forEach(function(s){if(s.id===id)sec=s;});
+  var h='<div class="wrap"><div class="top"><button class="iconbtn" data-go="#/lib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div style="flex:1"><h1 style="font-size:22px">'+esc(sec?t(sec.key):t("lib"))+'</h1></div></div>';
+  h+='<section class="card">';
+  if(sec)h+=sec.cards.map(function(c){
+    return '<div class="lcard"><div class="row"><b style="flex:1">'+esc(c.t[LANG]||c.t.ar)+'</b>'+starHTML("card:"+c.id)+'</div><p>'+esc(c.b[LANG]||c.b.ar)+'</p></div>';
+  }).join('');
+  h+='</section></div>';
+  return h;
+}
+function screenLooks(){
+  var h='<div class="wrap"><div class="top"><button class="iconbtn" data-go="#/lib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div style="flex:1"><h1 style="font-size:22px">'+esc(t("lib_looks"))+'</h1></div></div>';
+  h+='<section class="card">';
+  h+=LOOKS.map(function(l){
+    var chips=l.types.map(function(ty){
+      var n=typeCount(ty);
+      return '<span class="tag" style="margin:2px 4px 2px 0">'+esc(t("type_"+ty))+' · '+esc(n?t("lib_have").replace("{n}",n):t("lib_missing"))+'</span>';
+    }).join('');
+    var missing=l.types.filter(function(ty){return !typeCount(ty);});
+    return '<div class="lcard"><div class="row"><b style="flex:1">'+esc(l.n[LANG]||l.n.ar)+'</b>'+starHTML("look:"+l.id)+'</div>'+
+      '<p>'+esc(l.d[LANG]||l.d.ar)+'</p><div style="margin-top:6px">'+chips+'</div>'+
+      '<button class="btn sm ghost" style="margin-top:8px" data-look="'+l.id+'">'+esc(t("lib_build"))+'</button></div>';
+  }).join('');
+  h+='</section></div>';
+  return h;
+}
+function screenTrends(){
+  var h='<div class="wrap"><div class="top"><button class="iconbtn" data-go="#/lib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div style="flex:1"><h1 style="font-size:22px">'+esc(t("lib_trends"))+'</h1><div class="sub">'+esc(t("lib_trends_hint"))+'</div></div></div>';
+  TRENDS.slice().sort(function(a,b){return a.date<b.date?1:-1;}).forEach(function(tr){
+    var chips=(tr.types||[]).map(function(ty){var n=typeCount(ty);return '<span class="tag" style="margin:2px 4px 2px 0">'+esc(t("type_"+ty))+' · '+esc(n?t("lib_have").replace("{n}",n):t("lib_missing"))+'</span>';}).join('');
+    h+='<section class="card"><div class="row"><h2 style="flex:1">'+esc(tr.t[LANG]||tr.t.ar)+'</h2>'+starHTML("trend:"+tr.id)+'</div>'+
+      '<p style="margin:8px 0 0;font-size:14.5px">'+esc(tr.b[LANG]||tr.b.ar)+'</p>'+
+      '<div style="margin-top:10px;padding:10px 12px;background:var(--rose-l);border-radius:14px"><b style="font-size:12.5px">'+esc(t("lib_where"))+'</b><p style="margin:4px 0 0;font-size:13.5px">'+esc(tr.own[LANG]||tr.own.ar)+'</p><div style="margin-top:6px">'+chips+'</div></div>'+
+      '<p class="sub" style="margin:10px 0 0;font-size:12px">'+esc(tr.season[LANG]||tr.season.ar)+' · '+esc(tr.date)+' · <a href="'+esc(tr.src)+'" target="_blank" rel="noopener">'+esc(t("lib_source"))+': '+esc(tr.srcName)+'</a></p></section>';
+  });
+  h+='</div>';
+  return h;
+}
+function screenFavs(){
+  var list=favs().slice().reverse();
+  var h='<div class="wrap"><div class="top"><button class="iconbtn" data-go="#/lib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div style="flex:1"><h1 style="font-size:22px">'+esc(t("lib_favs"))+'</h1></div></div>';
+  h+='<section class="card">';
+  if(!list.length)h+='<div class="empty">'+esc(t("lib_fav_empty"))+'</div>';
+  list.forEach(function(k){
+    var p=k.split(":"),id=p[1],title="",go_="";
+    if(p[0]==="card"){var c=libCard(id);if(c){title=c.t[LANG]||c.t.ar;go_="#/lib";}else return;}
+    else if(p[0]==="look"){var l=lookById(id);if(l){title=l.n[LANG]||l.n.ar;go_="#/lib/looks";}else return;}
+    else if(p[0]==="trend"){var tr=null;TRENDS.forEach(function(x){if(x.id===id)tr=x;});if(!tr)return;title=tr.t[LANG]||tr.t.ar;go_="#/lib/trends";}
+    else if(p[0]==="item"){var it=byId(id);if(it){title=it.name||t("type_"+it.type);go_="#/item/"+id;}else return;}
+    h+='<div class="kv"><span style="flex:1"><a href="'+go_+'">'+esc(title)+'</a></span>'+starHTML(k)+'</div>';
+  });
+  h+='</section></div>';
+  return h;
+}
+function libSearch(q){
+  q=String(q||"").trim().toLowerCase();
+  if(!q)return "";
+  var out=[],i,j;
+  LIB.forEach(function(s){s.cards.forEach(function(c){
+    var tx=((c.t[LANG]||c.t.ar)+" "+(c.b[LANG]||c.b.ar)).toLowerCase();
+    if(tx.indexOf(q)>=0)out.push('<div class="kv"><span style="flex:1"><a href="#/lib/'+s.id+'">'+esc(c.t[LANG]||c.t.ar)+'</a><br><span class="sub" style="font-size:12px">'+esc(t(s.key))+'</span></span>'+starHTML("card:"+c.id)+'</div>');
+  });});
+  LOOKS.forEach(function(l){
+    var tx=((l.n[LANG]||l.n.ar)+" "+(l.d[LANG]||l.d.ar)).toLowerCase();
+    if(tx.indexOf(q)>=0)out.push('<div class="kv"><span style="flex:1"><a href="#/lib/looks">'+esc(l.n[LANG]||l.n.ar)+'</a><br><span class="sub" style="font-size:12px">'+esc(t("lib_looks"))+'</span></span>'+starHTML("look:"+l.id)+'</div>');
+  });
+  TRENDS.forEach(function(tr){
+    var tx=((tr.t[LANG]||tr.t.ar)+" "+(tr.b[LANG]||tr.b.ar)+" "+(tr.own[LANG]||tr.own.ar)).toLowerCase();
+    if(tx.indexOf(q)>=0)out.push('<div class="kv"><span style="flex:1"><a href="#/lib/trends">'+esc(tr.t[LANG]||tr.t.ar)+'</a><br><span class="sub" style="font-size:12px">'+esc(t("lib_trends"))+'</span></span>'+starHTML("trend:"+tr.id)+'</div>');
+  });
+  var items=(DB.items||[]).filter(function(it){
+    var nm=(it.name||"")+" "+t("type_"+it.type);
+    return nm.toLowerCase().indexOf(q)>=0;
+  });
+  items.forEach(function(it){
+    out.push('<div class="kv"><span style="flex:1"><a href="#/item/'+it.id+'">'+esc(it.name||t("type_"+it.type))+'</a><br><span class="sub" style="font-size:12px">'+esc(t("lib_from_wardrobe"))+'</span></span></div>');
+  });
+  if(!out.length)return '<div class="empty">'+esc(t("lib_none"))+'</div>';
+  return '<p class="sub" style="margin:10px 0 0">'+out.length+' '+esc(t("lib_results"))+'</p>'+out.join("");
+}
+function buildFromLook(id){
+  var l=lookById(id);if(!l)return;
+  var av=available(),pick=[];
+  l.types.forEach(function(ty){
+    var c=av.filter(function(i){return i.type===ty;});
+    if(c.length)pick.push(c[Math.floor(Math.random()*c.length)]);
+  });
+  if(!pick.length){toast(t("travel_none"));return;}
+  if(l.occ){STATE.occ=l.occ;}
+  STATE.outfit=pick;
+  go("#/today");
+}
+
+function streakHTML(){var s=DB.streak||{n:0};if((s.n||0)<2)return "";return '<div class="streak">'+esc(t("streak").replace("{n}",s.n))+'</div>';}
+function contHTML(){
+  var rec=(DB.recent||[]).slice(0,2);
+  if(!rec.length)return "";
+  return '<section class="card"><h2>'+esc(t("cont_title"))+'</h2>'+rec.map(function(x){
+    return '<div class="kv"><span style="flex:1"><a href="'+esc(x.r)+'">'+esc(x.label)+'</a></span></div>';
+  }).join("")+'</section>';
+}
+function libEntryHTML(){
+  var tip=tipOfDay();
+  return '<section class="card"><div class="row"><h2 style="flex:1">'+esc(t("lib"))+'</h2><button class="btn sm ghost" data-go="#/lib">'+esc(t("lib_read"))+'</button></div>'+
+    '<p class="sub" style="margin:8px 0 10px;font-size:13.5px">'+esc(tip[LANG]||tip.ar)+'</p>'+
+    '<div class="chips"><button class="chip" data-go="#/lib/trends">'+esc(t("lib_trends"))+'</button><button class="chip" data-go="#/lib/looks">'+esc(t("lib_looks"))+'</button><button class="chip" data-go="#/lib/makeup">'+esc(t("lib_makeup"))+'</button><button class="chip" data-go="#/lib/trends" style="display:none"></button></div></section>';
+}
+
 /* ---------------- render ---------------- */
 function route(){
   var h=(location.hash||'#/today').replace(/^#\/?/,'');
@@ -816,6 +1182,8 @@ function render(){
   else if(r.name==='budget'){html=screenBudget();active='more';}
   else if(r.name==='makeup'){html=screenMakeup();active='more';}
   else if(r.name==='makeup-add'){html=screenMakeupAdd();active='more';}
+  else if(r.name==='lib'){if(r.arg==='looks')html=screenLooks();else if(r.arg==='trends')html=screenTrends();else if(r.arg)html=screenLibSec(r.arg);else html=screenLib();active='more';}
+  else if(r.name==='favs'){html=screenFavs();active='more';}
   else if(r.name==='chat'){html=screenChat(r.arg);active='more';}
   else if(r.name==='lang'){html=screenLang();active='more';}
   else {html=screenToday();active='today';}
@@ -825,6 +1193,15 @@ function render(){
 }
 function bind(r){
   $$('[data-go]').forEach(function(b){b.onclick=function(){go(b.getAttribute('data-go'));};});
+  function bindFavs(){$$('[data-fav]').forEach(function(b){b.onclick=function(e){e.preventDefault();e.stopPropagation();toggleFav(b.getAttribute('data-fav'));render();};});}
+  bindFavs();
+  $$('[data-libsec]').forEach(function(b){b.onclick=function(){go('#/lib/'+b.getAttribute('data-libsec'));};});
+  $$('[data-look]').forEach(function(b){b.onclick=function(e){e.stopPropagation();buildFromLook(b.getAttribute('data-look'));};});
+  var lq=$('#libQ');
+  if(lq)lq.oninput=function(){var rr=$('#libRes');if(rr)rr.innerHTML=libSearch(lq.value);bindFavs();};
+  if(r.name==='lib'&&r.arg){var sec=null;LIB.forEach(function(x){if(x.id===r.arg)sec=x;});
+    pushRecent('#/lib/'+r.arg, sec?t(sec.key):(r.arg==='looks'?t('lib_looks'):(r.arg==='trends'?t('lib_trends'):t('lib'))));}
+  if(r.name==='item'){var _it=byId(r.arg);if(_it)pushRecent('#/item/'+r.arg,_it.name||t('type_'+_it.type));}
   $$('[data-occ]').forEach(function(b){b.onclick=function(){STATE.occ=b.getAttribute('data-occ');buildOutfit();render();};});
   if(r.name==='travel'){
     var td=$('#trDays'),tb=$('#trBuild');
@@ -997,6 +1374,7 @@ function shoot(){
 $('#mclose').onclick=closeMirror;
 $('#mshot').onclick=shoot;
 window.addEventListener('hashchange',render);
+touchStreak();
 applyDir();
 render();
 loadWeather().then(function(w){STATE.wx=w;buildOutfit();render();});
