@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fbf1f3">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>دولاب — Dolab</title>
+<style>
+:root{
+  --bg:#fbf3f5; --bg2:#f7e7ec; --card:#fffdfd; --line:#f0dde3;
+  --ink:#3c2730; --ink2:#7d5f6a; --ink3:#a98e97;
+  --rose:#c2557c; --rose-d:#a4406a; --rose-l:#f6dde6;
+  --sand:#f3e3d6; --sage:#dfe8df; --gold:#c9a227;
+  --r:20px; --r2:14px;
+  --shadow:0 10px 26px rgba(120,70,90,.10);
+  --safe:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);color:var(--ink);
+  font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans Arabic',sans-serif;
+  font-size:16px;line-height:1.6;min-height:100vh;padding-bottom:calc(88px + var(--safe))}
+h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.2px}
+button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none;font-size:inherit}
+input,select{font-family:inherit;font-size:16px;color:inherit}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:460px;margin:0 auto;padding:0 16px}
+.top{display:flex;align-items:center;gap:10px;padding:18px 0 6px}
+.top h1{font-size:24px}
+.top .sub{font-size:12.5px;color:var(--ink2)}
+.top .sp{flex:1}
+.iconbtn{width:40px;height:40px;border-radius:13px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;box-shadow:0 4px 12px rgba(120,70,90,.08);flex:0 0 auto}
+.iconbtn svg{width:20px;height:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:16px;margin-top:12px}
+.card h2{font-size:17px}
+.sub{color:var(--ink2);font-size:13px;margin:4px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;padding:12px 16px;min-height:48px;font-weight:700;background:#fff;border:1.5px solid var(--line);color:var(--ink)}
+.btn.primary{background:linear-gradient(160deg,#cf6d90,#b64c74);color:#fff;border-color:transparent;box-shadow:0 8px 18px rgba(180,76,116,.28)}
+.btn.ghost{background:rgba(255,255,255,.7)}
+.btn.sm{min-height:40px;padding:8px 12px;font-size:14px;border-radius:12px}
+.btn.block{display:flex;width:100%}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.row{display:flex;align-items:center;gap:10px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chip{padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:13px;font-weight:600;color:var(--ink2)}
+.chip.on{background:var(--rose-l);border-color:#e7bccd;color:var(--rose-d)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:var(--r2);overflow:hidden;box-shadow:0 6px 16px rgba(120,70,90,.07);text-align:start}
+.item .ph{aspect-ratio:1/1;background:var(--bg2);display:grid;place-items:center;font-size:30px;color:var(--ink3);overflow:hidden}
+.item .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.item .meta{padding:10px 12px}
+.item .meta b{display:block;font-size:14.5px;line-height:1.3}
+.item .meta span{font-size:12px;color:var(--ink3)}
+.item .cpw{font-size:12px;color:var(--rose-d);font-weight:700;margin-top:4px}
+.tag{display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:999px;background:var(--bg2);color:var(--ink2);margin-inline-end:4px}
+.field{margin-top:12px}
+.field label{display:block;font-size:13px;font-weight:700;color:var(--ink2);margin-bottom:6px}
+.field input[type=text],.field input[type=tel],.field input[type=number],.field input[type=date],.field select{
+  width:100%;padding:12px 14px;border-radius:13px;border:1.5px solid var(--line);background:#fff}
+.photo{width:100%;aspect-ratio:4/3;border-radius:16px;background:var(--bg2);display:grid;place-items:center;overflow:hidden;border:1.5px dashed #e6c7d3;color:var(--ink3);font-size:13px;font-weight:600;text-align:center;padding:10px}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.outfit{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.outfit .cell{background:var(--bg2);border-radius:14px;aspect-ratio:1/1;overflow:hidden;display:grid;place-items:center;font-size:24px;color:var(--ink3)}
+.outfit .cell img{width:100%;height:100%;object-fit:cover}
+.outfit .cell .lb{font-size:11px;color:var(--ink2);padding:4px}
+.tabbar{position:fixed;bottom:0;left:0;right:0;z-index:40;padding:6px 8px calc(6px + var(--safe));background:rgba(255,253,253,.96);border-top:1px solid var(--line);backdrop-filter:blur(12px);box-shadow:0 -6px 22px rgba(120,70,90,.07)}
+.tabbar .in{max-width:460px;margin:0 auto;display:flex}
+.tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px;border-radius:12px;font-size:11px;font-weight:700;color:var(--ink3)}
+.tabbar a svg{width:22px;height:22px}
+.tabbar a.on{color:var(--rose-d);background:var(--rose-l)}
+.toast{position:fixed;inset-inline:0;bottom:96px;margin:auto;width:max-content;max-width:80%;background:#3c2730;color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;transform:translateY(8px);transition:.2s;z-index:60;pointer-events:none}
+.toast.on{opacity:1;transform:none}
+.empty{text-align:center;padding:26px 10px;color:var(--ink3)}
+.mirror{position:fixed;inset:0;background:#000;z-index:80;display:none}
+.mirror.on{display:block}
+.mirror video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mirror .f-warm{filter:sepia(.28) saturate(1.15) contrast(1.02) brightness(1.04)}
+.mirror .f-cool{filter:saturate(.92) hue-rotate(-8deg) brightness(1.05) contrast(.98)}
+.mirror .f-soft{filter:saturate(1.05) brightness(1.08) blur(.2px)}
+.mirror .bar{position:absolute;inset-inline:0;bottom:calc(18px + var(--safe));display:flex;gap:10px;justify-content:center;align-items:center}
+.mirror .shut{width:66px;height:66px;border-radius:50%;background:#fff;border:4px solid rgba(255,255,255,.5)}
+.mirror .close{position:absolute;top:calc(14px + env(safe-area-inset-top));inset-inline-end:14px;width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;display:grid;place-items:center;font-size:18px}
+.mirror .hint{position:absolute;top:calc(16px + env(safe-area-inset-top));inset-inline-start:14px;background:rgba(0,0,0,.45);color:#fff;border-radius:999px;padding:6px 12px;font-size:12.5px}
+.album{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.album .shot{aspect-ratio:3/4;border-radius:10px;overflow:hidden;background:var(--bg2)}
+.album .shot img{width:100%;height:100%;object-fit:cover}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.kv:last-child{border-bottom:0}
+.kv b{font-weight:700}
+html[dir="ltr"] .bar .iconbtn svg{transform:scaleX(-1)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<nav class="tabbar" id="tabs"></nav>
+<div id="toast" class="toast"></div>
+<div class="mirror" id="mirror">
+  <video id="mv" autoplay playsinline muted></video>
+  <div class="hint" id="mhint"></div>
+  <button class="close" id="mclose" type="button">✕</button>
+  <div class="bar"><button class="shut" id="mshot" type="button" aria-label="shot"></button></div>
+</div>
+<script>
+(function(){
+'use strict';
+
+/* ---------------- storage ---------------- */
+var NS='dolab';
+var KEY=NS+'.v1';
+function load(){
+  try{var o=JSON.parse(localStorage.getItem(KEY));if(o&&typeof o==='object'&&Array.isArray(o.items))return o;}catch(e){}
+  /* friends/messages: مكان محجوز للشات لما يتبني — مفيش واجهة لسه */
+  return {v:1,items:[],shots:[],settings:{},last:null,profile:null,friends:[],messages:[],reg:null};
+}
+var DB=load();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(DB));}catch(e){toast(t('err_full'));}}
+
+/* ---------------- registration ---------------- */
+/* نقطة الربط الوحيدة: حط رابط الـ endpoint (Firebase أو Google Sheet) هنا وهو بيشتغل لوحده */
+var REG_ENDPOINT='';
+function normalizePhone(cc,num){
+  var c=String(cc||'').replace(/[^0-9]/g,'');
+  var n=String(num||'').replace(/[^0-9]/g,'');
+  while(n.charAt(0)==='0'&&n.length>8)n=n.slice(1);
+  return {cc:c,num:n};
+}
+function validatePhone(cc,num){
+  var v=normalizePhone(cc,num),c=v.cc,n=v.num;
+  if(!c||c.length<1||c.length>4)return {ok:false,err:'cc'};
+  if(!n)return {ok:false,err:'empty'};
+  if(n.length<6||n.length>12)return {ok:false,err:'len'};
+  if(/^(\d)\1+$/.test(n))return {ok:false,err:'junk'};
+  if(n==='123456'||n==='1234567'||n==='12345678')return {ok:false,err:'junk'};
+  var e164='+'+c+n;
+  if(e164.length<8||e164.length>16)return {ok:false,err:'len'};
+  return {ok:true,e164:e164,cc:c,num:n};
+}
+function regRecord(){ if(!DB.reg||!DB.reg.e164)return null; return DB.reg; }
+function isRegistered(){return !!regRecord();}
+function submitRegistration(rec){
+  rec.attempts=(rec.attempts||0)+1;
+  rec.lastTry=new Date().toISOString();
+  if(!REG_ENDPOINT){ rec.status='pending'; DB.reg=rec; save(); return Promise.resolve(rec); }
+  return fetch(REG_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({phone:rec.e164,cc:rec.cc,local:rec.num,lang:LANG,ts:rec.ts,app:NS})})
+    .then(function(r){rec.status=r&&r.ok?'sent':'failed';DB.reg=rec;save();return rec;})
+    .catch(function(){rec.status='failed';DB.reg=rec;save();return rec;});
+}
+function registerNumber(cc,num){
+  var v=validatePhone(cc,num);
+  if(!v.ok)return v;
+  var rec={e164:v.e164,cc:v.cc,num:v.num,ts:new Date().toISOString(),status:'pending',attempts:0};
+  DB.reg=rec;save();
+  submitRegistration(rec);
+  return {ok:true,rec:rec};
+}
+
+
+/* ---------------- i18n ---------------- */
+var I18N={
+ ar:{app:'دولاب',tag:'دولابك، بأناقتك',tab_today:'اليوم',tab_wardrobe:'الدُرج',tab_add:'أضيفي',tab_mirror:'المرآة',tab_more:'المزيد',
+  lang:'اللغة',choose_language:'اختاري اللغة',lang_hint:'تقدري تغيّري اللغة في أي وقت من هنا.',save:'حفظ',cancel:'إلغاء',back:'رجوع',done:'تم',delete:'حذف',close:'إغلاق',
+  today_title:'اقتراح النهارده',weather:'الجو',no_weather:'مفيش نت — اختاري الجو',hot:'حر',mild:'معتدل',cold:'برد',
+  occasion:'المناسبة',occ_casual:'خروج عادي',occ_work:'شغل / جامعة',occ_formal:'مناسبة',occ_sport:'رياضة',
+  new_outfit:'اقتراح تاني',wear_today:'لبستها النهارده',need_items:'ضيفي شوية هدوم الأول عشان أقدر أرشحلك طقم.',add_now:'أضيفي قطعة',
+  wardrobe:'الدُرج',all:'الكل',filter_type:'النوع',filter_season:'الموسم',filter_color:'اللون',
+  type_top:'بلوزة / توب',type_bottom:'بنطلون / جيبة',type_dress:'فستان',type_outer:'جاكيت',type_shoes:'جزمة',type_bag:'شنطة',type_acc:'إكسسوار',
+  season_summer:'صيف',season_winter:'شتا',season_all:'كل الموسم',
+  add_title:'قطعة جديدة',photo:'صورة القطعة',take_photo:'صوّري بالكاميرا',from_gallery:'من المعرض',no_photo:'بدون صورة',
+  name:'الاسم',name_ph:'مثال: بلوزة بيضاء',price:'السعر',since:'تاريخ الشراء',save_item:'احفظي القطعة',
+  cpw:'تكلفة اللبسة',wears:'مرة لبس',cpw_hint:'كل مرة تلبسيها السعر بيقل',
+  washing:'في الغسيل',wash_on:'علّميها في الغسيل',wash_off:'رجّعيها للدولاب',
+  mirror_title:'المرآة',mirror_hint:'الفلتر بيتظبط على حسب الطقم',mirror_start:'افتحي الكاميرا',mirror_shot:'صوّري',mirror_off:'الكاميرا مش متاحة',
+  filter_warm:'دافي',filter_cool:'هادي',filter_soft:'ناعم',
+  archive:'ألبوم الإطلالات',archive_empty:'لسه مفيش صور',more:'المزيد',stats:'إحصائيات الدولاب',
+  most_worn:'أكتر قطعة بتتلبس',least_worn:'أقل قطعة بتتلبس',colors:'الألوان الغالبة',items:'قطعة',total:'قيمة الدولاب',
+  wash_list:'في الغسيل',waste:'فلوس ضاعت',waste_hint:'قطعة اتلبست مرة واحدة أو مرتين وسعرها لسه عالي',
+  err_full:'الذاكرة امتلت — امسحي صورة قديمة',saved:'اتحفظ',lang_saved:'اللغة اتغيّرت',
+  none:'مفيش',phone_title:'رقم الموبايل',phone_cc:'كود الدولة',phone_num:'الرقم',phone_note:'الرقم بيتحفظ عشان صاحب التطبيق يقدر يتواصل معاك بخصوص حسابك وتحديثاته. مش بيتبعت لحد تاني، وتقدري تغيّريه في أي وقت من الإعدادات.',phone_continue:'كمّلي',phone_edit:'تغيير الرقم',phone_err:'الرقم مش صحيح — راجعي الكود والرقم',phone_saved:'الرقم اتحفظ',reg_pending:'الرقم محفوظ على الجهاز، ولسه ما اتبعتش للسيرفر.',reg_sent:'الرقم اتبعت للسيرفر.',reg_failed:'الرقم محفوظ على الجهاز، والإرسال فشل — هيتبعت تاني.',reg_yours:'رقمك',offline:'بدون نت'},
+ en:{app:'Dolab',tag:'Your wardrobe, your style',tab_today:'Today',tab_wardrobe:'Wardrobe',tab_add:'Add',tab_mirror:'Mirror',tab_more:'More',
+  lang:'Language',choose_language:'Choose your language',lang_hint:'You can change the language any time here.',save:'Save',cancel:'Cancel',back:'Back',done:'Done',delete:'Delete',close:'Close',
+  today_title:"Today's outfit",weather:'Weather',no_weather:'No connection — pick the weather',hot:'Hot',mild:'Mild',cold:'Cold',
+  occasion:'Occasion',occ_casual:'Everyday',occ_work:'Work / uni',occ_formal:'Occasion',occ_sport:'Sport',
+  new_outfit:'Another idea',wear_today:'Wearing it today',need_items:'Add a few pieces first and I can build a look.',add_now:'Add a piece',
+  wardrobe:'Wardrobe',all:'All',filter_type:'Type',filter_season:'Season',filter_color:'Colour',
+  type_top:'Top',type_bottom:'Trousers / skirt',type_dress:'Dress',type_outer:'Jacket',type_shoes:'Shoes',type_bag:'Bag',type_acc:'Accessory',
+  season_summer:'Summer',season_winter:'Winter',season_all:'All year',
+  add_title:'New piece',photo:'Photo',take_photo:'Take a photo',from_gallery:'From gallery',no_photo:'No photo',
+  name:'Name',name_ph:'e.g. white blouse',price:'Price',since:'Bought on',save_item:'Save piece',
+  cpw:'Cost per wear',wears:'wears',cpw_hint:'Every wear makes it cheaper',
+  washing:'In the wash',wash_on:'Mark as in the wash',wash_off:'Back in the wardrobe',
+  mirror_title:'Mirror',mirror_hint:'The filter follows your outfit',mirror_start:'Open the camera',mirror_shot:'Shoot',mirror_off:'Camera not available',
+  filter_warm:'Warm',filter_cool:'Cool',filter_soft:'Soft',
+  archive:'Outfit album',archive_empty:'No photos yet',more:'More',stats:'Wardrobe stats',
+  most_worn:'Most worn',least_worn:'Least worn',colors:'Dominant colours',items:'items',total:'Wardrobe value',
+  wash_list:'In the wash',waste:'Money wasted',waste_hint:'Worn once or twice and still expensive',
+  err_full:'Storage is full — delete an old photo',saved:'Saved',lang_saved:'Language changed',
+  none:'None',phone_title:'Phone number',phone_cc:'Country code',phone_num:'Number',phone_note:'The number is kept so the app owner can reach you about your account and updates. It is not shared with anyone else, and you can change it any time in settings.',phone_continue:'Continue',phone_edit:'Change number',phone_err:'That number looks wrong — check the code and the number',phone_saved:'Number saved',reg_pending:'Saved on this device, not sent to the server yet.',reg_sent:'Sent to the server.',reg_failed:'Saved on this device; sending failed and will retry.',reg_yours:'Your number',offline:'offline'},
+ fr:{app:'Dolab',tag:'Votre garde-robe, votre style',tab_today:"Aujourd'hui",tab_wardrobe:'Garde-robe',tab_add:'Ajouter',tab_mirror:'Miroir',tab_more:'Plus',
+  lang:'Langue',choose_language:'Choisissez votre langue',lang_hint:'Vous pouvez changer de langue à tout moment ici.',save:'Enregistrer',cancel:'Annuler',back:'Retour',done:'Terminé',delete:'Supprimer',close:'Fermer',
+  today_title:"La tenue du jour",weather:'Météo',no_weather:'Pas de connexion — choisissez la météo',hot:'Chaud',mild:'Doux',cold:'Froid',
+  occasion:'Occasion',occ_casual:'Tous les jours',occ_work:'Travail / fac',occ_formal:'Occasion',occ_sport:'Sport',
+  new_outfit:'Une autre idée',wear_today:"Je la porte aujourd'hui",need_items:"Ajoutez d'abord quelques pièces et je composerai une tenue.",add_now:'Ajouter une pièce',
+  wardrobe:'Garde-robe',all:'Tout',filter_type:'Type',filter_season:'Saison',filter_color:'Couleur',
+  type_top:'Haut',type_bottom:'Pantalon / jupe',type_dress:'Robe',type_outer:'Veste',type_shoes:'Chaussures',type_bag:'Sac',type_acc:'Accessoire',
+  season_summer:'Été',season_winter:'Hiver',season_all:'Toute l’année',
+  add_title:'Nouvelle pièce',photo:'Photo',take_photo:'Prendre une photo',from_gallery:'Depuis la galerie',no_photo:'Sans photo',
+  name:'Nom',name_ph:'ex. chemise blanche',price:'Prix',since:"Achetée le",save_item:'Enregistrer',
+  cpw:'Coût par port',wears:'ports',cpw_hint:'Chaque port le rend moins cher',
+  washing:'Au lavage',wash_on:'Marquer au lavage',wash_off:'De retour dans la garde-robe',
+  mirror_title:'Miroir',mirror_hint:'Le filtre suit votre tenue',mirror_start:'Ouvrir la caméra',mirror_shot:'Photo',mirror_off:'Caméra indisponible',
+  filter_warm:'Chaud',filter_cool:'Frais',filter_soft:'Doux',
+  archive:"Album des tenues",archive_empty:'Pas encore de photos',more:'Plus',stats:'Statistiques',
+  most_worn:'La plus portée',least_worn:'La moins portée',colors:'Couleurs dominantes',items:'pièces',total:'Valeur', 
+  wash_list:'Au lavage',waste:'Argent perdu',waste_hint:'Portée une ou deux fois et encore chère',
+  err_full:'Stockage plein — supprimez une photo',saved:'Enregistré',lang_saved:'Langue changée',
+  none:'Aucun',phone_title:'Numéro de téléphone',phone_cc:'Indicatif',phone_num:'Numéro',phone_note:"Le numéro est conservé pour que le propriétaire de l’application puisse vous contacter au sujet de votre compte et des mises à jour. Il n’est partagé avec personne et vous pouvez le modifier à tout moment dans les réglages.",phone_continue:'Continuer',phone_edit:'Changer le numéro',phone_err:'Ce numéro semble incorrect — vérifiez l’indicatif et le numéro',phone_saved:'Numéro enregistré',reg_pending:'Enregistré sur cet appareil, pas encore envoyé au serveur.',reg_sent:'Envoyé au serveur.',reg_failed:'Enregistré sur cet appareil ; l’envoi a échoué et sera réessayé.',reg_yours:'Votre numéro',offline:'hors ligne'}
+};
+var LANG_KEY=NS+'.lang.v1';
+var LANG=(function(){try{var v=localStorage.getItem(LANG_KEY);if(v&&I18N[v])return v;}catch(e){}return 'ar';})();
+function t(k){var d=I18N[LANG]||I18N.ar;if(d&&d[k]!==undefined)return d[k];return (I18N.ar[k]!==undefined?I18N.ar[k]:k);}
+function applyDir(){
+  document.documentElement.setAttribute('lang',LANG==='ar'?'ar':LANG);
+  document.documentElement.setAttribute('dir',LANG==='ar'?'rtl':'ltr');
+}
+function setLang(l){
+  if(!I18N[l])l='ar';
+  LANG=l;
+  try{localStorage.setItem(LANG_KEY,l);}catch(e){}
+  DB.settings=DB.settings||{};DB.settings.lang=l;save();
+  applyDir();render();
+}
+
+/* ---------------- helpers ---------------- */
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
+function toast(m){var el=$('#toast');el.textContent=m;el.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(function(){el.classList.remove('on');},2200);}
+function money(n){var v=Number(n)||0;return (LANG==='ar'?v.toFixed(0):v.toFixed(0))+' '+(LANG==='ar'?'ج':'EGP');}
+var TYPES=['top','bottom','dress','outer','shoes','bag','acc'];
+var SEASONS=['summer','winter','all'];
+var OCCS=['casual','work','formal','sport'];
+
+/* ---------------- router ---------------- */
+var TAB_ICONS={
+ today:'<path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/><circle cx="12" cy="12" r="4"/>',
+ wardrobe:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 12h16M12 4v16"/>',
+ add:'<path d="M12 5v14M5 12h14"/>',
+ mirror:'<rect x="7" y="3" width="10" height="18" rx="5"/><path d="M12 7v4"/>',
+ more:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>'
+};
+function tabsHTML(active){
+  return ['today','wardrobe','add','mirror','more'].map(function(k){
+    var on=(active===k)?' on':'';
+    return '<a href="#/'+k+'" class="'+on.trim()+'" data-tab="'+k+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+TAB_ICONS[k]+'</svg><span>'+esc(t('tab_'+k))+'</span></a>';
+  }).join('');
+}
+function go(h){if(location.hash===h)render();else location.hash=h;}
+
+/* ---------------- weather ---------------- */
+function wxLabel(code,temp){
+  if(temp>=27)return t('hot');
+  if(temp>=15)return t('mild');
+  return t('cold');
+}
+function wxBucket(temp){return temp>=27?'summer':(temp>=15?'all':'winter');}
+function loadWeather(){
+  var c=DB.settings&&DB.settings.wx;
+  if(c&&Date.now()-(c.ts||0)<3*60*60*1000)return Promise.resolve(c);
+  if(!navigator.geolocation)return Promise.resolve(null);
+  return new Promise(function(res){
+    navigator.geolocation.getCurrentPosition(function(pos){
+      var la=pos.coords.latitude.toFixed(3),lo=pos.coords.longitude.toFixed(3);
+      fetch('https://api.open-meteo.com/v1/forecast?latitude='+la+'&longitude='+lo+'&current=temperature_2m,weather_code')
+        .then(function(r){return r.json();})
+        .then(function(d){
+          var cur=d&&d.current||{};
+          var w={temp:Math.round(cur.temperature_2m),code:cur.weather_code,ts:Date.now()};
+          DB.settings.wx=w;save();res(w);
+        }).catch(function(){res(c||null);});
+    },function(){res(c||null);},{timeout:8000,maximumAge:600000});
+  });
+}
+
+/* ---------------- outfit logic ---------------- */
+function available(){return DB.items.filter(function(i){return !i.washing;});}
+function warmthOf(items){
+  var score=0;
+  items.forEach(function(i){
+    if(i.type==='outer')score+=2;
+    if(i.season==='winter')score+=1.5;
+    if(i.season==='summer')score-=1;
+  });
+  return score>=2?'warm':(score<=-1?'cool':'soft');
+}
+function pickFor(occ,bucket){
+  var pool=available().filter(function(i){
+    var sOK=(i.season==='all'||!i.season||i.season===bucket||(bucket==='all'&&i.season!=='summer'));
+    var oOK=(!i.occasion||i.occasion===occ||occ==='casual');
+    return sOK&&oOK;
+  });
+  function pick(type){
+    var c=pool.filter(function(i){return i.type===type;});
+    if(!c.length)return null;
+    c.sort(function(a,b){return (a.wears||0)-(b.wears||0);});
+    var topN=c.slice(0,Math.min(3,c.length));
+    return topN[Math.floor(Math.random()*topN.length)];
+  }
+  var dress=pick('dress');
+  var chosen=[];
+  if(dress){chosen.push(dress);}
+  else{
+    var tp=pick('top'),bt=pick('bottom');
+    if(tp)chosen.push(tp); if(bt)chosen.push(bt);
+  }
+  if(bucket==='winter'){var o=pick('outer');if(o)chosen.push(o);}
+  var sh=pick('shoes'); if(sh)chosen.push(sh);
+  var bg=pick('bag'); if(bg)chosen.push(bg);
+  return chosen;
+}
+
+/* ---------------- screens ---------------- */
+var STATE={occ:'casual',outfit:null,wx:null,tf:'all',ts:'all'};
+
+function screenToday(){
+  var o=STATE.outfit||[];
+  var wx=STATE.wx;
+  var h='<div class="wrap">';
+  h+='<div class="top"><div><h1>'+esc(t('app'))+'</h1><div class="sub">'+esc(t('tag'))+'</div></div><div class="sp"></div>'+
+     '<button class="iconbtn" data-go="#/lang" aria-label="'+esc(t('lang'))+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></button></div>';
+  var manual=STATE.wxManual;
+  var wxTxt=wx?(wxLabel(wx.code,wx.temp)+' · '+wx.temp+'°'):(manual?t(manual):t('no_weather'));
+  h+='<section class="card"><div class="row"><div style="flex:1"><h2>'+esc(t('weather'))+'</h2><p class="sub">'+esc(wxTxt)+'</p></div>'+
+     '<span class="tag">'+(wx?'live':esc(t('offline')))+'</span></div>'+
+     (!wx?'<div class="chips">'+['hot','mild','cold'].map(function(k){
+        return '<button class="chip'+(manual===k?' on':'')+'" data-wx="'+k+'">'+esc(t(k))+'</button>';
+     }).join('')+'</div>':'')+
+     '<div class="chips">'+['casual','work','formal','sport'].map(function(k){
+        return '<button class="chip'+(STATE.occ===k?' on':'')+'" data-occ="'+k+'">'+esc(t('occ_'+k))+'</button>';
+     }).join('')+'</div></section>';
+  h+='<section class="card"><div class="row"><h2 style="flex:1">'+esc(t('today_title'))+'</h2>'+
+     '<button class="btn sm ghost" id="reshuffle">'+esc(t('new_outfit'))+'</button></div>';
+  if(!DB.items.length){
+    h+='<div class="empty">'+esc(t('need_items'))+'<div style="margin-top:12px"><button class="btn primary" data-go="#/add">'+esc(t('add_now'))+'</button></div></div>';
+  }else if(!o.length){
+    h+='<div class="empty">'+esc(t('need_items'))+'</div>';
+  }else{
+    h+='<div class="outfit">'+o.map(function(i){
+      return '<div class="cell">'+(i.photo?'<img src="'+i.photo+'" alt="">':'<span>'+esc(t('type_'+i.type))+'</span>')+'</div>';
+    }).join('')+'</div>';
+    h+='<p class="sub" style="margin-top:10px">'+o.map(function(i){return esc(i.name||t('type_'+i.type));}).join(' · ')+'</p>';
+    h+='<button class="btn primary block" id="wearIt" style="margin-top:12px">'+esc(t('wear_today'))+'</button>';
+  }
+  h+='</section>';
+  h+='</div>';
+  return h;
+}
+
+function screenWardrobe(){
+  var items=available();
+  if(STATE.tf!=='all')items=items.filter(function(i){return i.type===STATE.tf;});
+  if(STATE.ts!=='all')items=items.filter(function(i){return (i.season||'all')===STATE.ts;});
+  var h='<div class="wrap">';
+  h+='<div class="top"><div><h1>'+esc(t('wardrobe'))+'</h1><div class="sub">'+DB.items.length+' '+esc(t('items'))+'</div></div><div class="sp"></div>'+
+     '<button class="iconbtn" data-go="#/add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button></div>';
+  h+='<div class="chips"><button class="chip'+(STATE.tf==='all'?' on':'')+'" data-tf="all">'+esc(t('all'))+'</button>'+
+     TYPES.map(function(k){return '<button class="chip'+(STATE.tf===k?' on':'')+'" data-tf="'+k+'">'+esc(t('type_'+k))+'</button>';}).join('')+'</div>';
+  h+='<div class="chips"><button class="chip'+(STATE.ts==='all'?' on':'')+'" data-ts="all">'+esc(t('all'))+'</button>'+
+     SEASONS.map(function(k){return '<button class="chip'+(STATE.ts===k?' on':'')+'" data-ts="'+k+'">'+esc(t('season_'+k))+'</button>';}).join('')+'</div>';
+  if(!items.length){h+='<div class="empty">'+esc(t('need_items'))+'</div>';}
+  else{
+    h+='<div class="grid">'+items.map(function(i){
+      var cpw=(i.price&&i.wears)?Math.round(i.price/Math.max(1,i.wears)):null;
+      return '<button class="item" data-item="'+i.id+'"><div class="ph">'+(i.photo?'<img src="'+i.photo+'" alt="">':'<span>'+esc(t('type_'+i.type))+'</span>')+'</div>'+
+        '<div class="meta"><b>'+esc(i.name||t('type_'+i.type))+'</b><span>'+esc(i.color||'')+' · '+esc(t('type_'+i.type))+'</span>'+
+        (cpw!==null?'<div class="cpw">'+esc(t('cpw'))+': '+esc(money(cpw))+'</div>':'')+'</div></button>';
+    }).join('')+'</div>';
+  }
+  h+='</div>';
+  return h;
+}
+
+var ADD={photo:null,type:'top',season:'all',occasion:'casual'};
+function screenAdd(){
+  var h='<div class="wrap">';
+  h+='<div class="top"><div><h1>'+esc(t('add_title'))+'</h1><div class="sub">'+esc(t('app'))+'</div></div></div>';
+  h+='<section class="card">';
+  h+='<div class="photo" id="phBox">'+(ADD.photo?'<img src="'+ADD.photo+'" alt="">':esc(t('take_photo')))+'</div>';
+  h+='<input type="file" accept="image/*" capture="environment" id="camIn" style="display:none">';
+  h+='<input type="file" accept="image/*" id="galIn" style="display:none">';
+  h+='<div class="row" style="margin-top:10px"><button class="btn sm" id="btnCam">'+esc(t('take_photo'))+'</button><button class="btn sm ghost" id="btnGal">'+esc(t('from_gallery'))+'</button></div>';
+  h+='<div class="field"><label>'+esc(t('name'))+'</label><input type="text" id="fName" placeholder="'+esc(t('name_ph'))+'"></div>';
+  h+='<div class="field"><label>'+esc(t('filter_type'))+'</label><div class="chips">'+TYPES.map(function(k){
+      return '<button class="chip'+(ADD.type===k?' on':'')+'" data-at="'+k+'">'+esc(t('type_'+k))+'</button>';}).join('')+'</div></div>';
+  h+='<div class="field"><label>'+esc(t('filter_color'))+'</label><input type="text" id="fColor" placeholder="'+esc(t('filter_color'))+'"></div>';
+  h+='<div class="field"><label>'+esc(t('filter_season'))+'</label><div class="chips">'+SEASONS.map(function(k){
+      return '<button class="chip'+(ADD.season===k?' on':'')+'" data-as="'+k+'">'+esc(t('season_'+k))+'</button>';}).join('')+'</div></div>';
+  h+='<div class="field"><label>'+esc(t('price'))+'</label><input type="number" id="fPrice" inputmode="decimal" placeholder="0"></div>';
+  h+='<div class="field"><label>'+esc(t('since'))+'</label><input type="date" id="fDate"></div>';
+  h+='<button class="btn primary block" id="saveItem" style="margin-top:14px">'+esc(t('save_item'))+'</button>';
+  h+='</section></div>';
+  return h;
+}
+
+function screenItem(id){
+  var i=DB.items.filter(function(x){return x.id===id;})[0];
+  if(!i)return '<div class="wrap"><div class="empty">'+esc(t('none'))+'</div></div>';
+  var cpw=(i.price&&i.wears)?Math.round(i.price/Math.max(1,i.wears)):null;
+  var h='<div class="wrap"><div class="top"><button class="iconbtn" data-go="#/wardrobe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><div style="flex:1"><h1 style="font-size:19px">'+esc(i.name||t('type_'+i.type))+'</h1><div class="sub">'+esc(t('type_'+i.type))+'</div></div></div>';
+  if(i.photo)h+='<div class="photo" style="aspect-ratio:1/1"><img src="'+i.photo+'" alt=""></div>';
+  h+='<section class="card">';
+  h+='<div class="kv"><span>'+esc(t('price'))+'</span><b>'+esc(money(i.price||0))+'</b></div>';
+  h+='<div class="kv"><span>'+esc(t('wears'))+'</span><b>'+esc(i.wears||0)+'</b></div>';
+  h+='<div class="kv"><span>'+esc(t('cpw'))+'</span><b>'+(cpw!==null?esc(money(cpw)):esc(t('none')))+'</b></div>';
+  h+='<div class="kv"><span>'+esc(t('filter_season'))+'</span><b>'+esc(t('season_'+(i.season||'all')))+'</b></div>';
+  h+='</section>';
+  h+='<button class="btn block" id="wear1" style="margin-top:12px">+ '+esc(t('wears'))+'</button>';
+  h+='<button class="btn ghost block" id="wash" style="margin-top:8px">'+esc(i.washing?t('wash_off'):t('wash_on'))+'</button>';
+  h+='<button class="btn ghost block" id="del" style="margin-top:8px;color:#a4406a">'+esc(t('delete'))+'</button>';
+  h+='</div>';
+  return h;
+}
+
+function screenMirror(){
+  var o=STATE.outfit||[];
+  var w=warmthOf(o);
+  var fname=t('filter_'+(w==='warm'?'warm':(w==='cool'?'cool':'soft')));
+  var h='<div class="wrap"><div class="top"><div><h1>'+esc(t('mirror_title'))+'</h1><div class="sub">'+esc(t('mirror_hint'))+' · '+esc(fname)+'</div></div></div>';
+  h+='<section class="card"><p class="sub">'+esc(t('mirror_hint'))+'</p>';
+  h+='<button class="btn primary block" id="openMirror" style="margin-top:10px">'+esc(t('mirror_start'))+'</button></section>';
+  h+='<section class="card"><h2>'+esc(t('archive'))+'</h2>';
+  if(!DB.shots.length)h+='<div class="empty">'+esc(t('archive_empty'))+'</div>';
+  else h+='<div class="album">'+DB.shots.slice().reverse().slice(0,18).map(function(s){return '<div class="shot"><img src="'+s.p+'" alt=""></div>';}).join('')+'</div>';
+  h+='</section></div>';
+  return h;
+}
+
+function screenMore(){
+  var items=DB.items;
+  var total=items.reduce(function(a,i){return a+(Number(i.price)||0);},0);
+  var worn=items.filter(function(i){return (i.wears||0)>0;}).slice().sort(function(a,b){return (b.wears||0)-(a.wears||0);});
+  var least=items.slice().sort(function(a,b){return (a.wears||0)-(b.wears||0);})[0];
+  var wash=items.filter(function(i){return i.washing;});
+  var waste=items.filter(function(i){return (i.wears||0)<=2&&(Number(i.price)||0)>=300;});
+  var h='<div class="wrap"><div class="top"><div><h1>'+esc(t('more'))+'</h1><div class="sub">'+esc(t('app'))+'</div></div></div>';
+  h+='<section class="card"><h2>'+esc(t('stats'))+'</h2>';
+  h+='<div class="kv"><span>'+esc(t('items'))+'</span><b>'+items.length+'</b></div>';
+  h+='<div class="kv"><span>'+esc(t('total'))+'</span><b>'+esc(money(total))+'</b></div>';
+  h+='<div class="kv"><span>'+esc(t('most_worn'))+'</span><b>'+esc(worn[0]?(worn[0].name||t('type_'+worn[0].type))+' ('+(worn[0].wears||0)+')':t('none'))+'</b></div>';
+  h+='<div class="kv"><span>'+esc(t('least_worn'))+'</span><b>'+esc(least?(least.name||t('type_'+least.type))+' ('+(least.wears||0)+')':t('none'))+'</b></div>';
+  h+='</section>';
+  h+='<section class="card"><h2>'+esc(t('waste'))+'</h2><p class="sub">'+esc(t('waste_hint'))+'</p>';
+  h+=waste.length?waste.map(function(i){return '<div class="kv"><span>'+esc(i.name||t('type_'+i.type))+'</span><b>'+esc(money(i.price))+'</b></div>';}).join(''):'<div class="empty">'+esc(t('none'))+'</div>';
+  h+='</section>';
+  h+='<section class="card"><h2>'+esc(t('wash_list'))+'</h2>';
+  h+=wash.length?wash.map(function(i){return '<div class="kv"><span>'+esc(i.name||t('type_'+i.type))+'</span><button class="btn sm ghost" data-unwash="'+i.id+'">'+esc(t('wash_off'))+'</button></div>';}).join(''):'<div class="empty">'+esc(t('none'))+'</div>';
+  h+='</section>';
+  var reg=regRecord();
+  h+='<section class="card"><h2>'+esc(t('reg_yours'))+'</h2>';
+  h+='<div class="kv"><span>'+esc(t('phone_title'))+'</span><b dir="ltr">'+esc(reg?reg.e164:'—')+'</b></div>';
+  if(reg)h+='<p class="sub" style="margin-top:8px">'+esc(reg.status==='sent'?t('reg_sent'):(reg.status==='failed'?t('reg_failed'):t('reg_pending')))+'</p>';
+  h+='<button class="btn block" data-go="#/phone" style="margin-top:12px">'+esc(t('phone_edit'))+'</button></section>';
+  h+='<section class="card"><button class="btn block" data-go="#/lang">'+esc(t('lang'))+'</button></section>';
+  h+='</div>';
+  return h;
+}
+
+var PH={cc:'20',num:'',err:''};
+var CC_LIST=['20','966','971','1','33','44','49','39','90','212','213','216','249','962','961','965','974','973','968','964','218','31','34','32','46','47','45','41','43','30','7','86','91','62','60','65','81','82','234','254','255','256','233','221','225','237','251','252','27'];
+function screenPhone(editing){
+  var reg=regRecord();
+  var cc=editing&&reg?reg.cc:PH.cc;
+  var num=editing&&reg?reg.num:PH.num;
+  var h='<div class="wrap">';
+  h+='<div class="top"><div><h1>'+esc(t('phone_title'))+'</h1><div class="sub">'+esc(t('app'))+'</div></div><div class="sp"></div>'+
+     (editing?'<button class="iconbtn" data-go="#/more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>':'')+'</div>';
+  h+='<section class="card">';
+  h+='<div class="field"><label>'+esc(t('phone_cc'))+'</label><select id="pCC">'+CC_LIST.map(function(c){
+      return '<option value="'+c+'"'+(String(cc)===c?' selected':'')+'>+'+c+'</option>';}).join('')+'</select></div>';
+  h+='<div class="field"><label>'+esc(t('phone_num'))+'</label><input type="tel" id="pNum" inputmode="tel" value="'+esc(num)+'" placeholder="1012345678"></div>';
+  if(PH.err)h+='<p class="sub" style="color:#a4406a;font-weight:700">'+esc(t('phone_err'))+'</p>';
+  h+='<button class="btn primary block" id="pGo" style="margin-top:14px">'+esc(t('phone_continue'))+'</button>';
+  h+='<p class="sub" style="margin-top:14px">'+esc(t('phone_note'))+'</p>';
+  h+='</section></div>';
+  return h;
+}
+function screenLang(){
+  var h='<div class="wrap"><div class="top"><button class="iconbtn" data-go="#/more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><div style="flex:1"><h1 style="font-size:19px">'+esc(t('choose_language'))+'</h1><div class="sub">'+esc(t('app'))+'</div></div></div>';
+  h+='<section class="card"><p class="sub" style="margin:0 0 6px">'+esc(t('lang_hint'))+'</p>';
+  [['ar','العربية'],['en','English'],['fr','Français']].forEach(function(l){
+    var on=LANG===l[0];
+    h+='<button class="chip'+(on?' on':'')+'" style="display:flex;width:100%;justify-content:space-between;margin-top:10px;padding:14px" data-lang="'+l[0]+'"><span>'+esc(l[1])+'</span><span>'+(on?'✓':'')+'</span></button>';
+  });
+  h+='</section></div>';
+  return h;
+}
+
+/* ---------------- render ---------------- */
+function route(){
+  var h=(location.hash||'#/today').replace(/^#\/?/,'');
+  var p=h.split('/').filter(Boolean);
+  return {name:p[0]||'today',arg:p[1]};
+}
+function render(){
+  applyDir();
+  var r=route(),html='',active=r.name;
+  if(!isRegistered()&&r.name!=='phone'){
+    $('#app').innerHTML=screenPhone(false);
+    $('#tabs').innerHTML='';
+    var gcc=$('#pCC'),gnum=$('#pNum');
+    if(gcc)gcc.onchange=function(){PH.cc=gcc.value;};
+    if(gnum)gnum.oninput=function(){PH.num=gnum.value;};
+    $('#pGo').onclick=function(){
+      var res=registerNumber(gcc?gcc.value:PH.cc,gnum?gnum.value:PH.num);
+      if(!res.ok){PH.err=res.err;PH.cc=gcc.value;render();return;}
+      PH.err='';toast(t('phone_saved'));go('#/today');
+    };
+    return;
+  }
+  if(r.name==='phone'){html=screenPhone(true);}
+  if(r.name==='phone'){/* already set */}
+  else if(r.name==='wardrobe')html=screenWardrobe();
+  else if(r.name==='add'){html=screenAdd();active='add';}
+  else if(r.name==='item'){html=screenItem(r.arg);active='wardrobe';}
+  else if(r.name==='mirror')html=screenMirror();
+  else if(r.name==='more')html=screenMore();
+  else if(r.name==='lang'){html=screenLang();active='more';}
+  else {html=screenToday();active='today';}
+  $('#app').innerHTML=html;
+  $('#tabs').innerHTML='<div class="in">'+tabsHTML(active)+'</div>';
+  bind(r);
+}
+function bind(r){
+  $$('[data-go]').forEach(function(b){b.onclick=function(){go(b.getAttribute('data-go'));};});
+  $$('[data-occ]').forEach(function(b){b.onclick=function(){STATE.occ=b.getAttribute('data-occ');buildOutfit();render();};});
+  if(r.name==='phone'){
+    var ccs=$('#pCC'),nms=$('#pNum'),ggs=$('#pGo');
+    if(ccs)ccs.onchange=function(){PH.cc=ccs.value;};
+    if(nms)nms.oninput=function(){PH.num=nms.value;};
+    if(ggs)ggs.onclick=function(){
+      var res=registerNumber(ccs?ccs.value:PH.cc,nms?nms.value:PH.num);
+      if(!res.ok){PH.err=res.err;render();return;}
+      PH.err='';toast(t('phone_saved'));go('#/more');
+    };
+  }
+  $$('[data-wx]').forEach(function(b){b.onclick=function(){STATE.wxManual=b.getAttribute('data-wx');buildOutfit();render();};});
+  $$('[data-tf]').forEach(function(b){b.onclick=function(){STATE.tf=b.getAttribute('data-tf');render();};});
+  $$('[data-ts]').forEach(function(b){b.onclick=function(){STATE.ts=b.getAttribute('data-ts');render();};});
+  $$('[data-lang]').forEach(function(b){b.onclick=function(){setLang(b.getAttribute('data-lang'));toast(t('lang_saved'));};});
+  $$('[data-item]').forEach(function(b){b.onclick=function(){go('#/item/'+b.getAttribute('data-item'));};});
+  $$('[data-unwash]').forEach(function(b){b.onclick=function(){
+    var it=byId(b.getAttribute('data-unwash'));if(it){it.washing=false;save();render();}};});
+  var rs=$('#reshuffle');if(rs)rs.onclick=function(){buildOutfit();render();};
+  var wt=$('#wearIt');if(wt)wt.onclick=function(){
+    (STATE.outfit||[]).forEach(function(o){var it=byId(o.id);if(it){it.wears=(it.wears||0)+1;it.lastWorn=new Date().toISOString().slice(0,10);}});
+    save();toast(t('saved'));render();
+  };
+  // add screen
+  if(r.name==='add'){
+    var cam=$('#btnCam'),gal=$('#btnGal'),ci=$('#camIn'),gi=$('#galIn');
+    if(cam)cam.onclick=function(){ci.click();};
+    if(gal)gal.onclick=function(){gi.click();};
+    function take(inp){
+      inp.onchange=function(){
+        var f=inp.files&&inp.files[0];if(!f)return;
+        downscale(f,function(url){ADD.photo=url;render();});
+      };
+    }
+    take(ci);take(gi);
+    $$('[data-at]').forEach(function(b){b.onclick=function(){ADD.type=b.getAttribute('data-at');render();};});
+    $$('[data-as]').forEach(function(b){b.onclick=function(){ADD.season=b.getAttribute('data-as');render();};});
+    var sv=$('#saveItem');
+    if(sv)sv.onclick=function(){
+      var name=($('#fName')||{}).value||'';
+      var color=($('#fColor')||{}).value||'';
+      var price=($('#fPrice')||{}).value||'';
+      var date=($('#fDate')||{}).value||'';
+      var it={id:uid(),name:name.trim(),color:color.trim(),type:ADD.type,season:ADD.season,occasion:STATE.occ,
+              price:Number(price)||0,since:date,wears:0,photo:ADD.photo||null,washing:false};
+      DB.items.push(it);save();
+      ADD.photo=null;ADD.type='top';ADD.season='all';
+      toast(t('saved'));go('#/wardrobe');
+    };
+  }
+  if(r.name==='item'){
+    var w1=$('#wear1');if(w1)w1.onclick=function(){var it=byId(r.arg);if(it){it.wears=(it.wears||0)+1;save();render();}};
+    var wa=$('#wash');if(wa)wa.onclick=function(){var it=byId(r.arg);if(it){it.washing=!it.washing;save();render();}};
+    var dl=$('#del');if(dl)dl.onclick=function(){DB.items=DB.items.filter(function(x){return x.id!==r.arg;});save();go('#/wardrobe');};
+  }
+  if(r.name==='mirror'){
+    var om=$('#openMirror');if(om)om.onclick=openMirror;
+  }
+}
+function byId(id){return DB.items.filter(function(x){return x.id===id;})[0];}
+
+function buildOutfit(){
+  var bucket=STATE.wx?wxBucket(STATE.wx.temp):(STATE.wxManual==='hot'?'summer':(STATE.wxManual==='cold'?'winter':'all'));
+  STATE.outfit=pickFor(STATE.occ,bucket);
+}
+
+/* ---------------- photo ---------------- */
+function downscale(file,cb){
+  var fr=new FileReader();
+  fr.onload=function(){
+    var img=new Image();
+    img.onload=function(){
+      var max=700,w=img.width,h=img.height;
+      if(w>h&&w>max){h=Math.round(h*max/w);w=max;}else if(h>=w&&h>max){w=Math.round(w*max/h);h=max;}
+      var cv=document.createElement('canvas');cv.width=w;cv.height=h;
+      cv.getContext('2d').drawImage(img,0,0,w,h);
+      cb(cv.toDataURL('image/jpeg',0.72));
+    };
+    img.onerror=function(){cb(null);};
+    img.src=fr.result;
+  };
+  fr.onerror=function(){cb(null);};
+  fr.readAsDataURL(file);
+}
+
+/* ---------------- mirror ---------------- */
+var MSTR=null;
+function openMirror(){
+  var box=$('#mirror'),vid=$('#mv');
+  var w=warmthOf(STATE.outfit||[]);
+  var cls=w==='warm'?'f-warm':(w==='cool'?'f-cool':'f-soft');
+  vid.className=cls;
+  $('#mhint').textContent=t('filter_'+(w==='warm'?'warm':(w==='cool'?'cool':'soft')));
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){toast(t('mirror_off'));return;}
+  navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false}).then(function(st){
+    MSTR=st;vid.srcObject=st;box.classList.add('on');
+  }).catch(function(){toast(t('mirror_off'));});
+}
+function closeMirror(){
+  var box=$('#mirror');
+  box.classList.remove('on');
+  if(MSTR){MSTR.getTracks().forEach(function(tr){tr.stop();});MSTR=null;}
+}
+function shoot(){
+  var vid=$('#mv');
+  var w=vid.videoWidth||480,h=vid.videoHeight||640;
+  var cv=document.createElement('canvas');cv.width=w;cv.height=h;
+  var ctx=cv.getContext('2d');
+  ctx.save();ctx.translate(w,0);ctx.scale(-1,1);
+  ctx.filter=getComputedStyle(vid).filter||'none';
+  ctx.drawImage(vid,0,0,w,h);ctx.restore();
+  var p=cv.toDataURL('image/jpeg',0.7);
+  DB.shots.push({p:p,ts:Date.now(),warmth:warmthOf(STATE.outfit||[])});
+  save();toast(t('saved'));
+}
+
+/* ---------------- init ---------------- */
+$('#mclose').onclick=closeMirror;
+$('#mshot').onclick=shoot;
+window.addEventListener('hashchange',render);
+applyDir();
+render();
+loadWeather().then(function(w){STATE.wx=w;buildOutfit();render();});
+setTimeout(function(){buildOutfit();render();},50);
+})();
+</script>
+</body>
+</html>
