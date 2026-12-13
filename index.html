@@ -789,13 +789,13 @@ function chatDay(iso){
 function screenChat(fid){
   var f=(DB.friends||[]).filter(function(x){return x.id===fid;})[0];
   if(!f)return '<div class="wrap"><div class="empty">'+esc(t('none'))+'</div></div>';
-  if(myCode())setTimeout(function(){subscribeChat(f);},0);
+  if(myUid())setTimeout(function(){subscribeChat(f);},0);
   var msgs=threadOf(fid);
   var back='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
   var h='<div class="chatwrap">';
   h+='<header class="chathead"><button class="iconbtn" data-go="#/friends">'+back+'</button>'+
      '<div class="av">'+esc(String(f.name||'?').trim().charAt(0))+'</div>'+
-     '<div class="chatmeta"><b>'+esc(f.name)+'</b><span class="sub">'+esc(myCode()?t('chat_live'):t('local_only'))+'</span></div>'+
+     '<div class="chatmeta"><b dir="auto">'+esc(f.name)+'</b><span class="sub">'+esc(myUid()?t('chat_live'):t('local_only'))+'</span></div>'+
      '<button class="iconbtn" id="leaveBtn" aria-label="'+esc(t('leave'))+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13"/></svg></button></header>';
   h+='<div class="chatbody" id="chatBody">';
   if(!msgs.length)h+='<div class="chatempty">'+esc(t('chat_ph'))+'</div>';
