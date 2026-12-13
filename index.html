@@ -1712,7 +1712,7 @@ function render(){
   $('#app').innerHTML=iabBannerHTML()+html;
   $('#tabs').innerHTML=(r.name==='chat')?'':'<div class="in">'+tabsHTML(active)+'</div>';
   if(r.name==='owner'&&OWNER.on&&!OWNER.rows&&!OWNER.busy)setTimeout(ownerLoad,0);
-  if(r.name==='more'&&!OWNER.checked)setTimeout(function(){ownerCheck().then(function(){if(OWNER.on)render();});},0);
+  if((r.name==='more'||r.name==='owner')&&!OWNER.checked)setTimeout(function(){ownerCheck().then(function(){render();});},0);
   bind(r);
 }
 function bind(r){
