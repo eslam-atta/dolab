@@ -672,14 +672,14 @@ function screenMore(){
   h+='<button class="btn block" data-go="#/phone" style="margin-top:12px">'+esc(t('phone_edit'))+'</button></section>';
   if(OWNER.on)h+='<section class="card"><button class="btn block" data-go="#/owner">'+esc(t('owner'))+'</button></section>';
   h+='<section class="card"><button class="btn block" data-go="#/lang">'+esc(t('lang'))+'</button></section>';
-  h+='<p class="sub" id="appVer" style="text-align:center;margin:14px 0 6px;font-size:11.5px">'+esc(t('app_ver'))+' '+esc(APP_VER)+'</p>';
+  h+='<p class="sub" id="appVer" style="text-align:center;margin:14px 0 6px;font-size:12px">'+esc(t('app_ver'))+' <bdi dir="ltr" style="font-weight:800">'+esc(APP_VER)+'</bdi></p>';
   h+='</div>';
   return h;
 }
 
 
 /* ---------------- friends & chat (محلي بالكامل لحد ما الباك إند يتبني) ---------------- */
-var APP_VER='2026.12.14 · v7';
+var APP_VER='v8 · 2026.12.14';
 var CHAT_ENDPOINT='';
 function newCode(){
   var A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',o='';
