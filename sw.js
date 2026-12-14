@@ -1,5 +1,5 @@
 /* دولاب ريحانة — service worker: shell cache, network-first for the app page */
-var CACHE='dolab-shell-v8';
+var CACHE='dolab-shell-v9';
 var SHELL=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./themes/t1.webp','./themes/t2.webp','./themes/t3.webp','./themes/t4.webp','./themes/t5.webp','./themes/t6.webp','./welcome.mp3'];
 self.addEventListener('install',function(e){
   self.skipWaiting();
@@ -25,7 +25,10 @@ self.addEventListener('fetch',function(e){
   if(url.origin!==location.origin)return;
   var isPage=(req.mode==='navigate')||/\/$|\/index\.html$/.test(url.pathname);
   if(isPage){
-    e.respondWith(fetch(req).then(function(res){
+    /* من غير كاش المتصفح عشان أي نسخة جديدة توصل على طول */
+    var fresh=null;
+    try{fresh=new Request(req.url,{cache:'reload',credentials:'same-origin',mode:'same-origin'});}catch(err){fresh=req;}
+    e.respondWith(fetch(fresh).then(function(res){
       var copy=res.clone();
       caches.open(CACHE).then(function(c){c.put('./index.html',copy);});
       return res;
