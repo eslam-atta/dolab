@@ -225,7 +225,6 @@ html[dir="ltr"] .bar .iconbtn svg{transform:scaleX(-1)}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
 <script>
 (function(){
 'use strict';
@@ -1010,7 +1009,6 @@ var ATT={thread:null,files:{},audio:null,rec:null,recChunks:[],recStart:0,recTim
 function attFmt(n){n=Number(n)||0;if(n<1024)return n+' B';if(n<1048576)return Math.round(n/1024)+' KB';return (n/1048576).toFixed(1)+' MB';}
 function attClock(s){s=Math.max(0,Math.floor(Number(s)||0));return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2);}
 function attSafe(n){return String(n||'file').replace(/[^A-Za-z0-9._-]+/g,'_').slice(-48)||'file';}
-function attStorage(){try{if(!window.firebase||!firebase.storage)return null;return firebase.storage();}catch(e){return null;}}
 function compressImage(file,q){
   q=q||0.82;
   return new Promise(function(res,rej){
