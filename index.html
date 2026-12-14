@@ -296,15 +296,38 @@ function fbInit(){
   }catch(e){FB_STATE.err=String(e&&e.message||e);}
   return FB_STATE.app;
 }
+var AUTH_READY=null;
+/* بنستنى الجلسة المحفوظة الأول (جوجل أو أنونيموس) قبل أي signInAnonymously،
+   عشان ما نستبدلش جلسة صاحب التطبيق بجلسة أنونيموس جديدة كل مرة */
+function authReady(){
+  if(AUTH_READY)return AUTH_READY;
+  AUTH_READY=new Promise(function(resolve){
+    if(!fbInit())return resolve(null);
+    var done=false,un=null;
+    function finish(u){if(done)return;done=true;try{if(un)un();}catch(e){}resolve(u||null);}
+    try{un=firebase.auth().onAuthStateChanged(function(u){finish(u);});}catch(e){}
+    setTimeout(function(){var u=null;try{u=firebase.auth().currentUser||null;}catch(e){}finish(u);},4000);
+  });
+  return AUTH_READY;
+}
+function rememberUid(u){
+  DB.profile=DB.profile||{};
+  /* uid الجلسة الحالية بيتحفظ، لكن uid حساب جوجل ما بيتكتبش عليه بأنونيموس */
+  if(!DB.profile.uid||!u.isAnonymous)DB.profile.uid=u.uid;
+  if(u.isAnonymous)DB.profile.anon=true;else DB.profile.anon=false;
+  save();
+}
 function fbSignIn(){
   if(!fbInit())return Promise.reject(new Error(FB_STATE.err||'nosdk'));
   if(FB_STATE.uid)return Promise.resolve(FB_STATE.uid);
   if(FB_STATE.signing)return FB_STATE.signing;
-  FB_STATE.signing=firebase.auth().signInAnonymously().then(function(c){
-    FB_STATE.uid=c.user.uid;
-    DB.profile=DB.profile||{};DB.profile.uid=c.user.uid;save();
-    FB_STATE.signing=null;return c.user.uid;
-  }).catch(function(e){FB_STATE.signing=null;FB_STATE.err=String((e&&e.code)||(e&&e.message)||e);throw e;});
+  FB_STATE.signing=authReady().then(function(u){
+    if(u){FB_STATE.uid=u.uid;rememberUid(u);return u.uid;}
+    return firebase.auth().signInAnonymously().then(function(c){
+      FB_STATE.uid=c.user.uid;rememberUid(c.user);return c.user.uid;
+    });
+  }).then(function(uid){FB_STATE.signing=null;return uid;})
+    .catch(function(e){FB_STATE.signing=null;FB_STATE.err=String((e&&e.code)||(e&&e.message)||e);throw e;});
   return FB_STATE.signing;
 }
 function fetchPublicIp(){
@@ -689,7 +712,7 @@ function screenMore(){
 
 
 /* ---------------- friends & chat (محلي بالكامل لحد ما الباك إند يتبني) ---------------- */
-var APP_VER='v12 · 2026.12.14';
+var APP_VER='v13 · 2026.12.14';
 var CHAT_ENDPOINT='';
 function newCode(){
   var A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',o='';
@@ -987,7 +1010,7 @@ function ownerSignInGoogle(){
   if(!fbInit())return Promise.reject(new Error(FB_STATE.err||'nosdk'));
   var prov=new firebase.auth.GoogleAuthProvider();
   return firebase.auth().signInWithPopup(prov).then(function(c){
-    FB_STATE.uid=c.user.uid;DB.profile=DB.profile||{};DB.profile.uid=c.user.uid;save();
+    FB_STATE.uid=c.user.uid;rememberUid(c.user);
     return ownerCheck();
   });
 }
