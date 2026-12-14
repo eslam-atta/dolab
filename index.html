@@ -679,7 +679,7 @@ function screenMore(){
 
 
 /* ---------------- friends & chat (محلي بالكامل لحد ما الباك إند يتبني) ---------------- */
-var APP_VER='v10 · 2026.12.14';
+var APP_VER='v11 · 2026.12.14';
 var CHAT_ENDPOINT='';
 function newCode(){
   var A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',o='';
@@ -814,9 +814,9 @@ function typingLabel(fid){
   var me=myUid();
   var row=(DB.chats||[]).filter(function(c){return c.id===chatIdFor(me,f.uid);})[0];
   if(!row||!row.typing)return '';
-  var t=row.typing[f.uid];
-  if(!t)return '';
-  var ms=(t&&t.toMillis)?t.toMillis():(t.seconds?t.seconds*1000:0);
+  var ts=row.typing[f.uid];
+  if(!ts)return '';
+  var ms=(ts&&ts.toMillis)?ts.toMillis():(ts.seconds?ts.seconds*1000:0);
   if(!ms||Date.now()-ms>6000)return '';
   return t('typing');
 }
