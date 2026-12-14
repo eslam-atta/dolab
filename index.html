@@ -176,7 +176,40 @@ html[dir="ltr"] .bar .iconbtn svg{transform:scaleX(-1)}
 .chatrow .av{width:40px;height:40px;border-radius:50%;background:var(--rose-l);color:var(--rose-d);display:grid;place-items:center;font-weight:800;font-size:13px;flex:none}
 .chatrow .meta{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 .chatrow .meta b{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tabbar a{position:relative}
+.badge{position:absolute;top:2px;inset-inline-end:14px;min-width:16px;height:16px;border-radius:9px;background:#d63a5c;color:#fff;font-size:10px;font-style:normal;font-weight:800;display:inline-block;line-height:16px;text-align:center;padding:0 4px}
 .chatempty{margin:26px auto;text-align:center;color:var(--ink3);font-size:13px;max-width:220px;line-height:1.6}
+
+/* ---------------- chat attachments ---------------- */
+.clipbtn{width:40px;height:40px;border-radius:50%;background:var(--bg2);border:1px solid var(--line);color:var(--ink2);display:grid;place-items:center;flex:none}
+.clipbtn svg{width:19px;height:19px}
+.attsheet{position:fixed;inset-inline:0;bottom:0;z-index:60;background:var(--card);border-start-start-radius:22px;border-start-end-radius:22px;box-shadow:0 -12px 40px rgba(60,30,40,.18);padding:14px 14px calc(18px + var(--safe));max-width:480px;margin:0 auto;display:none}
+.attsheet.on{display:block}
+.attsheet h3{margin:2px 0 12px;font-size:14px;color:var(--ink2);font-weight:800;text-align:center}
+.attgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.attgrid button{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 6px;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--ink);font-size:11.5px;font-weight:700}
+.attgrid button svg{width:22px;height:22px;color:var(--rose)}
+.attgrid button.on{background:var(--rose);color:#fff}
+.attgrid button.on svg{color:#fff}
+.recbar{display:flex;align-items:center;gap:10px;margin-top:10px;background:var(--wash,var(--rose-l));border-radius:14px;padding:9px 12px;color:var(--rose-d);font-weight:800;font-size:13px}
+.recbar .dot{width:10px;height:10px;border-radius:50%;background:#d63a5c;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.25}}
+.bub .bimg{display:block;max-width:230px;width:100%;border-radius:10px;margin-bottom:3px}
+.bub .aud{display:flex;align-items:center;gap:9px;min-width:170px;padding:2px 0}
+.bub .audbtn{width:32px;height:32px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:var(--rose-d);font-size:12px;display:grid;place-items:center;flex:none}
+.bub.them .audbtn{background:var(--rose-l)}
+.bub .audtrack{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.45);overflow:hidden}
+.bub.them .audtrack{background:rgba(120,80,95,.18)}
+.bub .audfill{display:block;height:100%;width:0;background:#fff}
+.bub.them .audfill{background:var(--rose)}
+.bub .audt{font-size:10.5px;opacity:.85;white-space:nowrap}
+.bub .fchip{display:flex;align-items:center;gap:9px;text-decoration:none;color:inherit;min-width:180px}
+.bub .fchip svg{width:26px;height:26px;flex:none;opacity:.9}
+.bub .fchip b{display:block;font-size:13px;font-weight:700;word-break:break-all}
+.bub .fchip small{font-size:10.5px;opacity:.8}
+.retry{margin-top:3px;font-size:11px;font-weight:800;text-decoration:underline;background:none;border:0;color:inherit;opacity:.95;padding:0}
+.attview{position:fixed;inset:0;z-index:80;background:rgba(20,10,15,.94);display:grid;place-items:center;padding:16px}
+.attview img{max-width:100%;max-height:100%;border-radius:8px}
 </style>
 </head>
 <body>
@@ -192,6 +225,7 @@ html[dir="ltr"] .bar .iconbtn svg{transform:scaleX(-1)}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
 <script>
 (function(){
 'use strict';
@@ -335,7 +369,7 @@ var I18N={
   most_worn:'أكتر قطعة بتتلبس',least_worn:'أقل قطعة بتتلبس',colors:'الألوان الغالبة',items:'قطعة',total:'قيمة الدولاب',
   wash_list:'في الغسيل',waste:'فلوس ضاعت',waste_hint:'قطعة اتلبست مرة واحدة أو مرتين وسعرها لسه عالي',
   err_full:'الذاكرة امتلت — امسحي صورة قديمة',saved:'اتحفظ',lang_saved:'اللغة اتغيّرت',
-  none:'مفيش',phone_title:'رقم الموبايل',phone_cc:'كود الدولة',phone_num:'الرقم',phone_note:'الرقم بيتحفظ لحسابك في التطبيق وبيوصل لصاحب التطبيق، ومش بيتبعت لأي حد تاني.',phone_continue:'كمّلي',phone_edit:'تغيير الرقم',phone_err:'الرقم مش صحيح — راجعي الكود والرقم',phone_saved:'الرقم اتحفظ',phone_once:'الرقم بيتسأل مرة واحدة بس على الجهاز ده — بعد كده التطبيق بيفتح على طول، وتقدري تغيّري الرقم من الإعدادات.',reg_pending:'الرقم محفوظ على الجهاز، ولسه ما اتبعتش للسيرفر.',reg_sent:'الرقم اتبعت للسيرفر.',reg_failed:'الرقم محفوظ على الجهاز، والإرسال فشل — هيتبعت تاني.',reg_yours:'رقمك',friends:'الأصدقاء',friends_title:'أصدقاء بالكود',my_code:'الكود بتاعك',copy_code:'انسخي الكود',join_code:'كود صاحبتك',join:'ضيفيها',friend_added:'اتضافت',no_friends:'لسه مفيش أصدقاء — ابعتي الكود بتاعك أو اكتبي كود صاحبتك.',chat:'الشات',chat_ph:'اكتبي رسالة…',today:'النهارده',yesterday:'إمبارح',chat_send:'إرسال',signup_owner:'صاحب التطبيق يقدر يبعتلك رسالة جوه التطبيق.',owner:'لوحة المالك',owner_hint:'كل اللي سجلوا في التطبيق',owner_login:'دخول المالك',owner_enter:'دخول بجوجل',owner_err:'مش عارفنا ندخلك — جرّبي تاني',owner_empty:'مفيش حد مسجل لسه',owner_nouid:'لسه ما فتحش التطبيق',owner_you:'إنت',owner_open:'افتحي الشات',owner_loading:'بنجيب القائمة…',send:'ابعتي',leave:'امسحي الصداقة',local_only:'الشات ده محلي على الجهاز بس — الرسائل لسه ما بتتبعتش لحد.',chat_live:'رسائلك بتوصل على تليفونها.',code_loading:'بنجهز الكود…',code_notfound:'الكود ده مش موجود — راجعي الحروف',code_notready:'الكود مش جاهز دلوقتي — جرّبي تحديث الصفحة بعد شوية.',code_new:'كودك الجديد',iab_title:'المتصفح ده محدود',iab_body:'افتحيه في كروم أو سفاري عشان يشتغل صح.',iab_copy:'انسخي اللينك',code_hint2:'الكود طويل شوية — ابعتي الكود اللي فوق لصاحبتك، وهي تلزقه هنا. مفيش بحث ولا غرباء.',not_delivered:'لسه ما اتبعتتش',code_hint:'الكود بيتبادل بينكم بس؛ مفيش بحث ولا غرباء.',friend_name:'اسمها',travel:'قائمة السفر',travel_days:'عدد الأيام',travel_build:'اعملي القائمة',travel_title:'هتاخدي إيه',travel_hint:'قائمة من دولابك على حسب الأيام والجو.',colors:'مطابقة الألوان',colors_pick:'اختاري لون',colors_with:'بيماشي معاه',colors_none:'مفيش قطع تانية تماشي اللون ده لسه.',travel_none:'ضيفي قطع الأول.',budget:'ميزانية الشهر',budget_amount:'المبلغ',budget_rank:'رتّبي الاقتراحات',budget_title:'الأولوية في الشراء',budget_hint:'القطع الناقصة في دولابك مرتبة على قد الميزانية.',budget_empty:'دولابك متكامل في الأنواع الأساسية.',share:'شاركي الطقم',share_text:'الطقم النهارده من دولابي',archive_year:'أرشيف السنة',archive_month:'شهر',makeup:'المكياج',makeup_bag:'شنطة المكياج',add_product:'أضيفي منتج',mk_type:'النوع',mk_shade:'الدرجة',mk_name:'اسم الدرجة',mk_brand:'الماركة',mk_opened:'تاريخ الفتح',mk_save:'احفظي المنتج',mk_lip:'روج',mk_foundation:'كريم أساس',mk_eyeshadow:'ظلال عيون',mk_blush:'بلاشر',mk_mascara:'ماسكارا',mk_liner:'آيلاينر',mk_match:'درجات تناسب طقم النهارده',mk_none:'لسه مفيش منتجات — ضيفي أول واحدة.',mk_expired:'خلصت مدتها',mk_months:'شهر من الفتح',mk_left:'فاضل',mk_nomatch:'مفيش درجة مناسبة للطقم ده لسه.',offline:'بدون نت'},
+  none:'مفيش',phone_title:'رقم الموبايل',phone_cc:'كود الدولة',phone_num:'الرقم',phone_note:'الرقم بيتحفظ لحسابك في التطبيق وبيوصل لصاحب التطبيق، ومش بيتبعت لأي حد تاني.',phone_continue:'كمّلي',phone_edit:'تغيير الرقم',phone_err:'الرقم مش صحيح — راجعي الكود والرقم',phone_saved:'الرقم اتحفظ',phone_once:'الرقم بيتسأل مرة واحدة بس على الجهاز ده — بعد كده التطبيق بيفتح على طول، وتقدري تغيّري الرقم من الإعدادات.',reg_pending:'الرقم محفوظ على الجهاز، ولسه ما اتبعتش للسيرفر.',reg_sent:'الرقم اتبعت للسيرفر.',reg_failed:'الرقم محفوظ على الجهاز، والإرسال فشل — هيتبعت تاني.',reg_yours:'رقمك',friends:'الأصدقاء',friends_title:'أصدقاء بالكود',my_code:'الكود بتاعك',copy_code:'انسخي الكود',join_code:'كود صاحبتك',join:'ضيفيها',friend_added:'اتضافت',no_friends:'لسه مفيش أصدقاء — ابعتي الكود بتاعك أو اكتبي كود صاحبتك.',chat:'الشات',chat_ph:'اكتبي رسالة…',today:'النهارده',yesterday:'إمبارح',chat_send:'إرسال',signup_owner:'صاحب التطبيق يقدر يبعتلك رسالة جوه التطبيق.',owner:'لوحة المالك',owner_hint:'كل اللي سجلوا في التطبيق',owner_login:'دخول المالك',owner_enter:'دخول بجوجل',owner_err:'مش عارفنا ندخلك — جرّبي تاني',owner_empty:'مفيش حد مسجل لسه',owner_nouid:'لسه ما فتحش التطبيق',owner_you:'إنت',owner_open:'افتحي الشات',owner_loading:'بنجيب القائمة…',att:'مرفق',att_photo:'صور من المعرض',att_camera:'كاميرا',att_file:'ملف',att_voice:'تسجيل صوتي',att_big:'الملف أكبر من ١٠ ميجا — اختاري ملف أصغر',att_fail:'مش قادر يتبعت — دوسي للمحاولة تاني',att_sending:'بيتبعت…',att_rec_start:'دوسي للتسجيل',att_rec_stop:'إيقاف التسجيل',att_mic:'مش قادر أوصل للمايك',att_download:'تحميل',att_attach:'إضافة مرفق',att_notready:'المرفقات لسه مش متاحة',att_empty:'الملف فاضي',send:'ابعتي',leave:'امسحي الصداقة',local_only:'الشات ده محلي على الجهاز بس — الرسائل لسه ما بتتبعتش لحد.',chat_live:'رسائلك بتوصل على تليفونها.',code_loading:'بنجهز الكود…',code_notfound:'الكود ده مش موجود — راجعي الحروف',code_notready:'الكود مش جاهز دلوقتي — جرّبي تحديث الصفحة بعد شوية.',code_new:'كودك الجديد',iab_title:'المتصفح ده محدود',iab_body:'افتحيه في كروم أو سفاري عشان يشتغل صح.',iab_copy:'انسخي اللينك',code_hint2:'الكود طويل شوية — ابعتي الكود اللي فوق لصاحبتك، وهي تلزقه هنا. مفيش بحث ولا غرباء.',not_delivered:'لسه ما اتبعتتش',code_hint:'الكود بيتبادل بينكم بس؛ مفيش بحث ولا غرباء.',friend_name:'اسمها',travel:'قائمة السفر',travel_days:'عدد الأيام',travel_build:'اعملي القائمة',travel_title:'هتاخدي إيه',travel_hint:'قائمة من دولابك على حسب الأيام والجو.',colors:'مطابقة الألوان',colors_pick:'اختاري لون',colors_with:'بيماشي معاه',colors_none:'مفيش قطع تانية تماشي اللون ده لسه.',travel_none:'ضيفي قطع الأول.',budget:'ميزانية الشهر',budget_amount:'المبلغ',budget_rank:'رتّبي الاقتراحات',budget_title:'الأولوية في الشراء',budget_hint:'القطع الناقصة في دولابك مرتبة على قد الميزانية.',budget_empty:'دولابك متكامل في الأنواع الأساسية.',share:'شاركي الطقم',share_text:'الطقم النهارده من دولابي',archive_year:'أرشيف السنة',archive_month:'شهر',makeup:'المكياج',makeup_bag:'شنطة المكياج',add_product:'أضيفي منتج',mk_type:'النوع',mk_shade:'الدرجة',mk_name:'اسم الدرجة',mk_brand:'الماركة',mk_opened:'تاريخ الفتح',mk_save:'احفظي المنتج',mk_lip:'روج',mk_foundation:'كريم أساس',mk_eyeshadow:'ظلال عيون',mk_blush:'بلاشر',mk_mascara:'ماسكارا',mk_liner:'آيلاينر',mk_match:'درجات تناسب طقم النهارده',mk_none:'لسه مفيش منتجات — ضيفي أول واحدة.',mk_expired:'خلصت مدتها',mk_months:'شهر من الفتح',mk_left:'فاضل',mk_nomatch:'مفيش درجة مناسبة للطقم ده لسه.',offline:'بدون نت'},
  en:{app:"Rayhana’s Dolab 🌸🌿",tag:'Your wardrobe, your style',tab_today:'Today',tab_wardrobe:'Wardrobe',tab_add:'Add',tab_mirror:'Mirror',tab_more:'More',
   greet:'Welcome voice',greet_on:'On',greet_off:'Off',theme_title:'Themes',theme_hint:'Pick the app background — your choice is saved.',theme_all:'All themes',dl_quiet:'Get the app on your phone',app_dl_title:'App on your phone',app_dl_sub:'Install it once and it sits with your other apps like any app.',app_dl_btn:'Download the app (APK)',lang:'Language',choose_language:'Choose your language',lang_hint:'You can change the language any time here.',save:'Save',cancel:'Cancel',back:'Back',done:'Done',delete:'Delete',close:'Close',
   today_title:"Today's outfit",weather:'Weather',no_weather:'No connection — pick the weather',hot:'Hot',mild:'Mild',cold:'Cold',
@@ -354,7 +388,7 @@ var I18N={
   most_worn:'Most worn',least_worn:'Least worn',colors:'Dominant colours',items:'items',total:'Wardrobe value',
   wash_list:'In the wash',waste:'Money wasted',waste_hint:'Worn once or twice and still expensive',
   err_full:'Storage is full — delete an old photo',saved:'Saved',lang_saved:'Language changed',
-  none:'None',phone_title:'Phone number',phone_cc:'Country code',phone_num:'Number',phone_note:'Your number is saved for your app account and reaches the app owner; it is not given to anyone else.',phone_continue:'Continue',phone_edit:'Change number',phone_err:'That number looks wrong — check the code and the number',phone_saved:'Number saved',phone_once:'This is asked once per device — after that the app opens straight away, and you can change the number in settings.',reg_pending:'Saved on this device, not sent to the server yet.',reg_sent:'Sent to the server.',reg_failed:'Saved on this device; sending failed and will retry.',reg_yours:'Your number',friends:'Friends',friends_title:'Friends by code',my_code:'Your code',copy_code:'Copy code',join_code:"Your friend's code",join:'Add friend',friend_added:'Added',no_friends:'No friends yet — share your code or enter your friend\'s.',chat:'Chat',chat_ph:'Write a message…',today:'Today',yesterday:'Yesterday',chat_send:'Send',signup_owner:'The app owner can message you inside the app.',owner:'Owner panel',owner_hint:'Everyone registered in the app',owner_login:'Owner sign-in',owner_enter:'Sign in with Google',owner_err:'We could not sign you in — try again',owner_empty:'Nobody registered yet',owner_nouid:'Has not opened the app yet',owner_you:'You',owner_open:'Open chat',owner_loading:'Loading the list…',send:'Send',leave:'Remove friendship',local_only:'This chat lives on this device only — messages are not sent to anyone yet.',chat_live:'Your messages reach her phone.',code_loading:'Preparing your code…',code_notfound:'That code does not exist — check the letters',code_notready:'The code is not ready yet — try refreshing in a moment.',code_new:'Your new code',iab_title:'This browser is limited',iab_body:'Open it in Chrome or Safari so it works properly.',iab_copy:'Copy the link',code_hint2:'The code is a bit long — send the one above to your friend and she pastes it here. No search, no strangers.',not_delivered:'Not sent yet',code_hint:'A code is exchanged between the two of you only; no search, no strangers.',friend_name:'Her name',travel:'Travel list',travel_days:'Days',travel_build:'Build the list',travel_title:'What to pack',travel_hint:'A list from your wardrobe for those days and that weather.',colors:'Colour matching',colors_pick:'Pick a colour',colors_with:'Goes with it',colors_none:'No other pieces match that colour yet.',travel_none:'Add some pieces first.',budget:'Monthly budget',budget_amount:'Amount',budget_rank:'Rank the ideas',budget_title:'What to buy first',budget_hint:'The gaps in your wardrobe ranked to fit the budget.',budget_empty:'Your wardrobe covers the basics already.',share:'Share the look',share_text:"Today's look from my wardrobe",archive_year:'Year archive',archive_month:'Month',makeup:'Makeup',makeup_bag:'Makeup bag',add_product:'Add a product',mk_type:'Type',mk_shade:'Shade',mk_name:'Shade name',mk_brand:'Brand',mk_opened:'Opened on',mk_save:'Save product',mk_lip:'Lipstick',mk_foundation:'Foundation',mk_eyeshadow:'Eyeshadow',mk_blush:'Blush',mk_mascara:'Mascara',mk_liner:'Liner',mk_match:'Shades that suit today’s look',mk_none:'No products yet — add the first one.',mk_expired:'Past its life',mk_months:'months open',mk_left:'left',mk_nomatch:'No shade in the bag matches this look yet.',offline:'offline'},
+  none:'None',phone_title:'Phone number',phone_cc:'Country code',phone_num:'Number',phone_note:'Your number is saved for your app account and reaches the app owner; it is not given to anyone else.',phone_continue:'Continue',phone_edit:'Change number',phone_err:'That number looks wrong — check the code and the number',phone_saved:'Number saved',phone_once:'This is asked once per device — after that the app opens straight away, and you can change the number in settings.',reg_pending:'Saved on this device, not sent to the server yet.',reg_sent:'Sent to the server.',reg_failed:'Saved on this device; sending failed and will retry.',reg_yours:'Your number',friends:'Friends',friends_title:'Friends by code',my_code:'Your code',copy_code:'Copy code',join_code:"Your friend's code",join:'Add friend',friend_added:'Added',no_friends:'No friends yet — share your code or enter your friend\'s.',chat:'Chat',chat_ph:'Write a message…',today:'Today',yesterday:'Yesterday',chat_send:'Send',signup_owner:'The app owner can message you inside the app.',owner:'Owner panel',owner_hint:'Everyone registered in the app',owner_login:'Owner sign-in',owner_enter:'Sign in with Google',owner_err:'We could not sign you in — try again',owner_empty:'Nobody registered yet',owner_nouid:'Has not opened the app yet',owner_you:'You',owner_open:'Open chat',owner_loading:'Loading the list…',att:'Attachment',att_photo:'Photos from gallery',att_camera:'Camera',att_file:'File',att_voice:'Voice note',att_big:'That file is over 10 MB — pick a smaller one',att_fail:'Could not send — tap to retry',att_sending:'Sending…',att_rec_start:'Tap to record',att_rec_stop:'Stop recording',att_mic:'Cannot reach the microphone',att_download:'Download',att_attach:'Add attachment',att_notready:'Attachments are not available yet',att_empty:'That file is empty',send:'Send',leave:'Remove friendship',local_only:'This chat lives on this device only — messages are not sent to anyone yet.',chat_live:'Your messages reach her phone.',code_loading:'Preparing your code…',code_notfound:'That code does not exist — check the letters',code_notready:'The code is not ready yet — try refreshing in a moment.',code_new:'Your new code',iab_title:'This browser is limited',iab_body:'Open it in Chrome or Safari so it works properly.',iab_copy:'Copy the link',code_hint2:'The code is a bit long — send the one above to your friend and she pastes it here. No search, no strangers.',not_delivered:'Not sent yet',code_hint:'A code is exchanged between the two of you only; no search, no strangers.',friend_name:'Her name',travel:'Travel list',travel_days:'Days',travel_build:'Build the list',travel_title:'What to pack',travel_hint:'A list from your wardrobe for those days and that weather.',colors:'Colour matching',colors_pick:'Pick a colour',colors_with:'Goes with it',colors_none:'No other pieces match that colour yet.',travel_none:'Add some pieces first.',budget:'Monthly budget',budget_amount:'Amount',budget_rank:'Rank the ideas',budget_title:'What to buy first',budget_hint:'The gaps in your wardrobe ranked to fit the budget.',budget_empty:'Your wardrobe covers the basics already.',share:'Share the look',share_text:"Today's look from my wardrobe",archive_year:'Year archive',archive_month:'Month',makeup:'Makeup',makeup_bag:'Makeup bag',add_product:'Add a product',mk_type:'Type',mk_shade:'Shade',mk_name:'Shade name',mk_brand:'Brand',mk_opened:'Opened on',mk_save:'Save product',mk_lip:'Lipstick',mk_foundation:'Foundation',mk_eyeshadow:'Eyeshadow',mk_blush:'Blush',mk_mascara:'Mascara',mk_liner:'Liner',mk_match:'Shades that suit today’s look',mk_none:'No products yet — add the first one.',mk_expired:'Past its life',mk_months:'months open',mk_left:'left',mk_nomatch:'No shade in the bag matches this look yet.',offline:'offline'},
  fr:{app:'Le Dolab de Rayhana 🌸🌿',tag:'Votre garde-robe, votre style',tab_today:"Aujourd'hui",tab_wardrobe:'Garde-robe',tab_add:'Ajouter',tab_mirror:'Miroir',tab_more:'Plus',
   greet:'Voix de bienvenue',greet_on:'Activée',greet_off:'Coupée',theme_title:'Thèmes',theme_hint:'Choisissez le fond de l’appli — votre choix est enregistré.',theme_all:'Tous les thèmes',dl_quiet:'L’appli sur votre téléphone',app_dl_title:"L'appli sur votre téléphone",app_dl_sub:"Installez-la une fois, elle sera avec vos autres applis comme n'importe quelle appli.",app_dl_btn:"Télécharger l'appli (APK)",lang:'Langue',choose_language:'Choisissez votre langue',lang_hint:'Vous pouvez changer de langue à tout moment ici.',save:'Enregistrer',cancel:'Annuler',back:'Retour',done:'Terminé',delete:'Supprimer',close:'Fermer',
   today_title:"La tenue du jour",weather:'Météo',no_weather:'Pas de connexion — choisissez la météo',hot:'Chaud',mild:'Doux',cold:'Froid',
@@ -373,7 +407,7 @@ var I18N={
   most_worn:'La plus portée',least_worn:'La moins portée',colors:'Couleurs dominantes',items:'pièces',total:'Valeur', 
   wash_list:'Au lavage',waste:'Argent perdu',waste_hint:'Portée une ou deux fois et encore chère',
   err_full:'Stockage plein — supprimez une photo',saved:'Enregistré',lang_saved:'Langue changée',
-  none:'Aucun',phone_title:'Numéro de téléphone',phone_cc:'Indicatif',phone_num:'Numéro',phone_note:"Votre numéro est enregistré pour votre compte dans l’application et parvient au propriétaire de l’application ; il n’est donné à personne d’autre.",phone_continue:'Continuer',phone_edit:'Changer le numéro',phone_err:'Ce numéro semble incorrect — vérifiez l’indicatif et le numéro',phone_saved:'Numéro enregistré',phone_once:'Demandé une seule fois sur cet appareil — ensuite l’appli s’ouvre directement, et vous pouvez changer le numéro dans les réglages.',reg_pending:'Enregistré sur cet appareil, pas encore envoyé au serveur.',reg_sent:'Envoyé au serveur.',reg_failed:'Enregistré sur cet appareil ; l’envoi a échoué et sera réessayé.',reg_yours:'Votre numéro',friends:'Amies',friends_title:'Amies par code',my_code:'Votre code',copy_code:'Copier le code',join_code:'Le code de votre amie',join:'Ajouter',friend_added:'Ajoutée',no_friends:'Pas encore d’amies — partagez votre code ou saisissez le sien.',chat:'Discussion',chat_ph:'Écrivez un message…',today:'Aujourd’hui',yesterday:'Hier',chat_send:'Envoyer',signup_owner:'Le propriétaire de l’appli peut vous écrire dans l’appli.',owner:'Espace propriétaire',owner_hint:'Toutes les personnes inscrites',owner_login:'Connexion propriétaire',owner_enter:'Se connecter avec Google',owner_err:'Connexion impossible — réessayez',owner_empty:'Personne n’est encore inscrit',owner_nouid:'N’a pas encore ouvert l’appli',owner_you:'Vous',owner_open:'Ouvrir la discussion',owner_loading:'Chargement…',send:'Envoyer',leave:'Supprimer l’amitié',local_only:'Cette discussion reste sur cet appareil — les messages ne sont encore envoyés à personne.',chat_live:'Vos messages arrivent sur son téléphone.',code_loading:'Préparation de votre code…',code_notfound:'Ce code n’existe pas — vérifiez les lettres',code_notready:'Le code n’est pas prêt — réessayez dans un instant.',code_new:'Votre nouveau code',iab_title:'Ce navigateur est limité',iab_body:'Ouvrez-le dans Chrome ou Safari pour qu’il fonctionne bien.',iab_copy:'Copier le lien',code_hint2:'Le code est un peu long — envoyez celui ci-dessus à votre amie, elle le colle ici. Pas de recherche, pas d’inconnus.',not_delivered:'Pas encore envoyé',code_hint:'Un code s’échange entre vous deux seulement ; pas de recherche, pas d’inconnus.',friend_name:'Son nom',travel:'Liste de voyage',travel_days:'Jours',travel_build:'Créer la liste',travel_title:'À emporter',travel_hint:'Une liste tirée de votre garde-robe pour ces jours et cette météo.',colors:'Accord des couleurs',colors_pick:'Choisissez une couleur',colors_with:'Va avec',colors_none:'Aucune autre pièce ne va encore avec cette couleur.',travel_none:"Ajoutez d'abord des pièces.",budget:'Budget du mois',budget_amount:'Montant',budget_rank:'Classer les idées',budget_title:'Quoi acheter en premier',budget_hint:'Les manques de votre garde-robe classés selon le budget.',budget_empty:'Votre garde-robe couvre déjà l’essentiel.',share:'Partager la tenue',share_text:'La tenue du jour, de ma garde-robe',archive_year:'Archive de l’année',archive_month:'Mois',makeup:'Maquillage',makeup_bag:'Trousse de maquillage',add_product:'Ajouter un produit',mk_type:'Type',mk_shade:'Nuance',mk_name:'Nom de la nuance',mk_brand:'Marque',mk_opened:'Ouvert le',mk_save:'Enregistrer',mk_lip:'Rouge à lèvres',mk_foundation:'Fond de teint',mk_eyeshadow:'Fard à paupières',mk_blush:'Blush',mk_mascara:'Mascara',mk_liner:'Eye-liner',mk_match:'Les nuances qui vont avec la tenue du jour',mk_none:'Pas encore de produits — ajoutez le premier.',mk_expired:'Périmé',mk_months:'mois ouvert',mk_left:'restant',mk_nomatch:'Aucune nuance ne correspond encore à cette tenue.',offline:'hors ligne'}
+  none:'Aucun',phone_title:'Numéro de téléphone',phone_cc:'Indicatif',phone_num:'Numéro',phone_note:"Votre numéro est enregistré pour votre compte dans l’application et parvient au propriétaire de l’application ; il n’est donné à personne d’autre.",phone_continue:'Continuer',phone_edit:'Changer le numéro',phone_err:'Ce numéro semble incorrect — vérifiez l’indicatif et le numéro',phone_saved:'Numéro enregistré',phone_once:'Demandé une seule fois sur cet appareil — ensuite l’appli s’ouvre directement, et vous pouvez changer le numéro dans les réglages.',reg_pending:'Enregistré sur cet appareil, pas encore envoyé au serveur.',reg_sent:'Envoyé au serveur.',reg_failed:'Enregistré sur cet appareil ; l’envoi a échoué et sera réessayé.',reg_yours:'Votre numéro',friends:'Amies',friends_title:'Amies par code',my_code:'Votre code',copy_code:'Copier le code',join_code:'Le code de votre amie',join:'Ajouter',friend_added:'Ajoutée',no_friends:'Pas encore d’amies — partagez votre code ou saisissez le sien.',chat:'Discussion',chat_ph:'Écrivez un message…',today:'Aujourd’hui',yesterday:'Hier',chat_send:'Envoyer',signup_owner:'Le propriétaire de l’appli peut vous écrire dans l’appli.',owner:'Espace propriétaire',owner_hint:'Toutes les personnes inscrites',owner_login:'Connexion propriétaire',owner_enter:'Se connecter avec Google',owner_err:'Connexion impossible — réessayez',owner_empty:'Personne n’est encore inscrit',owner_nouid:'N’a pas encore ouvert l’appli',owner_you:'Vous',owner_open:'Ouvrir la discussion',owner_loading:'Chargement…',att:'Pièce jointe',att_photo:'Photos de la galerie',att_camera:'Appareil photo',att_file:'Fichier',att_voice:'Note vocale',att_big:'Ce fichier dépasse 10 Mo — choisissez-en un plus petit',att_fail:'Envoi impossible — appuyez pour réessayer',att_sending:'Envoi…',att_rec_start:'Appuyez pour enregistrer',att_rec_stop:'Arrêter',att_mic:'Micro inaccessible',att_download:'Télécharger',att_attach:'Ajouter une pièce jointe',att_notready:'Les pièces jointes ne sont pas encore disponibles',att_empty:'Ce fichier est vide',send:'Envoyer',leave:'Supprimer l’amitié',local_only:'Cette discussion reste sur cet appareil — les messages ne sont encore envoyés à personne.',chat_live:'Vos messages arrivent sur son téléphone.',code_loading:'Préparation de votre code…',code_notfound:'Ce code n’existe pas — vérifiez les lettres',code_notready:'Le code n’est pas prêt — réessayez dans un instant.',code_new:'Votre nouveau code',iab_title:'Ce navigateur est limité',iab_body:'Ouvrez-le dans Chrome ou Safari pour qu’il fonctionne bien.',iab_copy:'Copier le lien',code_hint2:'Le code est un peu long — envoyez celui ci-dessus à votre amie, elle le colle ici. Pas de recherche, pas d’inconnus.',not_delivered:'Pas encore envoyé',code_hint:'Un code s’échange entre vous deux seulement ; pas de recherche, pas d’inconnus.',friend_name:'Son nom',travel:'Liste de voyage',travel_days:'Jours',travel_build:'Créer la liste',travel_title:'À emporter',travel_hint:'Une liste tirée de votre garde-robe pour ces jours et cette météo.',colors:'Accord des couleurs',colors_pick:'Choisissez une couleur',colors_with:'Va avec',colors_none:'Aucune autre pièce ne va encore avec cette couleur.',travel_none:"Ajoutez d'abord des pièces.",budget:'Budget du mois',budget_amount:'Montant',budget_rank:'Classer les idées',budget_title:'Quoi acheter en premier',budget_hint:'Les manques de votre garde-robe classés selon le budget.',budget_empty:'Votre garde-robe couvre déjà l’essentiel.',share:'Partager la tenue',share_text:'La tenue du jour, de ma garde-robe',archive_year:'Archive de l’année',archive_month:'Mois',makeup:'Maquillage',makeup_bag:'Trousse de maquillage',add_product:'Ajouter un produit',mk_type:'Type',mk_shade:'Nuance',mk_name:'Nom de la nuance',mk_brand:'Marque',mk_opened:'Ouvert le',mk_save:'Enregistrer',mk_lip:'Rouge à lèvres',mk_foundation:'Fond de teint',mk_eyeshadow:'Fard à paupières',mk_blush:'Blush',mk_mascara:'Mascara',mk_liner:'Eye-liner',mk_match:'Les nuances qui vont avec la tenue du jour',mk_none:'Pas encore de produits — ajoutez le premier.',mk_expired:'Périmé',mk_months:'mois ouvert',mk_left:'restant',mk_nomatch:'Aucune nuance ne correspond encore à cette tenue.',offline:'hors ligne'}
 };
 var LANG_KEY=NS+'.lang.v1';
 var LANG=(function(){try{var v=localStorage.getItem(LANG_KEY);if(v&&I18N[v])return v;}catch(e){}return 'ar';})();
@@ -412,7 +446,8 @@ var TAB_ICONS={
 function tabsHTML(active){
   return ['today','wardrobe','add','mirror','more'].map(function(k){
     var on=(active===k)?' on':'';
-    return '<a href="#/'+k+'" class="'+on.trim()+'" data-tab="'+k+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+TAB_ICONS[k]+'</svg><span>'+esc(t('tab_'+k))+'</span></a>';
+    var badge=(k==='more'&&unreadTotal())?'<i class="badge">'+(unreadTotal()>99?'99+':unreadTotal())+'</i>':'';
+    return '<a href="#/'+k+'" class="'+on.trim()+'" data-tab="'+k+'">'+badge+'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+TAB_ICONS[k]+'</svg><span>'+esc(t('tab_'+k))+'</span></a>';
   }).join('');
 }
 function go(h){if(location.hash===h)render();else location.hash=h;}
@@ -719,6 +754,11 @@ function sendMsg(fid,text){
       return firebase.firestore().collection('chats').doc(chatIdFor(me,f.uid)).collection('messages')
         .add({senderId:me,text:text,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
     });
+    return firebase.firestore().collection('chats').doc(chatIdFor(me,f.uid)).update((function(){
+      var u={members:[me,f.uid],last:{text:text.slice(0,80),at:firebase.firestore.FieldValue.serverTimestamp(),from:me}};
+      u['unread.'+f.uid]=firebase.firestore.FieldValue.increment(1);
+      return u;
+    })()).catch(function(){});
   }).then(function(){rec.status='sent';save();if(route().name==='chat')render();})
    .catch(function(e){rec.status='pending';rec.err=String((e&&e.code)||(e&&e.message)||e).slice(0,60);save();if(route().name==='chat')render();});
 }
@@ -728,16 +768,66 @@ function subscribeChat(f){
   if(FB_STATE.unsub){try{FB_STATE.unsub();}catch(e){}FB_STATE.unsub=null;}
   FB_STATE.subFor=f.id;
   fbSignIn().then(function(me){
-    var q=firebase.firestore().collection('chats').doc(chatIdFor(me,f.uid)).collection('messages').orderBy('createdAt');
+    var cid=chatIdFor(me,f.uid);
+    var q=firebase.firestore().collection('chats').doc(cid).collection('messages').orderBy('createdAt');
+    var seen=null;
     FB_STATE.unsub=q.onSnapshot(function(snap){
       var out=[];
       snap.forEach(function(d){var m=d.data()||{};
         out.push({id:d.id,thread:f.id,from:(m.senderId===me?'me':'them'),text:m.text||'',
+          type:m.type||'text',name:m.name||'',size:m.size||0,mime:m.mime||'',dur:m.dur||0,
+          url:m.data?('data:'+(m.mime||'application/octet-stream')+';base64,'+m.data):'',
           ts:(m.createdAt&&m.createdAt.toDate)?m.createdAt.toDate().toISOString():new Date().toISOString(),status:'sent'});});
+      var last=out[out.length-1];
+      if(seen!==null&&out.length>seen&&last&&last.from==='them')pingSound();
+      seen=out.length;
       DB.messages=(DB.messages||[]).filter(function(m){return m.thread!==f.id;}).concat(out);save();
+      markRead(cid,me);
       var r=route();if(r.name==='chat'&&r.arg===f.id)render();
     },function(e){f.err=String((e&&e.code)||(e&&e.message)||e).slice(0,60);save();});
   }).catch(function(){});
+}
+function markRead(cid,me){
+  try{
+    var u={};u['unread.'+me]=0;
+    firebase.firestore().collection('chats').doc(cid).update(u).catch(function(){});
+  }catch(e){}
+}
+function pingSound(){
+  if(greetMuted())return;
+  try{navigator.vibrate&&navigator.vibrate(80);}catch(e){}
+  try{
+    var C=window.AudioContext||window.webkitAudioContext;if(!C)return;
+    if(!ATT.ac)ATT.ac=new C();
+    var o=ATT.ac.createOscillator(),g=ATT.ac.createGain();
+    o.type='sine';o.frequency.value=880;g.gain.value=0.06;
+    o.connect(g);g.connect(ATT.ac.destination);o.start();
+    setTimeout(function(){try{o.stop();}catch(e){}},130);
+  }catch(e){}
+}
+function subscribeChats(){
+  if(FB_STATE.listUnsub)return;
+  fbSignIn().then(function(me){
+    var q=firebase.firestore().collection('chats').where('members','array-contains',me);
+    FB_STATE.listUnsub=q.onSnapshot(function(snap){
+      var rows=[];
+      snap.forEach(function(d){var v=d.data()||{};
+        rows.push({id:d.id,last:v.last||null,unread:(v.unread&&v.unread[me])||0});});
+      DB.chats=rows;save();
+      var r=route();
+      if(r.name==='friends')render();
+      paintBadge();
+    },function(){});
+  }).catch(function(){});
+}
+function unreadTotal(){
+  var n=0;(DB.chats||[]).forEach(function(c){n+=(c.unread||0);});
+  return n;
+}
+function paintBadge(){
+  var n=unreadTotal();
+  var tab=document.querySelector('[data-go="#/more"] .badge');
+  if(tab){tab.textContent=n>99?'99+':String(n);tab.style.display=n?'inline-block':'none';}
 }
 function leaveFriend(fid){
   DB.friends=(DB.friends||[]).filter(function(f){return f.id!==fid;});
@@ -789,9 +879,11 @@ function chatDay(iso){
 function screenChat(fid){
   var f=(DB.friends||[]).filter(function(x){return x.id===fid;})[0];
   if(!f)return '<div class="wrap"><div class="empty">'+esc(t('none'))+'</div></div>';
+  ATT.thread=fid;
   if(myUid())setTimeout(function(){subscribeChat(f);},0);
   var msgs=threadOf(fid);
   var back='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
+  var clip='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5l-8.6 8.6a5 5 0 0 1-7.1-7.1l8.6-8.6a3.4 3.4 0 0 1 4.8 4.8l-8.6 8.6a1.8 1.8 0 0 1-2.5-2.5l7.9-7.9"/></svg>';
   var h='<div class="chatwrap">';
   h+='<header class="chathead"><button class="iconbtn" data-go="#/friends">'+back+'</button>'+
      '<div class="av">'+esc(String(f.name||'?').trim().charAt(0))+'</div>'+
@@ -804,13 +896,31 @@ function screenChat(fid){
     var day=chatDay(m.ts);
     if(day&&day!==lastDay){h+='<div class="daysep">'+esc(day)+'</div>';lastDay=day;}
     var mine=m.from==='me';
-    var meta=esc(chatTime(m.ts))+(mine?'<span class="tk">'+(m.status==='sent'?'\u2713\u2713':'\u2713')+'</span>':'');
-    h+='<div class="bub '+(mine?'me':'them')+'">'+esc(m.text)+'<span class="meta">'+meta+'</span></div>';
+    var st='';
+    if(mine){
+      st=(m.status==='sent')?'<span class="tk">\u2713\u2713</span>':(m.status==='failed'?'':'<span class="tk">\u2713</span>');
+    }
+    var meta=esc(chatTime(m.ts))+st;
+    var body=attBubbleBody(m);
+    var extra='';
+    if(mine&&m.status==='pending')extra='<div class="sub" style="font-size:10.5px;margin-top:3px">'+esc(t('att_sending'))+(m.prog?' '+m.prog+'%':'')+'</div>';
+    if(mine&&m.status==='failed')extra='<button class="retry" data-retry="'+esc(m.id)+'">'+esc(t('att_fail'))+'</button>';
+    h+='<div class="bub '+(mine?'me':'them')+'">'+body+'<span class="meta">'+meta+'</span>'+extra+'</div>';
   });
   h+='</div>';
-  h+='<div class="chatbar"><input id="msgIn" type="text" placeholder="'+esc(t('chat_ph'))+'">'+
+  h+='<div class="chatbar"><button class="clipbtn" id="attBtn" aria-label="'+esc(t('att_attach'))+'">'+clip+'</button>'+
+     '<input id="msgIn" type="text" placeholder="'+esc(t('chat_ph'))+'">'+
      '<button class="sendbtn" id="sendBtn" aria-label="'+esc(t('chat_send'))+'"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.4l17.5-8.4c.8-.4.8-1.6 0-2L3.4 1.6c-.7-.3-1.4.2-1.3.9l1 6.2c.1.5.5.8 1 .9l9.4 1.4-9.4 1.4c-.5.1-.9.4-1 .9l-1 6.2c-.1.7.6 1.2 1.3.9z"/></svg></button></div>';
   h+='</div>';
+  h+='<div class="attsheet" id="attSheet"><h3>'+esc(t('att'))+'</h3><div class="attgrid">'+
+     '<button data-pick="gal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M21 16l-5-5-9 9"/></svg>'+esc(t('att_photo'))+'</button>'+
+     '<button data-pick="cam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg>'+esc(t('att_camera'))+'</button>'+
+     '<button data-pick="file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3v5h5"/><path d="M19 8v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7z"/></svg>'+esc(t('att_file'))+'</button>'+
+     '<button data-pick="rec" id="recBtn" class="'+(ATT.rec?'on':'')+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>'+esc(t('att_voice'))+'</button>'+
+     '</div>'+(ATT.rec?'<div class="recbar"><span class="dot"></span><span>'+esc(t('att_rec_stop'))+'</span><span id="recTime" style="margin-inline-start:auto">0:00</span></div>':'')+'</div>';
+  h+='<input type="file" accept="image/*" id="fGal" style="display:none">'+
+     '<input type="file" accept="image/*" capture="environment" id="fCam" style="display:none">'+
+     '<input type="file" id="fFile" style="display:none">';
   return h;
 }
 /* ---------------- owner panel ---------------- */
@@ -882,6 +992,161 @@ function screenOwner(){
   }).join('');
   h+='</section></div>';
   return h;
+}
+
+/* ---------------- chat attachments ---------------- */
+var ATTACH_ON=true;               /* التخزين شغال */
+var ATT_MAX=650*1024;        /* أقصى حجم للملف قبل الترميز (المستند بيقف عند ١ ميجا) */
+var ATT_IMG_MAX=600*1024;    /* أقصى حجم للصورة بعد الضغط */
+var ATT_DOC_MAX=1000000;     /* أقصى طول للـbase64 داخل المستند */
+var ATT={thread:null,files:{},audio:null,rec:null,recChunks:[],recStart:0,recTimer:null,ready:false};
+function attFmt(n){n=Number(n)||0;if(n<1024)return n+' B';if(n<1048576)return Math.round(n/1024)+' KB';return (n/1048576).toFixed(1)+' MB';}
+function attClock(s){s=Math.max(0,Math.floor(Number(s)||0));return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2);}
+function attSafe(n){return String(n||'file').replace(/[^A-Za-z0-9._-]+/g,'_').slice(-48)||'file';}
+function attStorage(){try{if(!window.firebase||!firebase.storage)return null;return firebase.storage();}catch(e){return null;}}
+function compressImage(file,q){
+  q=q||0.82;
+  return new Promise(function(res,rej){
+    var url=URL.createObjectURL(file),img=new Image();
+    img.onload=function(){
+      try{
+        var max=1280,w=img.width,h=img.height;
+        if(w>max||h>max){var k=Math.min(max/w,max/h);w=Math.round(w*k);h=Math.round(h*k);}
+        var c=document.createElement('canvas');c.width=w;c.height=h;
+        c.getContext('2d').drawImage(img,0,0,w,h);
+        c.toBlob(function(b){URL.revokeObjectURL(url);b?res(b):rej(new Error('blob'));},'image/jpeg',q);
+      }catch(e){URL.revokeObjectURL(url);rej(e);}
+    };
+    img.onerror=function(){URL.revokeObjectURL(url);rej(new Error('img'));};
+    img.src=url;
+  });
+}
+function sendAttachment(file,kind,dur){
+  if(!ATTACH_ON){toast(t('att_notready'));return;}
+  if(!file||!file.size){toast(t('att_empty'));return;}
+  if(file.size>ATT_MAX){toast(t('att_big'));return;}
+  var f=(DB.friends||[]).filter(function(x){return x.id===ATT.thread;})[0];
+  if(!f)return;
+  var rec={id:uid(),thread:f.id,from:'me',type:kind,text:'',
+    name:file.name||('voice.'+(String(file.type).indexOf('mp4')>=0?'m4a':'webm')),
+    size:file.size,mime:file.type||'application/octet-stream',dur:Number(dur)||0,
+    ts:new Date().toISOString(),status:'pending',prog:0};
+  ATT.files[rec.id]=file;
+  DB.messages=DB.messages||[];DB.messages.push(rec);save();render();
+  attPush(rec,file);
+}
+function attBlobToB64(blob){
+  return new Promise(function(res,rej){
+    var fr=new FileReader();
+    fr.onload=function(){var r=String(fr.result||'');var i=r.indexOf(',');res(i>=0?r.slice(i+1):r);};
+    fr.onerror=function(){rej(new Error('read'));};
+    fr.readAsDataURL(blob);
+  });
+}
+function attShrinkImage(file){
+  var q=0.82;
+  function attempt(){
+    return compressImage(file,q).then(function(blob){
+      if(blob.size<=ATT_IMG_MAX||q<=0.4)return blob;
+      q-=0.14;return attempt();
+    });
+  }
+  return attempt();
+}
+function attPush(rec,file){
+  var f=(DB.friends||[]).filter(function(x){return x.id===rec.thread;})[0];
+  if(!f)return;
+  var cid=null,me=null,b64=null;
+  var prep=(rec.type==='image')?attShrinkImage(file):Promise.resolve(file);
+  prep.then(function(blob){
+    if(blob.size>ATT_MAX){rec.status='failed';rec.err='big';save();render();toast(t('att_big'));throw new Error('big');}
+    rec.size=blob.size;
+    return attBlobToB64(blob).then(function(x){
+      b64=x;
+      if(b64.length>ATT_DOC_MAX){rec.status='failed';rec.err='big';save();render();toast(t('att_big'));throw new Error('big');}
+      rec.prog=60;if(route().name==='chat')render();
+      return fbSignIn();
+    });
+  }).then(function(uid){
+    me=uid;cid=chatIdFor(me,f.uid);
+    return ensureChat(f);
+  }).then(function(){
+    var doc={senderId:me,type:rec.type,text:'',name:rec.name,size:rec.size,mime:rec.mime,dur:rec.dur||0,data:b64,
+      createdAt:firebase.firestore.FieldValue.serverTimestamp()};
+    return firebase.firestore().collection('chats').doc(cid).collection('messages').add(doc);
+  }).then(function(){
+    rec.url='data:'+rec.mime+';base64,'+b64;
+    rec.status='sent';rec.prog=100;save();
+    var u={members:[me,f.uid],
+      last:{text:(rec.type==='image'?'صورة':(rec.type==='audio'?'رسالة صوتية':(rec.name||'ملف'))),at:firebase.firestore.FieldValue.serverTimestamp(),from:me}};
+    u['unread.'+f.uid]=firebase.firestore.FieldValue.increment(1);
+    return firebase.firestore().collection('chats').doc(cid).update(u).catch(function(){});
+  }).then(function(){rec.status='sent';save();if(route().name==='chat')render();})
+   .catch(function(e){
+     if(rec.status==='sent')return;
+     rec.status='failed';rec.err=String((e&&e.code)||(e&&e.message)||e).slice(0,80);save();
+     if(route().name==='chat')render();
+   });
+}
+function attRetry(id){
+  var rec=(DB.messages||[]).filter(function(m){return m.id===id;})[0];
+  var file=ATT.files[id];
+  if(!rec)return;
+  if(!file){toast(t('att_fail'));return;}
+  rec.status='pending';rec.prog=0;save();render();
+  attPush(rec,file);
+}
+function audToggle(btn){
+  var src=btn.getAttribute('data-aud'),mid=btn.getAttribute('data-mid');
+  if(!ATT.audio)ATT.audio=new Audio();
+  var a=ATT.audio;
+  if(a.getAttribute('data-cur')===src&&!a.paused){a.pause();btn.innerHTML='&#9654;';return;}
+  if(a.getAttribute('data-cur')!==src){a.src=src;a.setAttribute('data-cur',src);}
+  a.play().then(function(){btn.innerHTML='&#10074;&#10074;';}).catch(function(){btn.innerHTML='&#9654;';});
+  a.onended=function(){btn.innerHTML='&#9654;';};
+  a.ontimeupdate=function(){
+    var fill=document.getElementById('af_'+mid),tm=document.getElementById('at_'+mid);
+    if(fill&&isFinite(a.duration)&&a.duration>0)fill.style.width=(a.currentTime/a.duration*100)+'%';
+    if(tm)tm.textContent=attClock(a.currentTime)+' / '+(isFinite(a.duration)?attClock(a.duration):attClock(btn.getAttribute('data-dur')));
+  };
+}
+function attView(url){
+  var o=document.getElementById('attView');
+  if(!o){o=document.createElement('div');o.id='attView';o.className='attview';
+    o.addEventListener('click',function(){o.parentNode&&o.parentNode.removeChild(o);});
+    o.appendChild(document.createElement('img'));document.body.appendChild(o);}
+  o.querySelector('img').src=url;
+}
+function recToggle(){
+  if(ATT.rec){try{ATT.rec.stop();}catch(e){}return;}
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){toast(t('att_mic'));return;}
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+    var mr=new MediaRecorder(stream);ATT.rec=mr;ATT.recChunks=[];ATT.recStart=Date.now();
+    mr.ondataavailable=function(e){if(e.data&&e.data.size)ATT.recChunks.push(e.data);};
+    mr.onstop=function(){
+      stream.getTracks().forEach(function(tr){try{tr.stop();}catch(e){}});
+      if(ATT.recTimer){clearInterval(ATT.recTimer);ATT.recTimer=null;}
+      var secs=Math.round((Date.now()-ATT.recStart)/1000);
+      var blob=new Blob(ATT.recChunks,{type:(ATT.recChunks[0]&&ATT.recChunks[0].type)||'audio/webm'});
+      ATT.rec=null;ATT.recChunks=[];render();
+      if(blob.size<500)return;
+      var ext=String(blob.type).indexOf('mp4')>=0?'m4a':'webm';
+      var file=new File([blob],'voice_'+Date.now()+'.'+ext,{type:blob.type||'audio/webm'});
+      sendAttachment(file,'audio',secs);
+    };
+    mr.start();
+    ATT.recTimer=setInterval(function(){
+      var el=document.getElementById('recTime');
+      if(el)el.textContent=attClock((Date.now()-ATT.recStart)/1000);
+    },500);
+    render();
+  }).catch(function(){toast(t('att_mic'));});
+}
+function attBubbleBody(m){
+  if(m.type==='image'&&m.url)return '<img class="bimg" src="'+esc(m.url)+'" alt="" data-view="'+esc(m.url)+'">';
+  if(m.type==='audio'&&m.url)return '<div class="aud"><button class="audbtn" data-aud="'+esc(m.url)+'" data-mid="'+esc(m.id)+'" data-dur="'+(m.dur||0)+'">&#9654;</button><span class="audtrack"><i class="audfill" id="af_'+esc(m.id)+'"></i></span><span class="audt" id="at_'+esc(m.id)+'">'+attClock(m.dur||0)+'</span></div>';
+  if(m.type==='file'&&m.url)return '<a class="fchip" href="'+esc(m.url)+'" target="_blank" rel="noopener" download="'+esc(m.name||'file')+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v5h5"/><path d="M19 8v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7z"/></svg><span><b>'+esc(m.name||'file')+'</b><small>'+attFmt(m.size)+'</small></span></a>';
+  return esc(m.text||'');
 }
 var PH={cc:'20',num:'',err:''};
 var CC_LIST=['20','966','971','1','33','44','49','39','90','212','213','216','249','962','961','965','974','973','968','964','218','31','34','32','46','47','45','41','43','30','7','86','91','62','60','65','81','82','234','254','255','256','233','221','225','237','251','252','27'];
@@ -1710,7 +1975,9 @@ function render(){
   else {html=screenToday();active='today';}
   }catch(e){html='<div class="wrap"><section class="card"><h2>'+esc(t('app'))+'</h2><p class="sub">'+esc(String((e&&e.message)||e))+'</p><button class="btn primary block" style="margin-top:10px" data-go="#/today">'+esc(t('tab_today'))+'</button></section></div>';active='today';}
   $('#app').innerHTML=iabBannerHTML()+html;
+  if(r.name!=='chat'&&FB_STATE.unsub){try{FB_STATE.unsub();}catch(e){}FB_STATE.unsub=null;FB_STATE.subFor=null;}
   $('#tabs').innerHTML=(r.name==='chat')?'':'<div class="in">'+tabsHTML(active)+'</div>';
+  if(r.name!=='chat')setTimeout(paintBadge,0);
   if(r.name==='owner'&&OWNER.on&&!OWNER.rows&&!OWNER.busy)setTimeout(ownerLoad,0);
   if((r.name==='more'||r.name==='owner')&&!OWNER.checked)setTimeout(function(){ownerCheck().then(function(){render();});},0);
   bind(r);
@@ -1797,12 +2064,39 @@ function bind(r){
     if(cb)setTimeout(function(){cb.scrollTop=cb.scrollHeight;},30);
     if(sb)sb.onclick=function(){sendMsg(r.arg,mi?mi.value:'');render();};
     if(mi)mi.onkeydown=function(e){if(e.key==='Enter'){sendMsg(r.arg,mi.value);render();}};
+    var ab=$('#attBtn'),sh=$('#attSheet');
+    if(ab)ab.onclick=function(){if(!ATTACH_ON){toast(t('att_notready'));return;}if(sh)sh.classList.toggle('on');};
+    var fg=$('#fGal'),fc=$('#fCam'),ff=$('#fFile');
+    var pick=function(input,kind){if(input){input.value='';input.click();}if(sh)sh.classList.remove('on');return kind;};
+    $$('[data-pick]').forEach(function(b){
+      b.onclick=function(){
+        var w=b.getAttribute('data-pick');
+        if(w==='gal')pick(fg,'image');
+        else if(w==='cam')pick(fc,'image');
+        else if(w==='file')pick(ff,'auto');
+        else if(w==='rec'){if(sh)sh.classList.remove('on');recToggle();}
+      };
+    });
+    var onFile=function(input,kind){
+      if(!input)return;
+      input.onchange=function(){
+        var fl=input.files&&input.files[0];if(!fl)return;
+        var k=kind;
+        if(k==='auto')k=String(fl.type).indexOf('image/')===0?'image':(String(fl.type).indexOf('audio/')===0?'audio':'file');
+        sendAttachment(fl,k,0);
+      };
+    };
+    onFile(fg,'image');onFile(fc,'image');onFile(ff,'auto');
+    $$('[data-retry]').forEach(function(b){b.onclick=function(e){e.stopPropagation();attRetry(b.getAttribute('data-retry'));};});
+    $$('[data-view]').forEach(function(b){b.onclick=function(){attView(b.getAttribute('data-view'));};});
+    $$('[data-aud]').forEach(function(b){b.onclick=function(){audToggle(b);};});
     var lb=$('#leaveBtn');
     if(lb)lb.onclick=function(){
       if(!window.confirm(t('leave')+'؟'))return;
       leaveFriend(r.arg);go('#/friends');
     };
   }
+  if(r.name==='friends'||r.name==='more'||r.name==='chat'){setTimeout(subscribeChats,0);}
   if(r.name==='phone'){
     var ccs=$('#pCC'),nms=$('#pNum'),ggs=$('#pGo');
     if(ccs)ccs.onchange=function(){PH.cc=ccs.value;};
@@ -1934,6 +2228,7 @@ greetBoot();
 if(DB.reg&&DB.reg.status!=='sent'){setTimeout(function(){submitRegistration(DB.reg);},900);}
 /* الأجهزة اللي سجلت قبل ما نحفظ الـuid: بنبعته مرة واحدة عشان صاحب التطبيق يقدر يوصلها */
 if(DB.reg&&DB.reg.e164&&!DB.reg.uid){setTimeout(function(){fbSignIn().then(function(me){DB.reg.uid=me;save();return submitRegistration(DB.reg);}).catch(function(){});},1400);}
+try{firebase.firestore&&firebase.firestore().enablePersistence({synchronizeTabs:true}).catch(function(){});}catch(e){}
 try{if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){});});}}catch(e){}
 applyDir();
 render();
