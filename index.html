@@ -156,7 +156,7 @@ html[dir="ltr"] .bar .iconbtn svg{transform:scaleX(-1)}
 .chatmeta .sub{font-size:11.5px}
 .chatbody{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 12px 14px}
 .daysep{width:fit-content;margin:10px auto;background:var(--card);color:var(--ink2);font-size:11.5px;font-weight:800;padding:4px 12px;border-radius:9px;box-shadow:0 1px 2px rgba(60,30,40,.06)}
-.bub{position:relative;max-width:80%;padding:7px 11px 5px;margin:5px 0;border-radius:13px;font-size:14.5px;line-height:1.45;box-shadow:0 1px 1px rgba(60,30,40,.08);word-wrap:break-word;white-space:pre-wrap}
+.bub{position:relative;width:fit-content;max-width:80%;padding:7px 11px 5px;margin:5px 0;border-radius:13px;font-size:14.5px;line-height:1.45;box-shadow:0 1px 1px rgba(60,30,40,.08);word-wrap:break-word;white-space:pre-wrap}
 .bub.them{background:var(--card);color:var(--ink);margin-inline-end:auto;border-start-start-radius:4px;border:1px solid var(--line)}
 .bub.me{background:var(--rose);color:#fff;margin-inline-start:auto;border-start-end-radius:4px}
 .bub.them::before{content:"";position:absolute;top:0;inset-inline-start:-6px;width:11px;height:12px;background:var(--card);clip-path:polygon(100% 0,100% 100%,0 0)}
@@ -826,8 +826,15 @@ function unreadTotal(){
 }
 function paintBadge(){
   var n=unreadTotal();
-  var tab=document.querySelector('[data-go="#/more"] .badge');
-  if(tab){tab.textContent=n>99?'99+':String(n);tab.style.display=n?'inline-block':'none';}
+  var a=document.querySelector('.tabbar a[data-tab="more"]');
+  if(!a)return;
+  var b=a.querySelector('.badge');
+  if(!b){
+    if(!n)return;
+    b=document.createElement('i');b.className='badge';a.insertBefore(b,a.firstChild);
+  }
+  b.textContent=n>99?'99+':String(n);
+  b.style.display=n?'inline-block':'none';
 }
 function leaveFriend(fid){
   DB.friends=(DB.friends||[]).filter(function(f){return f.id!==fid;});
@@ -1145,7 +1152,7 @@ function recToggle(){
 function attBubbleBody(m){
   if(m.type==='image'&&m.url)return '<img class="bimg" src="'+esc(m.url)+'" alt="" data-view="'+esc(m.url)+'">';
   if(m.type==='audio'&&m.url)return '<div class="aud"><button class="audbtn" data-aud="'+esc(m.url)+'" data-mid="'+esc(m.id)+'" data-dur="'+(m.dur||0)+'">&#9654;</button><span class="audtrack"><i class="audfill" id="af_'+esc(m.id)+'"></i></span><span class="audt" id="at_'+esc(m.id)+'">'+attClock(m.dur||0)+'</span></div>';
-  if(m.type==='file'&&m.url)return '<a class="fchip" href="'+esc(m.url)+'" target="_blank" rel="noopener" download="'+esc(m.name||'file')+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v5h5"/><path d="M19 8v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7z"/></svg><span><b>'+esc(m.name||'file')+'</b><small>'+attFmt(m.size)+'</small></span></a>';
+  if(m.type==='file'&&m.url)return '<a class="fchip" href="'+esc(m.url)+'" target="_blank" rel="noopener" download="'+esc(m.name||'file')+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v5h5"/><path d="M19 8v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7z"/></svg><span><b dir="auto">'+esc(m.name||'file')+'</b><small>'+attFmt(m.size)+'</small></span></a>';
   return esc(m.text||'');
 }
 var PH={cc:'20',num:'',err:''};
